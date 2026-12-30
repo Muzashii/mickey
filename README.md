@@ -26,7 +26,7 @@ Depois acesse `http://localhost:8000`.
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | Aplicativo inteiro: estilos, telas e lógica |
-| `mickey3.mp3` | As 60 falas em um só áudio; o início e a duração de cada uma ficam na constante `VOZ` do `index.html` |
+| `sukuna.mp3` | As 24 falas em um só áudio; o início e a duração de cada uma ficam na constante `VOZ` do `index.html` |
 
 ## Onde ficam os dados
 
@@ -41,5 +41,5 @@ Nenhum dado pessoal ou de treino faz parte deste repositório.
 
 ## Créditos
 
-- Voz gerada por computador com o modelo aberto [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (licença Apache 2.0). Não imita nem clona nenhum dublador.
+- Áudio das falas fornecido pelo autor do projeto.
 - As referências a personagens de anime são homenagens em texto. Os personagens pertencem aos seus autores.
