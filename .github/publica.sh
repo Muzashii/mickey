@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Monta a pasta publicada e o versao.json que o app consulta ao abrir.
+# Uso: .github/publica.sh <pasta de saída> <versão>
+set -euo pipefail
+saida=$1 versao=$2
+arquivos=(index.html manifest.webmanifest icone-192.png icone-512.png sukuna.mp3 deadpool.mp3)
+mkdir -p "$saida"
+cp "${arquivos[@]}" sw.js "$saida/"
+(cd "$saida" && sha256sum "${arquivos[@]}") |
+  jq -Rn --arg v "$versao" '{v: $v, arquivos: ([inputs | split("  ") | {(.[1]): .[0]}] | add)}' > "$saida/versao.json"
