@@ -22,6 +22,14 @@ python3 -m http.server 8000
 
 Depois acesse `http://localhost:8000`.
 
+## Atualização automática
+
+A cada push na `main`, o workflow `publica.yml` publica o app no GitHub Pages com um `versao.json` (commit e hash de cada arquivo). Ao abrir, o app consulta esse arquivo, baixa só o que mudou, confere os hashes e recarrega na versão nova. Durante um treino, cardio ou cronômetro ele não recarrega: a versão nova entra na próxima abertura. Sem internet, abre a última versão baixada.
+
+Como artefato no Claude, essa atualização fica desligada, porque lá a página não pode acessar o GitHub.
+
+Um arquivo novo do app precisa entrar na lista de `.github/publica.sh`.
+
 ## Arquivos
 
 | Arquivo | Conteúdo |
@@ -29,10 +37,13 @@ Depois acesse `http://localhost:8000`.
 | `index.html` | Aplicativo inteiro: estilos, telas e lógica |
 | `sukuna.mp3` | As 24 falas em um só áudio; o início e a duração de cada uma ficam na constante `VOZ` do `index.html` |
 | `deadpool.mp3` | As 203 falas do modo Deadpool, um MP3 curto depois do outro; a posição de cada uma fica em `VOZD`, e o momento em `FALASD` e `ZOA` |
+| `sw.js` | Guarda o app no aparelho, para abrir sem internet, e baixa as versões novas |
+| `manifest.webmanifest`, `icone-*.png` | Nome e ícone do app instalado |
+| `.github/` | Publicação no GitHub Pages |
 
 ## Onde ficam os dados
 
-Treinos e histórico ficam no `localStorage` do navegador. Quando o app roda como artefato no Claude, ele também sincroniza com a conta da pessoa. Fora do Claude, limpar os dados do navegador apaga o histórico.
+Treinos e histórico ficam no `localStorage` do navegador. Quando o app roda como artefato no Claude, ele também sincroniza com a conta da pessoa. Fora do Claude, limpar os dados do navegador apaga o histórico. Em Perfil, "Copiar meus dados" e "Trazer meus dados" levam tudo para outro aparelho ou link.
 
 Nenhum dado pessoal ou de treino faz parte deste repositório.
 
