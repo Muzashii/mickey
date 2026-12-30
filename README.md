@@ -9,6 +9,7 @@ Aplicativo de treino para celular, gamificado como um RPG e com um treinador ran
 - **Descanso:** cronômetro que começa ao marcar a série e avisa com vibração, gongo e a fala do Mickey.
 - **Cardio:** registro ao vivo ou manual, com distância, ritmo e XP.
 - **Jogo:** XP, níveis, ranks de E a S, missões da semana, atributos e títulos.
+- **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo e a voz do app inteiro por 203 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
 - **Relatório:** resumo de 2, 4, 8 ou 12 semanas, com cópia em texto.
 
 ## Como rodar
@@ -27,6 +28,7 @@ Depois acesse `http://localhost:8000`.
 |---|---|
 | `index.html` | Aplicativo inteiro: estilos, telas e lógica |
 | `sukuna.mp3` | As 24 falas em um só áudio; o início e a duração de cada uma ficam na constante `VOZ` do `index.html` |
+| `deadpool.mp3` | As 203 falas do modo Deadpool, um MP3 curto depois do outro; a posição de cada uma fica em `VOZD`, e o momento em `FALASD` e `ZOA` |
 
 ## Onde ficam os dados
 
@@ -43,3 +45,4 @@ Nenhum dado pessoal ou de treino faz parte deste repositório.
 
 - Áudio das falas fornecido pelo autor do projeto.
 - As referências a personagens de anime são homenagens em texto. Os personagens pertencem aos seus autores.
+- O modo Deadpool é uma homenagem de fã, sem ligação com a Marvel. A máscara foi desenhada em SVG para este app.
