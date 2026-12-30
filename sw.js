@@ -42,5 +42,5 @@ async function responde(req){
   return fetch(req)}
 async function fonte(req){const c=await caches.open(FONTES),r=await c.match(req.url);if(r)return r;const n=await fetch(req);if(n.ok||n.type=='opaque')c.put(req.url,n.clone());return n}
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!='GET')return;
-  if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.host))e.respondWith(fonte(q));
+  if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.host)||u.host=='www.gstatic.com'&&u.pathname.startsWith('/firebasejs/'))e.respondWith(fonte(q));
   else if(u.href.startsWith(self.registration.scope)&&!u.pathname.endsWith('/versao.json')&&!u.pathname.endsWith('/sw.js'))e.respondWith(responde(q).catch(()=>fetch(q)))});
