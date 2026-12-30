@@ -43,7 +43,7 @@ Um arquivo novo do app precisa entrar na lista de `.github/publica.sh`.
 
 ## Onde ficam os dados
 
-Treinos e histórico ficam no `localStorage` do navegador. Quando o app roda como artefato no Claude, ele também sincroniza com a conta da pessoa. Fora do Claude, limpar os dados do navegador apaga o histórico. Em Perfil, "Copiar meus dados" e "Trazer meus dados" levam tudo para outro aparelho ou link.
+Treinos e histórico ficam no `localStorage` do navegador. Quando o app roda como artefato no Claude, ele também sincroniza com a conta da pessoa. Fora do Claude, limpar os dados do navegador apaga o histórico. Em Perfil, "Seus dados" salva uma cópia em arquivo e a traz de volta, também em outro aparelho.
 
 Nenhum dado pessoal ou de treino faz parte deste repositório.
 
