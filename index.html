@@ -317,28 +317,137 @@ const XP={serie:10,aquec:4,completo:100,recorde:50,tec:10,min:4,teto:60},RANKS=[
 const GR=[['Pernas',/agach|\bleg\b|extensora|flexora|stiff|panturr|terra|afundo|passada|abdutora|adutora|pelvica|hack|bulgar/],['Ombros',/desenvolv|elevacao|inverso|face pull|encolh|ombro/],['Braços',/rosca|triceps|biceps|mergulho/],['Peito',/supino|crucifixo|voador|peck|cross|flexao|paralela|peito/],['Costas',/puxada|pulldown|remada|barra|costas/],['Core',/abdom|prancha|lombar/]];
 const grupo=n=>GR.find(g=>g[1].test(nk(n)))?.[0];
 const seg=t=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()},dia0=t=>new Date(t).setHours(0,0,0,0);
-const nivel=x=>{let L=1;while(x>=300+100*L){x-=300+100*L;L++}return{L,at:x,de:300+100*L}},rank=L=>RANKS.filter(r=>L>=r[1]).at(-1)[0];
-const RN={E:['Saitama com cabelo','Todo mundo começa aqui. Até ele.'],D:['Rock Lee com pesos','A força já está aí, escondida nas pernas.'],C:['Lâmina do Zoro','Se perde no caminho, nunca no treino.'],B:['Fúria do Guts','Carrega o que ninguém mais levanta.'],A:['Força de Toji','Sem maldição, sem truque. Só músculo.'],S:['Costas de Yujiro','O chão treme quando você entra.']};
+/* o custo do nível para de subir no nível 20; nunca passa do antigo, então ninguém perde nível */
+const custo=L=>Math.min(300+100*L,2300),nivel=x=>{let L=1;while(x>=custo(L)){x-=custo(L);L++}return{L,at:x,de:custo(L)}},rank=L=>RANKS.filter(r=>L>=r[1]).at(-1)[0];
+/* nomes que mudam com o modo: a chave é a mesma nos dois, só o texto troca */
+const porModo=(a,b)=>Object.defineProperties({},Object.fromEntries(Object.keys(a).map(k=>[k,{enumerable:true,get:()=>z(a,b)[k]}])));
+const RN=porModo({E:['Saitama com cabelo','Todo mundo começa aqui. Até ele.'],D:['Rock Lee com pesos','A força já está aí, escondida nas pernas.'],
+  C:['Lâmina do Zoro','Se perde no caminho, nunca no treino.'],B:['Fúria do Guts','Carrega o que ninguém mais levanta.'],
+  A:['Força de Toji','Sem maldição, sem truque. Só músculo.'],S:['Costas de Yujiro','O chão treme quando você entra.']},
+ {E:['Figurante de uniforme','Aparece no fundo da cena e apanha primeiro.'],D:['Mercenário estagiário','Busca o café, tira xerox e já sonha com duas katanas.'],
+  C:['Fator de cura ativado','A dor de ontem já virou piada.'],B:['Tagarela de aluguel','Cobra por série e fala de graça.'],
+  A:['Anti-herói de elite','Os X-Men ligaram. Ele deixou tocar.'],S:['Regenerado Supremo','Nem a segunda-feira derruba.']});
 const rnome=L=>RN[rank(L)][0];
 /* cada grupo muscular tem seu lutador; o estilo do treino vem do grupo com mais séries */
-const HEROI={Pernas:'Rock Lee',Ombros:'Guts','Braços':'Zoro',Peito:'Baki',Costas:'Yujiro Hanma',Core:'Luffy','Fôlego':'Might Guy'};
+const HEROI=porModo({Pernas:'Rock Lee',Ombros:'Guts','Braços':'Zoro',Peito:'Baki',Costas:'Yujiro Hanma',Core:'Luffy','Fôlego':'Might Guy'},
+ {Pernas:'Fanático',Ombros:'Cable','Braços':'Wolverine',Peito:'Colossus',Costas:'Dentes-de-Sabre',Core:'Dominó','Fôlego':'Mercúrio'});
 const estilo=t=>{const c={};for(const e of t.ex){const g=grupo(e.n);if(g)c[g]=(c[g]||0)+(+e.s||0)}const m=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return m?HEROI[m[0]]:''};
-const SEMANA=[['Treine em 3 dias',3,150,w=>w.d.size,'Rotina do Saitama'],['Treine em 5 dias',5,250,w=>w.d.size,'Obsessão do Zoro'],['Bata 3 recordes de carga',3,100,w=>w.r,'Orgulho do Vegeta'],['Faça 60 min de cardio',60,100,w=>Math.floor(w.c),'Voltas em Konoha']];
-const xpSeries=s=>s.ex.reduce((a,e)=>a+e.sets.reduce((b,q,j)=>b+(q.ok?(j<(e.w||0)?XP.aquec:XP.serie)+(temTec(q)?XP.tec:0):0),0),0);
-function jogo(){if(GC)return GC;const best=new Map(),S={},sem={},gr={},cheio=new Set();let xp=0,rec=0,maxV=0,maxK=0,n=0;
-  for(const s of feitas().reverse()){const w=sem[seg(s.ini)]??={d:new Set(),r:0,c:0},x={ser:xpSeries(s),comp:0,recs:[]};let v=0;n++;w.d.add(dia0(s.ini));
-    for(const e of s.ex){const ok=e.sets.filter(q=>q.ok);if(!ok.length)continue;const k=nk(e.n),t=topo({sets:ok}),g=grupo(e.n);if(g)gr[g]=(gr[g]||0)+ok.length;v+=ok.reduce((a,q)=>a+volQ(e.n,q),0);if(best.has(k)&&t>best.get(k))x.recs.push({n:e.n,kg:t,a:best.get(k)});best.set(k,Math.max(t,best.get(k)||0));maxK=Math.max(maxK,t)}
-    if(s.ex.every(e=>e.sets.every(q=>q.ok))&&!cheio.has(dia0(s.ini))){x.comp=XP.completo;cheio.add(dia0(s.ini))}
-    w.r+=x.recs.length;rec+=x.recs.length;maxV=Math.max(maxV,v);xp+=x.ser+x.comp+x.recs.length*XP.recorde;S[s.id]=x}
-  /* cardio: 4 XP por minuto, contando até 60 min por dia */
+/* ---------- regras de XP: até 3/1/2027 vale a conta antiga; as semanas a partir de segunda, 4/1/2027, usam a nova ---------- */
+const VIRADA=new Date(2027,0,4).getTime(),nova=t=>t>=VIRADA;
+const JG={dia:300,min:8,conta:3,recs:2,plano:250,parte:125,rec:75,cardio:75,sem:150,chefe:300,padrao:3,cura:2};
+/* missões da conta antiga: [descrição, meta, XP, valor, nome] */
+const nomeV=(t,i,a,b)=>Object.defineProperty(t,i,{enumerable:true,get:()=>z(a,b)});
+const SEMANA=[['Treine em 3 dias',3,150,w=>w.d.size,'Rotina do Saitama','Contrato cumprido'],['Treine em 5 dias',5,250,w=>w.d.size,'Obsessão do Zoro','Hora extra sem pagamento'],
+ ['Bata 3 recordes de carga',3,100,w=>w.r,'Orgulho do Vegeta','Exibido profissional'],['Faça 60 min de cardio',60,100,w=>Math.floor(w.c),'Voltas em Konoha','Fuga do cobrador']].map(m=>nomeV(m.slice(0,4),4,m[4],m[5]));
+/* dias de treino por semana marcados na ficha; sem dia marcado, 3 */
+const diasPl=()=>new Set(treinos().flatMap(t=>t.dias||[])).size,planoHoje=()=>Math.min(6,diasPl()||JG.padrao);
+const missao=(id,nome,desc,v,meta,xp,parte=0,fala='')=>({id,nome,desc,f:Math.min(meta,v),meta,xp,ok:v>=meta,ganho:v>=meta?xp:parte,fala});
+/* missões da semana que começa em k; w = o que foi feito nela; ganho = XP já recebido */
+function missoesDe(k,w){if(!nova(k))return SEMANA.map((m,i)=>missao('v'+i,m[4],m[0],m[3](w),m[1],m[2],0,'missao'+i));
+  const p=w.meta,n=w.v.size,parte=p>2&&n==p-1?JG.parte:0,dica=diasPl()?', como no seu plano':'. Marque os dias na ficha para mudar a meta';
+  return[missao('plano',z('Rotina do Saitama','Contrato cumprido'),parte?`Falta 1 dia. Você já recebeu ${parte} XP`:`Treine em ${p} ${p==1?'dia':'dias'}${dica}`,n,p,p>1?JG.plano:JG.parte,parte,{3:'missao0',5:'missao1'}[p]),
+    missao('rec',z('Orgulho do Vegeta','Exibido profissional'),'Bata 2 recordes de carga',w.r,2,JG.rec,0,w.r==3?'missao2':''),
+    missao('cardio',z('Voltas em Konoha','Fuga do cobrador'),'Faça 60 min de cardio',Math.floor(w.c),60,JG.cardio,0,'missao3')]}
+const semHoje=()=>jogo().sem[seg(Date.now())],missoesHoje=()=>missoesDe(seg(Date.now()),semHoje());
+/* XP das missões desta semana, com a parte já recebida */
+const xpMissoes=()=>missoesHoje().reduce((a,m)=>a+m.ganho,0);
+/* ---------- pausa por lesão, doença ou viagem: congela a sequência; cada trecho é [início, fim], com 0 enquanto dura ---------- */
+const pausas=()=>{const p=items.pausaJ;return p&&!p.x&&Array.isArray(p.p)?p.p.filter(q=>Array.isArray(q)&&q[0]>0):[]},pausado=()=>pausas().some(q=>!q[1]);
+const amanha=()=>new Date(Date.now()).setHours(24,0,0,0),nDias=(a,b)=>Math.max(0,Math.round((b-a)/864e5));
+const diasPausa=(a,b)=>pausas().reduce((t,[i,f])=>t+nDias(Math.max(a,dia0(i)),Math.min(b,f?dia0(f):amanha())),0);
+const pausaHTML=()=>`<section class="card stack"><h2>Pausa por lesão ou viagem</h2><p class="mut">${pausado()?`Sequência pausada desde ${dt(pausas().find(q=>!q[1])[0])}. Treinar durante a pausa também conta.`
+  :'Sua sequência fica congelada até você voltar. Os dias parados também saem da conta do chefe do mês.'}</p><button style="border:1px solid var(--acc)" data-a="pausaJ">${pausado()?'Voltar da pausa':'Pausar a sequência'}</button></section>`;
+/* ---------- chefe do mês, a partir de janeiro de 2027: vence quem faz 75% dos treinos do plano ---------- */
+const mk=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()},MES1=2027*12,iniMes=m=>new Date(Math.floor(m/12),m%12,1).getTime();
+const CHEFES=['Freeza','Kaidô','Griffith','Madara','Aizen','Dio','Majin Boo','Pain','Muzan','Cell','Doflamingo','Meruem'];
+const CHEFESD=['Boleto do IPTU','Ressaca do Carnaval','Leão do Imposto de Renda','Coelho da Páscoa com faca','Colchão de adamantium','Quentão radioativo',
+ 'Cobertor de vibranium','Agosto, o mês que não acaba','Capanga com plano de saúde','Palhaço do bueiro','Black Friday em pessoa','Tio do pavê'];
+const nomeChefe=m=>z(CHEFES,CHEFESD)[m%12];
+/* medalhas ganhas: [{m, nome, mes}], da mais antiga para a mais nova */
+const medalhas=()=>jogo().chefes.map(m=>({m,nome:nomeChefe(m),mes:new Date(iniMes(m)).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}));
+/* treinos para vencer: a pausa até o dia "ate" reduz a meta, no máximo pela metade; quem começou no meio do mês responde só pelo resto */
+function metaMes(m,pl,ate,pri){const a=Math.max(iniMes(m),pri||0),b=iniMes(m+1),c=nDias(a,b),v=.75*pl/7;return Math.max(3,Math.ceil(Math.max(c-diasPausa(a,Math.min(b,ate)),c/2)*v-1e-9))}
+/* ---------- séries e recordes ---------- */
+const xpBruto=s=>s.ex.reduce((a,e)=>a+e.sets.reduce((b,q,j)=>b+(q.ok?(j<(e.w||0)?XP.aquec:XP.serie)+(temTec(q)?XP.tec:0):0),0),0);
+/* XP das séries do treino aberto, já com o teto do dia */
+const xpSeries=s=>nova(s.ini)?Math.min(xpBruto(s),Math.max(0,JG.dia-(jogo().dias[dia0(s.ini)]?.ser||0))):xpBruto(s);
+const cheia=q=>q.ok&&(q.kg||q.kg2||parseInt(q.reps)>0),nCheias=s=>s.ex.reduce((a,e)=>a+e.sets.filter(cheia).length,0);
+/* maior carga de cada exercício; no conjugado, melhores() separa os dois */
+const maiores=e=>e.sets.some(q=>q.ok)?(typeof melhores=='function'?melhores(e):[{k:nk(e.n),n:e.n,kg:topo({sets:e.sets.filter(q=>q.ok)})}]):[];
+/* só vale recorde a série que chegou ao mínimo de repetições */
+const validas=e=>({...e,sets:e.sets.filter((q,j)=>q.ok&&parseInt(q.reps)>=Math.max(1,chao(e.r,j)))});
+/* a série q, recém-marcada no treino aberto, é recorde com XP? */
+function ehRecorde(s,e,q){const J=jogo(),b=J.best;
+  if(!nova(s.ini)){const m=J.antigo.get(nk(e.n));return m!=null&&q.kg>m&&!e.sets.some(x=>x!=q&&x.ok&&x.kg>m)}
+  const bate=x=>maiores(validas(x)).filter(m=>b.get(m.k)>0&&m.kg>b.get(m.k)).map(m=>m.k),sem={...e,sets:e.sets.map(x=>x==q?{...x,ok:false}:x)},tinha=bate(sem);
+  const antes=s.ex.reduce((a,x)=>a+bate(x==e?sem:x).length,J.dias[dia0(s.ini)]?.rec||0);return antes<JG.recs&&bate(e).some(k=>!tinha.includes(k))}
+/* ---------- a conta inteira, refeita do histórico a cada mudança ---------- */
+function jogo(){const hj=dia0(Date.now());if(GC&&GC.hj==hj)return GC;
+  const best=new Map(),antigo=new Map(),S={},sem={},mes={},ds={},gr={},cheio=new Set(),nvS=()=>({d:new Set(),v:new Set(),r:0,c:0,x:0,pl:0,meta:3});
+  let xp=0,rec=0,maxV=0,maxK=0,n=0,pri=0;
+  for(const s of feitas().reverse()){const nv=nova(s.ini),dd=dia0(s.ini),k=seg(s.ini),w=sem[k]??=nvS(),q=ds[dd]??={ser:0,rec:0,n:0},x={ser:xpBruto(s),comp:0,recs:[],mais:[]};let v=0;
+    n++;pri||=dd;w.d.add(dd);const M=mes[mk(dd)]??={d:[],pl:0},pl=s.pl>0?Math.min(6,s.pl|0):0;w.pl||=pl;M.pl||=pl;
+    const nc=nCheias(s);if(q.n<JG.conta&&q.n+nc>=JG.conta){w.v.add(dd);M.d.push(dd)}q.n+=nc;
+    for(const e of s.ex){const ok=e.sets.filter(q=>q.ok);if(!ok.length)continue;const c=nk(e.n),t=topo({sets:ok}),g=grupo(e.n);if(g)gr[g]=(gr[g]||0)+ok.length;v+=ok.reduce((a,q)=>a+volQ(e.n,q),0);
+      if(!nv&&antigo.has(c)&&t>antigo.get(c))x.recs.push({n:e.n,kg:t,a:antigo.get(c)});antigo.set(c,Math.max(t,antigo.get(c)||0));maxK=Math.max(maxK,t);
+      for(const m of maiores(nv?validas(e):e)){if(!(m.kg>0))continue;const a=best.get(m.k);if(nv&&a&&m.kg>a)x.recs.push({n:m.n,kg:m.kg,a});best.set(m.k,Math.max(m.kg,a||0))}}
+    if(nv){x.ser=Math.min(x.ser,JG.dia-q.ser);x.recs.sort((a,b)=>b.kg/b.a-a.kg/a.a);x.mais=x.recs.splice(Math.max(0,JG.recs-q.rec))}
+    if(s.ex.every(e=>e.sets.every(q=>q.ok))&&!cheio.has(dd)&&(!nv||nc>=JG.min)){x.comp=XP.completo;cheio.add(dd)}
+    q.ser+=x.ser;q.rec+=x.recs.length;w.r+=x.recs.length+x.mais.length;rec+=x.recs.length;maxV=Math.max(maxV,v);xp+=x.ser+x.comp+x.recs.length*XP.recorde;S[s.id]=x}
+  /* cardio: 4 XP por minuto, até 60 min por dia; na conta nova, também até 150 min por semana e recorde só a partir de 10 min */
   const R={},usado={},longe={};let cMin=0,cKm=0,cMax=0;
-  for(const c of cardios().reverse()){const w=sem[seg(c.ini)]??={d:new Set(),r:0,c:0},m=c.seg/60,d=dia0(c.ini),v=Math.min(m,Math.max(0,XP.teto-(usado[d]||0)));usado[d]=(usado[d]||0)+v;w.c+=m;cMin+=m;cKm+=c.km||0;cMax=Math.max(cMax,c.km||0);
-    const rc=!!(c.km&&longe[c.tipo]&&c.km>longe[c.tipo]);if(c.km)longe[c.tipo]=Math.max(longe[c.tipo]||0,c.km);R[c.id]={xp:Math.round(v*XP.min)+(rc?XP.recorde:0),rc};xp+=R[c.id].xp}
-  let fila=0,maxF=0,ant=0;for(const k of Object.keys(sem).map(Number).sort((a,b)=>a-b)){for(const m of SEMANA)if(m[3](sem[k])>=m[1])xp+=m[2];if(sem[k].d.size>=3){fila=ant&&Math.round((k-ant)/6048e5)==1?fila+1:1;ant=k;maxF=Math.max(maxF,fila)}}
-  return GC={R,cMin,cKm,cMax,xp,best,S,sem,gr,rec,maxV,maxK,n,maxF,cheio:cheio.size,...nivel(xp)}}
-const TIT=[['Primeiro dia no dojô','Termine 1 treino','n',1],['Volta em Konoha','Registre 1 cardio','cMin',1],['Cem de cada','Complete todas as séries de um treino, como o Saitama','cheio',1],['Rock Lee sem os pesos','Bata 1 recorde de carga','rec',1],['Juventude de Might Guy','3 treinos por semana, 4 semanas seguidas','maxF',4],['Fôlego de Luffy','Faça 10 km em um cardio','cMax',10],['Matadora de Dragões','Mova 10 toneladas em um treino, no braço, como o Guts','maxV',1e4],['Punho do Baki','Use 100 kg em um exercício','maxK',100],['Câmara de gravidade','Bata 25 recordes de carga, no ritmo do Vegeta','rec',25],['Santoryu de ferro','Termine 50 treinos','n',50],['Maratona de Might Guy','Some 100 km de cardio','cKm',100],['Lobo faminto, Garou','3 treinos por semana, 12 semanas seguidas','maxF',12],['Restrição Celestial','Use 150 kg em um exercício, força pura como Toji','maxK',150],['Oitavo Portão','Termine 100 treinos','n',100],['Criatura mais forte da Terra','Termine 200 treinos','n',200]];
-const titulos=j=>TIT.filter(t=>j[t[2]]>=t[3]).map(t=>t[0]);
-
+  for(const c of cardios().reverse()){const nv=nova(c.ini),w=sem[seg(c.ini)]??=nvS(),m=c.seg/60,d=dia0(c.ini),q=ds[d]??={ser:0,rec:0,n:0},v=Math.max(0,Math.min(m,XP.teto-(usado[d]||0),nv?JG.sem-w.x:m));
+    usado[d]=(usado[d]||0)+v;w.x+=v;w.c+=m;cMin+=m;cKm+=c.km||0;cMax=Math.max(cMax,c.km||0);
+    const rc=!!(c.km&&longe[c.tipo]&&c.km>longe[c.tipo])&&(!nv||m>=10&&q.rec<JG.recs);if(rc)q.rec++;if(c.km)longe[c.tipo]=Math.max(longe[c.tipo]||0,c.km);
+    R[c.id]={xp:Math.round(v*XP.min)+(rc?XP.recorde:0),rc};xp+=R[c.id].xp}
+  /* semana a semana: a meta é a do plano que valia no primeiro treino dela, para mudar a ficha não mexer no passado.
+     Quem não cumpre a meta fica protegido, nesta ordem: pausa, semana leve (metade do plano, uma a cada 4 semanas) e Curativo */
+  const at=seg(hj);sem[at]??=nvS();let fila=0,maxF=0,prot=0,cura=1,boas=0,leve=-9,ult=0,i=0;
+  for(const d=new Date(Math.min(...Object.keys(sem).map(Number)));+d<=at;d.setDate(d.getDate()+7),i++){const k=+d,w=sem[k],nv=nova(k);
+    if(w&&nv)w.meta=w.pl||k<at&&ult||planoHoje();if(w)ult=w.pl||ult;const m=w?w.meta:0,f=!w?0:nv?w.v.size:w.d.size;
+    if(w)for(const q of missoesDe(k,w))xp+=q.ganho;
+    if(w&&f>=m){fila++;maxF=Math.max(maxF,fila);if(++boas%4==0)cura=Math.min(JG.cura,cura+1);continue}
+    if(k==at||!fila)continue;const f7=new Date(k);f7.setDate(f7.getDate()+7);
+    if(diasPausa(k,+f7))prot++;else if(f&&f>=m/2&&i-leve>=4){leve=i;prot++}else if(cura){cura--;prot++}else{fila=prot=boas=0;cura=1}}
+  /* chefe: cada mês é decidido num dia de treino, com o plano do primeiro treino do mês */
+  const ma=mk(hj),chefes=[];let chefe=null,up=0;mes[ma]??={d:[],pl:0};
+  for(const m of Object.keys(mes).map(Number).sort((a,b)=>a-b)){const q=mes[m],pl=q.pl||up||planoHoje();up=q.pl||up;if(m<MES1||m>ma)continue;
+    const p=m==ma&&!q.pl?planoHoje():pl,g=q.d.findIndex((d,i)=>i+1>=metaMes(m,p,d,pri)),ok=g>=0;if(ok){chefes.push(m);xp+=JG.chefe}
+    if(m==ma)chefe={feito:q.d.length,meta:metaMes(m,p,ok?q.d[g]:amanha(),pri),ok}}
+  chefe={ativo:ma>=MES1,m:ma,feito:0,meta:0,ok:false,xp:JG.chefe,...chefe,get nome(){return nomeChefe(ma)}};
+  return GC={hj,R,cMin,cKm,cMax,xp,best,antigo,S,sem,dias:ds,gr,rec,maxV,maxK,n,maxF,fila,prot,cura,chefe,chefes,cheio:cheio.size,...nivel(xp)}}
+/* linhas de "Como ganhar XP" */
+const comoXP=()=>{const v=nova(Date.now()),a=[[v?`Série feita, até ${JG.dia} XP por dia`:'Série feita',XP.serie],['Série de aquecimento',XP.aquec],['Drop ou rest-pause registrado',XP.tec],
+  [v?`Treino completo, com ${JG.min} séries ou mais, uma vez por dia`:'Treino completo, uma vez por dia',XP.completo],[v?'Recorde de carga com o mínimo de repetições, até 2 por dia':'Recorde de carga em um exercício',XP.recorde],
+  [v?'Minuto de cardio, até 60 por dia e 150 por semana':'Minuto de cardio, até 60 por dia',XP.min],['Maior distância em um tipo de cardio',XP.recorde]];
+  for(const m of missoesHoje())a.push([m.nome+': '+(m.id=='plano'?'cumpra o plano da semana':m.desc[0].toLowerCase()+m.desc.slice(1)),m.xp]);if(v)a.push(['Chefe do mês: faça 75% dos treinos do plano',JG.chefe]);return a};
+/* sequência e chefe, no cartão das missões */
+const seqHTML=()=>{const J=jogo(),c=J.chefe,s=n=>n+(n==1?' semana':' semanas'),l=[];if(J.fila)l.push(`Sequência de ${s(J.fila)}`);if(pausado())l.push('Sequência pausada');
+  if(J.prot)l.push(s(J.prot)+(J.prot==1?' protegida':' protegidas'));if(J.fila)l.push(J.cura==1?'1 Curativo guardado, para salvar uma semana de folga':J.cura?J.cura+' Curativos guardados, um para cada semana de folga':'Nenhum Curativo guardado, cumpra o plano para ganhar outro');
+  return (c.ativo?`<div class="mis ${c.ok?'ok':''}"><div class="row"><span><b>${c.ok?'✓ ':''}Chefe do mês: ${c.nome}</b><br><span class="mut">${c.ok?'Vencido com '+c.meta+' treinos':'Faça '+c.meta+' treinos no mês, '+c.feito+' de '+c.meta}</span></span>
+    <span class="${c.ok?'mut':'xp'}">${c.ok?'recebido':'+'+c.xp+' XP'}</span></div>${barra(c.feito,c.meta)}</div>`:'')+(J.chefes.length?`<p class="mut">Medalhas de chefe: ${J.chefes.length}</p>`:'')+(l.length?`<p class="mut" style="margin-top:8px">${l.join('. ')}.</p>`:'')};
+/* títulos: [nome, descrição, campo de jogo(), meta, id, texto curto da medalha]; o nome muda com o modo, o id não */
+const TIT=[['dia1','n',1,'1','Primeiro dia no dojô','Primeiro dia de contrato','Termine 1 treino'],
+ ['cardio1','cMin',1,'GO','Volta em Konoha','Corridinha da vergonha','Registre 1 cardio'],
+ ['cheio1','cheio',1,'100%','Cem de cada','Serviço completo','Complete todas as séries de um treino, como o Saitama','Complete todas as séries de um treino, sem deixar capanga de pé'],
+ ['rec1','rec',1,'+1','Rock Lee sem os pesos','Katana afiada','Bata 1 recorde de carga'],
+ ['sem4','maxF',4,'4x','Juventude de Might Guy','Funcionário do mês','Cumpra seu plano em 4 semanas seguidas'],
+ ['km10','cMax',10,'10','Fôlego de Luffy','Fugiu até do roteiro','Faça 10 km em um cardio'],
+ ['vol10t','maxV',1e4,'10t','Matadora de Dragões','Mudança do Hulk','Mova 10 toneladas em um treino, no braço, como o Guts','Mova 10 toneladas em um treino, sofá e geladeira incluídos'],
+ ['kg100','maxK',100,'100','Punho do Baki','Aperto de mão do Colossus','Use 100 kg em um exercício'],
+ ['rec25','rec',25,'25','Câmara de gravidade','Colecionador de cicatrizes','Bata 25 recordes de carga, no ritmo do Vegeta','Bata 25 recordes de carga. Elas somem, o recorde fica'],
+ ['t50','n',50,'50','Santoryu de ferro','Plano fidelidade do ferro','Termine 50 treinos'],
+ ['km100','cKm',100,'100','Maratona de Might Guy','Turnê sem ônibus','Some 100 km de cardio'],
+ ['sem12','maxF',12,'12x','Lobo faminto, Garou','Trilogia sem reboot','Cumpra seu plano em 12 semanas seguidas'],
+ ['kg150','maxK',150,'150','Restrição Celestial','Esqueleto de adamantium','Use 150 kg em um exercício, força pura como Toji','Use 150 kg em um exercício. Wolverine quer o osso de volta'],
+ ['t100','n',100,'100','Oitavo Portão','Cem vidas gastas','Termine 100 treinos'],
+ ['t200','n',200,'200','Criatura mais forte da Terra','Imortal por insistência','Termine 200 treinos']].map(([id,c,m,s,a,b,d,e])=>nomeV(nomeV([,,c,m,id,s],0,a,b),1,d,e||d));
+const ganhos=j=>TIT.filter(t=>j[t[2]]>=t[3]),titulos=j=>ganhos(j).map(t=>t[0]),titIds=j=>ganhos(j).map(t=>t[4]);
+/* o que comemorar no fim do treino: tit = manchete, sel = o que a medalha mostra; só rank, título e chefe ganham tela cheia */
+function festa(g){g=g||{};const L=jogo().L,sobe=g.nv&&L>g.nv,r=rank(L),t=TIT.find(t=>t[4]==g.tid?.[0]),f=(tipo,tit,sel,cheia=true)=>({tipo,tit,sel,cheia});
+  if(sobe&&r!=rank(g.nv))return f('rank',`Rank ${r}: ${rnome(L)}`,r);if(t)return f('titulo','Novo título: '+t[0],t[5]);
+  if(g.chefe)return f('chefe',z('Chefe vencido: ','Chefe eliminado: ')+nomeChefe(g.chefe),new Date(iniMes(g.chefe)).toLocaleDateString('pt-BR',{month:'short'}).replace('.','').toUpperCase());
+  return sobe?f('nivel',z('Você subiu para o nível '+L,`Nível ${L}, parça!`),String(L),false):f('','','',false)}
 /* ---------- som ---------- */
 let ctx=null,vol=null,src=null,srcAt=0,meu=null,meuNome='',previa=null,ringing=false,lock=null;const bufs={};
 const SR=22050,hz=m=>440*2**((m-69)/12);
@@ -445,7 +554,7 @@ const foto=()=>{const f=items.foto;return f&&!f.x&&/^data:image\/jpeg;base64,[\w
 /* ---------- ranking global: ranking/{uid} = {n: nome, l: nível, x: XP, t: treinos, w: semana*1e6 + XP da semana, s: hora} ---------- */
 const RK={por:'x',l:null,erro:'',eu:0,t:{}};
 const nSem=()=>Math.round((seg(Date.now())-3456e5)/6048e5);
-function xpSem(){const J=jogo(),a=seg(Date.now());let x=0;for(const s of feitas())if(s.ini>=a){const q=J.S[s.id];x+=q.ser+q.comp+q.recs.length*XP.recorde}for(const c of cardios())if(c.ini>=a)x+=J.R[c.id].xp;return x+missoes().reduce((b,i)=>b+SEMANA[i][2],0)}
+function xpSem(){const J=jogo(),a=seg(Date.now());let x=0;for(const s of feitas())if(s.ini>=a){const q=J.S[s.id];x+=q.ser+q.comp+q.recs.length*XP.recorde}for(const c of cardios())if(c.ini>=a)x+=J.R[c.id].xp;return x+xpMissoes()}
 const meuRk=()=>{const J=jogo();return{n:(cfg().nick||'Jogador').slice(0,24),l:J.L,x:Math.round(J.xp),t:J.n,w:nSem()*1e6+Math.min(999999,Math.round(xpSem()))}};
 async function mandaRk(F){if(!N.user||!cfg().rk)return;const d=meuRk(),k=JSON.stringify(d);if(N.e.rk==k)return;await F.setDoc(F.doc(F.db,'ranking',N.user.uid),{...d,s:F.serverTimestamp()});N.e.rk=k;RK.t={};salvaN()}
 async function leRk(por,forca){RK.por=por;const g=RK.t[por];if(g&&!forca&&Date.now()-g.em<6e4){Object.assign(RK,{l:g.l,eu:g.eu,erro:''});return render()}RK.l=null;RK.erro='';render();
@@ -455,8 +564,10 @@ async function leRk(por,forca){RK.por=por;const g=RK.t[por];if(g&&!forca&&Date.n
   catch(e){if(RK.por==por)RK.erro=e?.code=='permission-denied'?'O ranking ainda não foi ligado no servidor.':'Não consegui carregar o ranking. Confira a internet.'}
   if(ui.tab=='perfil'&&ui.pv=='rank'&&$('dlg').hidden)render()}
 const status=()=>{const j=jogo(),t=titulos(j).at(-1);return `<section class="stt">${emblema(rank(j.L))}<div><p class="mut">${esc(cfg().nick||'Jogador')}${t?', '+t:''}</p><div class="nv fx">Nível ${j.L}</div>${barra(j.at,j.de)}<p class="mut"><span class="xp">${mil(j.at)}</span> de ${mil(j.de)} XP</p><p class="gold" style="line-height:1.2;margin-top:2px">Rank ${rank(j.L)}: ${rnome(j.L)}</p></div></section>`};
-const semanais=()=>{const w=jogo().sem[seg(Date.now())]||{d:new Set(),r:0,c:0};return `<div class="card" style="margin-top:14px"><h2 style="margin-bottom:6px">Missões da semana</h2>${SEMANA.map(m=>{const f=Math.min(m[1],m[3](w)),ok=f>=m[1];return `<div class="mis ${ok?'ok':''}"><div class="row"><span><b>${ok?'✓ ':''}${m[4]}</b><br><span class="mut">${m[0]}${ok?'':', '+f+' de '+m[1]}</span></span><span class="${ok?'mut':'xp'}">${ok?'recebido':'+'+m[2]+' XP'}</span></div>${barra(f,m[1])}</div>`}).join('')}<button class="txt" style="margin-top:4px;padding-left:0" data-a="rel">Ver relatório das últimas semanas</button></div>`};
-const maxXP=t=>t.ex.reduce((a,e)=>a+Math.min(e.s,e.w||0)*XP.aquec+Math.max(0,e.s-(e.w||0))*XP.serie,XP.completo);
+const semanais=()=>`<div class="card" style="margin-top:14px"><h2 style="margin-bottom:6px">Missões da semana</h2>${missoesHoje().map(m=>`<div class="mis ${m.ok?'ok':''}"><div class="row"><span><b>${m.ok?'✓ ':''}${m.nome}</b><br>
+  <span class="mut">${m.desc}${m.ok?'':', '+m.f+' de '+m.meta}</span></span><span class="${m.ok?'mut':'xp'}">${m.ok?'recebido':'+'+(m.xp-m.ganho)+' XP'}</span></div>${barra(m.f,m.meta)}</div>`).join('')}${seqHTML()}
+  <button class="txt" style="margin-top:4px;padding-left:0" data-a="rel">Ver relatório das últimas semanas</button></div>`;
+const maxXP=t=>{const s=t.ex.reduce((a,e)=>a+Math.min(e.s,e.w||0)*XP.aquec+Math.max(0,e.s-(e.w||0))*XP.serie,0),n=t.ex.reduce((a,e)=>a+ +e.s,0);return nova(Date.now())?Math.min(s,JG.dia)+(n>=JG.min?XP.completo:0):s+XP.completo};
 const disco=c=>`<span class="disc" style="--c:${esc(c)}"></span>`;
 const resumo=t=>t.ex.length+(t.ex.length==1?' exercício':' exercícios');
 const ultimaDe=t=>feitas().find(s=>s.tid==t.id);
@@ -481,7 +592,7 @@ sessao(){const s=items[ui.sid];if(!s||s.x||s.fim){ui.v='';return V.home()}const 
   ${ult?'':`<p class="mut" style="margin-top:10px">Depois: ${esc(s.ex[px].n)}</p>`}
   <div class="card" style="margin-top:18px"><h2>Últimas cargas</h2>${h.length?h.slice(0,4).map(x=>`<div class="hrow"><span>${dt(x.d)}</span><span>${juntas(x.sets).join('<br>')}</span></div>`).join(''):'<p class="mut">Primeira vez neste exercício. As cargas de hoje aparecem aqui no próximo treino.</p>'}</div></div>`},
 fim(){const s=items[ui.sid],x=s&&jogo().S[s.id];if(!x){ui.v='';return V.home()}const g=ui.ganho||{},J=jogo(),sub=g.nv&&J.L>g.nv,rk=sub&&rank(J.L)!=rank(g.nv),sess=x.ser+x.comp+x.recs.length*XP.recorde,sm=Math.max(0,(g.xp||0)-sess),cheio=s.ex.every(e=>e.sets.every(q=>q.ok)),de=sub?0:Math.max(0,(J.at-sess-sm)/J.de*100);
-  return `<section class="up" style="padding:24px 0 18px"><div class="${sub?'raio':''}" style="width:170px;margin:auto">${emblema(rank(J.L))}</div><h1 style="margin-top:14px">${rk?'Rank '+rank(J.L)+': '+rnome(J.L):sub?'Você subiu para o nível '+J.L:cheio?z('Missão cumprida','Contrato cumprido, com estilo'):'Treino registrado'}</h1><p class="xp fx" style="font-size:56px;line-height:1.1">+${mil(sess+sm)} XP</p></section><div style="margin-bottom:16px">${balao(kFim(s),s.id)}</div><div class="sis conta" style="--de:${de}%"><div class="row" style="justify-content:space-between"><b>Nível ${J.L}</b><span class="mut">${mil(J.at)} de ${mil(J.de)} XP</span></div>${barra(J.at,J.de)}<div class="hrow"><span>Séries feitas</span><span class="xp">+${x.ser}</span></div>${x.comp?`<div class="hrow"><span>Treino completo</span><span class="xp">+${x.comp}</span></div>`:''}${x.recs.map(q=>`<div class="hrow"><span>Recorde em ${esc(q.n)}: ${br(q.kg)} kg (antes ${br(q.a)})</span><span class="gold">+${XP.recorde}</span></div>`).join('')}${sm?`<div class="hrow"><span>Missões da semana</span><span class="xp">+${sm}</span></div>`:''}</div>${(g.tit||[]).map(t=>`<div class="card" style="margin-top:12px"><span class="mut">Novo título</span><h2 class="gold">${t}</h2></div>`).join('')}${(l=>l.length?`<div class="card" style="margin-top:12px"><h2>Prontos para subir a carga</h2><p class="mut">Você bateu a meta em todas as séries. O app sugere a nova carga no próximo treino.</p>${l.map(e=>`<p style="margin-top:8px">${esc(e.n)}</p>`).join('')}</div>`:'')(s.ex.filter(e=>pronto(e.r,e.w||0,e.sets)&&pl(e)?.t=='sobe'))}${mudouFicha(s)?`<div class="card stack" style="margin-top:12px"><h2>Você mudou o treino hoje</h2><p class="mut">Quer que ${esc(s.nome)} fique assim nos próximos?</p><button style="border:1px solid var(--acc)" data-a="usaFicha" data-v="${s.id}">Usar assim nos próximos</button></div>`:''}${stats(s)}<button class="big pri" data-a="tab" data-v="treino">Fechar</button>${cheio?'':`<button class="big" style="margin-top:10px;border:1px solid var(--bor)" data-a="reabrir" data-v="${s.id}">Reabrir treino</button>`}`},
+  return `<section class="up" style="padding:24px 0 18px"><div class="${festa(g).cheia?'raio':''}" style="width:170px;margin:auto">${emblema(rank(J.L))}</div><h1 style="margin-top:14px">${festa(g).tit?esc(festa(g).tit):cheio?z('Missão cumprida','Contrato cumprido, com estilo'):'Treino registrado'}</h1><p class="xp fx" style="font-size:56px;line-height:1.1">+${mil(sess+sm)} XP</p></section><div style="margin-bottom:16px">${balao(kFim(s),s.id)}</div><div class="sis conta" style="--de:${de}%"><div class="row" style="justify-content:space-between"><b>Nível ${J.L}</b><span class="mut">${mil(J.at)} de ${mil(J.de)} XP</span></div>${barra(J.at,J.de)}<div class="hrow"><span>Séries feitas</span><span class="xp">+${x.ser}</span></div>${x.comp?`<div class="hrow"><span>Treino completo</span><span class="xp">+${x.comp}</span></div>`:''}${x.recs.map(q=>`<div class="hrow"><span>Recorde em ${esc(q.n)}: ${br(q.kg)} kg (antes ${br(q.a)})</span><span class="gold">+${XP.recorde}</span></div>`).join('')}${sm?`<div class="hrow"><span>${g.chefe?'Missões e chefe do mês':'Missões da semana'}</span><span class="xp">+${sm}</span></div>`:''}</div>${(g.tit||[]).map(t=>`<div class="card" style="margin-top:12px"><span class="mut">Novo título</span><h2 class="gold">${t}</h2></div>`).join('')}${(l=>l.length?`<div class="card" style="margin-top:12px"><h2>Prontos para subir a carga</h2><p class="mut">Você bateu a meta em todas as séries. O app sugere a nova carga no próximo treino.</p>${l.map(e=>`<p style="margin-top:8px">${esc(e.n)}</p>`).join('')}</div>`:'')(s.ex.filter(e=>pronto(e.r,e.w||0,e.sets)&&pl(e)?.t=='sobe'))}${mudouFicha(s)?`<div class="card stack" style="margin-top:12px"><h2>Você mudou o treino hoje</h2><p class="mut">Quer que ${esc(s.nome)} fique assim nos próximos?</p><button style="border:1px solid var(--acc)" data-a="usaFicha" data-v="${s.id}">Usar assim nos próximos</button></div>`:''}${stats(s)}<button class="big pri" data-a="tab" data-v="treino">Fechar</button>${cheio?'':`<button class="big" style="margin-top:10px;border:1px solid var(--bor)" data-a="reabrir" data-v="${s.id}">Reabrir treino</button>`}`},
 cor(){const s=items[ui.cs];if(!s||s.x){ui.hv='';return V.hist()}
   return `<div class="row" style="padding:12px 0"><button class="ic" data-a="tab" data-v="hist" aria-label="Voltar ao histórico">‹</button><h2 class="g">Corrigir ${esc(s.nome)}</h2></div><p class="mut" style="margin-bottom:12px">${dtl(s.ini)}. O que você mudar é salvo na hora, e o XP e os recordes são refeitos.</p><div class="stack">${s.ex.map((e,i)=>e.sets.some(q=>q.ok)?`<div class="card"><h2>${esc(e.n)}</h2>${e.sets.map((q,j)=>q.ok?`<div class="row" style="margin-top:8px"><b style="flex:none;width:18px">${j+1}</b>${[['kg','kg'],...(par(e.n)?[['kg2','kg B']]:[]),['reps','reps']].map(([c,t])=>`<label class="g">${t}<input id="co${i}_${j}_${c}" data-i="cor" data-e="${i}" data-j="${j}" data-c="${c}" inputmode="${c=='reps'?'numeric':'decimal'}" autocomplete="off" value="${c=='reps'?esc(q.reps??''):br(q[c])}"></label>`).join('')}</div>`:'').join('')}</div>`:'').join('')}</div><button class="big pri" style="margin-top:14px" data-a="tab" data-v="hist">Pronto</button>`},
 rel(){const R=relatorio(),{h,v}=R,vazio=!h.n&&!h.cs.length,mx=Math.max(1,...h.sem.map(w=>w.n)),ev=(t,a,c)=>a.length?`<div class="card"><h2>${t}</h2>${a.map(e=>`<div class="hrow"><span>${esc(e.n)}</span><span class="${c}" style="flex:none">${e.de==e.ate?br(e.de):br(e.de)+' → '+br(e.ate)} kg</span></div>`).join('')}</div>`:'';
@@ -509,10 +620,11 @@ perfil(){if(ui.pv=='cfg')return V.config();if(ui.pv=='rank'&&N.on)return V.ranki
   ${top.length?`<div class="card" style="margin-top:14px"><h2>Maiores cargas</h2>${top.map(q=>`<div class="hrow"><span>${esc(q[0])}<br><span class="mut">${dt(q[2])}</span></span><span class="gold">${br(q[1])} kg</span></div>`).join('')}</div>`:''}
   <div class="card" style="margin-top:14px"><h2>Atributos</h2><p class="mut">Cada 10 séries num grupo ou 30 min de cardio valem 1 ponto.${(k=>k>=0&&v[k]>10?` Seu ponto mais forte é <b>${G[k]}</b>, no caminho de <span class="gold">${HEROI[G[k]]}</span>.`:'')(v.indexOf(Math.max(...v)))}</p><svg viewBox="0 0 340 280" style="width:100%;display:block" role="img" aria-label="${G.map((n,i)=>n+' '+v[i]).join(', ')}">${[90,60,30].map(k=>`<polygon points="${pol(()=>k)}" fill="none" stroke="var(--line)"/>`).join('')}<polygon points="${pol(i=>v[i]/mx*90)}" fill="rgb(var(--x)/.27)" stroke="rgb(var(--x))" stroke-width="3"/>${G.map((n,i)=>{const [x,y]=P(i,112);return `<text x="${x}" y="${y}" text-anchor="${x<165?'end':x>175?'start':'middle'}" font-size="16" fill="var(--mut)">${n}</text><text x="${x}" y="${y+20}" text-anchor="${x<165?'end':x>175?'start':'middle'}" font-size="20" font-weight="700" fill="var(--ink)">${v[i]}</text>`}).join('')}</svg></div>
   <details class="card" style="margin-top:14px"><summary><h2 class="g">Ranks</h2><span class="mut">${rank(J.L)} ▾</span></summary>${RANKS.map(q=>{const on=q[0]==rank(J.L),ja=J.L>=q[1];return `<div class="rkl ${on?'on':''} ${ja?'':'off'}">${emblema(q[0])}<span><b>${RN[q[0]][0]}</b><span class="mut">${RN[q[0]][1]}</span></span><span class="${on?'xp':'mut'}">${on?'você':'nv '+q[1]}</span></div>`}).join('')}</details>
-  <details class="card" style="margin-top:14px"><summary><h2 class="g">Como ganhar XP</h2><span class="mut">▾</span></summary>${[['Série feita',XP.serie],['Série de aquecimento',XP.aquec],['Drop ou rest-pause registrado',XP.tec],['Treino completo, uma vez por dia',XP.completo],['Recorde de carga em um exercício',XP.recorde],['Minuto de cardio, até 60 por dia',XP.min],['Maior distância em um tipo de cardio',XP.recorde],...SEMANA.map(m=>[m[4]+': '+m[0].toLowerCase(),m[2]])].map(q=>`<div class="hrow"><span>${q[0]}</span><span class="xp">+${q[1]}</span></div>`).join('')}<p class="mut" style="margin-top:8px">Dia de descanso não tira XP.</p></details>`},
+  <details class="card" style="margin-top:14px"><summary><h2 class="g">Como ganhar XP</h2><span class="mut">▾</span></summary>${comoXP().map(q=>`<div class="hrow"><span>${q[0]}</span><span class="xp">+${q[1]}</span></div>`).join('')}<p class="mut" style="margin-top:8px">Dia de descanso não tira XP.</p></details>`},
 config(){const v=cfg().voz!==false,f=cfg().falas!==false,bt=(a,t)=>`<button style="border:1px solid var(--acc)" data-a="${a}">${t}</button>`;
   return `<div class="row" style="padding:12px 0"><button class="ic" data-a="voltaP" aria-label="Voltar ao perfil">‹</button><h2 class="g" id="config" tabindex="-1">Configurações</h2></div><div class="stack">
   <section class="card stack"><h2>Aparência e voz</h2><label class="sw"><input type="checkbox" id="dp" data-i="dp" ${dp()?'checked':''}><span>Modo Deadpool<small>Cores, logo e falas do Deadpool no app inteiro</small></span></label><label class="sw"><input type="checkbox" id="falas" data-i="falas" ${f?'checked':''}>Mostrar frases durante o treino</label>${f?`<label class="sw"><input type="checkbox" id="voz" data-i="voz" ${v?'checked':''}>Ouvir as frases em voz alta</label>${v?bt('testaF','Testar a voz'):''}`:''}</section>
+  ${pausaHTML()}
   ${FLOK()?`<section class="card stack"><h2>Descanso fora do app</h2><label class="sw"><input type="checkbox" id="flut" data-i="flut" ${cfg().flut?'checked':''}><span>Cronômetro flutuante<small>Abre uma janelinha com o tempo a cada descanso. Ela continua na tela quando você troca de app, e o celular avisa quando o tempo acaba.</small></span></label>${cfg().flut&&window.Notification?.permission=='denied'?'<p class="mut">Os avisos do Mickey estão bloqueados neste celular. Libere nas configurações do Android para ser chamado quando o descanso acabar.</p>':''}</section>`:''}
   ${N.on?`<section class="card stack"><h2>Conta</h2>${contaHTML()}</section>`:''}
   <section class="card stack"><h2>Cópia dos treinos</h2><p class="mut">${window.claude?'Para levar treinos e histórico a outro aparelho ou link, copie aqui e traga lá.':N.on?'Seus treinos já ficam salvos na conta. A cópia é só uma garantia a mais.':'Tudo fica guardado neste aparelho. Salve uma cópia de vez em quando, para não perder nada se trocar de celular.'}</p><div class="two">${window.claude?bt('copiaDados','Copiar')+bt('trazDados','Trazer'):bt('salvaArq','Salvar cópia')+bt('trazCopia','Trazer cópia')}</div></section>
@@ -735,6 +847,9 @@ folga:["Folga! Sofá, pipoca e mão dentro da calça. Finalmente um exercício q
 feito:["Já treinou hoje, seu insaciável! Vai pra casa! Vai transar! Vai pagar um boleto!"]};
 /* sem "bateu a meta" para quem só volta a uma carga que já fez */
 FALASD.volta=FALASD.sugere.filter(f=>!/meta|última série|conhece os/i.test(f));
+/* no modo Deadpool os ranks não têm nome de anime, então as falas de rank que citam esses nomes não tocam */
+for(const r of 'DCBAS')FALASD['rank'+r+'d']=FALASD['rank'+r].filter(f=>!/Rock Lee|Zoro|Guts|Toji/.test(f));
+FALASD.chefe=FALASD.titulo.filter(f=>!/título/i.test(f));
 /* falas de "dois quilos" só quando o botão muda 2 ou 2,5 kg */
 const DOIS=()=>[2,2.5].includes(passo(E().n,'kg'));
 const fala=(k,sem)=>{if(cfg().falas===false)return '';let h=7;for(const c of String(sem))h=(h*31+c.charCodeAt(0))>>>0;let l=vozes().falas[k];if(!l)return '';if(dp()&&k=='gongo'&&T.dur==120)l=[...l,...FALASD.gongo2min];if(dp()&&k=='aberto'){const a=ativa();if(a&&dias(a.ini)=='ontem')l=[...l,...FALASD.abertoOntem]}if(dp()&&ui.v=='sessao'&&S()&&!DOIS()){const s=l.filter(f=>!/dois quilos/i.test(f));if(s.length)l=s}return l[h%l.length]},balao=(k,sem,fixo,dito)=>{const f=cfg().falas!==false&&dito||fala(k,sem);return !f?'':fixo||cfg().voz===false||!vozes().t[f]?`<p class="fala"><b>${nome()}</b>${f}</p>`:`<button class="fala" data-a="diz" data-v="${f}" aria-label="Ouvir ${nome()}: ${f}"><b>${nome()}</b><span>${f}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>`};
@@ -776,11 +891,12 @@ const kUlt=e=>{const t=dp()&&tecnica(e)?.t;return t=='drop'?'drop':t=='rest'?'re
 /* ao começar: metade das vezes, a fala do dia de peito, ombro, perna ou costas */
 function kDia(t){if(!dp()||Math.random()<.5)return 'dia';const n=nk(t.nome).match(/^treino (\d)$/)?.[1],c={};for(const e of t.ex){const g=grupo(e.n);if(g)c[g]=(c[g]||0)+(+e.s||0)}const g=n?['Peito','Ombros','Pernas','Costas'][n-1]:Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0];return FALASD['dia'+g]?'dia'+g:'dia'}
 /* missões da semana já cumpridas */
-const missoes=()=>{const w=jogo().sem[seg(Date.now())];return w?SEMANA.map((m,i)=>m[3](w)>=m[1]?i:-1).filter(i=>i>=0):[]};
+const missoes=()=>missoesHoje().filter(m=>m.ok);
 /* fala da tela final */
-function kFim(s){const g=ui.ganho||{},L=jogo().L,sobe=g.nv&&L>g.nv;if(sobe&&rank(L)!=rank(g.nv))return dp()&&s.ini%2?'rank':'rank'+rank(L);if(sobe)return 'nivel';if(dp()&&g.mis?.length)return 'missao'+g.mis[0];if(dp()&&g.tit?.length)return 'titulo';const falta=s.ex.flatMap(e=>e.sets).filter(q=>!q.ok).length;return !falta?'cheio':dp()&&falta==3&&s.ini%2?'parcial3':'parcial'}
+function kFim(s){const g=ui.ganho||{},L=jogo().L,t=festa(g).tipo;if(t=='rank')return !dp()?'rank'+rank(L):s.ini%2?'rank':'rank'+rank(L)+'d';if(dp()&&(t=='titulo'||t=='chefe'))return t;
+  if(g.nv&&L>g.nv)return 'nivel';if(dp()&&g.fala)return g.fala;const falta=s.ex.flatMap(e=>e.sets).filter(q=>!q.ok).length;return !falta?'cheio':dp()&&falta==3&&s.ini%2?'parcial3':'parcial'}
 /* fala de abertura: o navegador só libera som depois do primeiro toque */
-function kAbre(){const a=ativa(),u=feitas()[0],h=new Date().getHours(),d=deHoje();if(a&&dia0(a.ini)<dia0(Date.now()))return 'aberto';if(u&&dia0(Date.now())-dia0(u.ini)>=4*864e5)return 'sumiu';const ft=faltou();if(ft&&Math.random()<.6)return ft==1&&Math.random()<.4?'faltouOntem':'faltou';if(h<5)return 'madruga';if(h<8)return 'manha';if(Math.random()<.5){if(d&&feitas().some(s=>s.tid==d.id&&dia0(s.ini)==dia0(Date.now())))return 'feito';if(!d&&treinos().some(t=>t.dias?.length))return 'folga'}return 'abre'}
+function kAbre(){const a=ativa(),u=feitas()[0],h=new Date().getHours(),d=deHoje();if(a&&dia0(a.ini)<dia0(Date.now()))return 'aberto';if(u&&!pausado()&&dia0(Date.now())-dia0(u.ini)>=4*864e5)return 'sumiu';const ft=faltou();if(ft&&Math.random()<.6)return ft==1&&Math.random()<.4?'faltouOntem':'faltou';if(h<5)return 'madruga';if(h<8)return 'manha';if(Math.random()<.5){if(d&&feitas().some(s=>s.tid==d.id&&dia0(s.ini)==dia0(Date.now())))return 'feito';if(!d&&treinos().some(t=>t.dias?.length))return 'folga'}return 'abre'}
 let abriu=false,saiu=0;
 document.addEventListener('click',()=>{if(abriu)return;abriu=true;const p=pedido;setTimeout(()=>{if(dp()&&p==pedido&&!ringing)zoa(kAbre())},250)},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saiu=Date.now();else if(Date.now()-saiu>18e5)abriu=false});
@@ -806,7 +922,7 @@ function kSerie(j){const e=E(),q=e.sets[j],w=e.w||0,p=pl(e),k=S().id+e.n,m=chao(
   const subiu=p&&p.cs.some((c,i)=>q[c]>p.top[i]);if(p?.t=='sobe'&&!subiu&&e.sets.filter((x,i)=>i>=w&&x.ok).length==1)return 'manteve';
   return n&&n<m&&!subiu&&p?.t!='pesa'?m==12&&n==8?'menosReps12':'menosReps':''}
 /* dia de treino que passou em branco, de ontem até 3 dias atrás */
-function faltou(){const f=feitas(),l=treinos();if(!f.length)return 0;for(let i=1;i<4;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);if(f.some(s=>dia0(s.ini)==d.getTime()))return 0;if(l.some(t=>t.dias?.includes(d.getDay())))return i}return 0}
+function faltou(){const f=feitas(),l=treinos();if(!f.length||pausado())return 0;for(let i=1;i<4;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);if(f.some(s=>dia0(s.ini)==d.getTime()))return 0;if(l.some(t=>t.dias?.includes(d.getDay())))return i}return 0}
 const hojeS=()=>dia0(Date.now())/864e5|0,falaFim=s=>fala(kFim(s),s.id);
 const lista=l=>`<div class="sec"><h2>Meus treinos</h2><button class="txt" data-a="novo">+ Novo</button></div><div class="stack">${l.map(t=>{const u=ultimaDe(t);return `<div class="row"><button class="item g" data-a="comecar" data-v="${t.id}">${disco(t.cor)}<span><b>${esc(t.nome)}</b><span class="mut">${frase(t)}${resumo(t)}${u?', feito '+dias(u.ini):''}${estilo(t)?`<br><span class="gold" style="font-weight:500">Estilo ${estilo(t)}</span>`:''}</span></span></button><button data-a="editar" data-v="${t.id}" aria-label="Editar ${esc(t.nome)}" style="padding:8px 10px;font-size:15px;min-height:72px">Editar</button></div>`}).join('')}</div>`;
 const stats=s=>{const ok=s.ex.flatMap(e=>e.sets.filter(q=>q.ok)),v=s.ex.reduce((a,e)=>a+e.sets.reduce((b,q)=>b+(q.ok?volQ(e.n,q):0),0),0);return `<div class="stats" style="--card:var(--card3)"><div><b>${Math.max(1,Math.round((s.fim-s.ini)/6e4))} min</b><span class="mut">duração</span></div><div><b>${ok.length}</b><span class="mut">séries</span></div><div><b>${Math.round(v).toLocaleString('pt-BR')}</b><span class="mut">kg no total</span></div></div>`};
@@ -867,7 +983,9 @@ function comecar(id){const t=items[id];if(!t?.ex.length)return toast('Esse trein
 const fimDe=s=>{const u=Math.max(0,...s.ex.flatMap(e=>e.sets.filter(q=>q.ok).map(q=>q.t||0)));return u&&Date.now()-u>18e5?Math.max(u,s.ini+6e4):Date.now()};
 const SEMPESO=/abdom|prancha|flexao|barra fixa|mergulho|paralela|burpee|along|corda naval|polichinelo/;
 const temSerie=s=>s.ex.some(e=>e.sets.some(q=>q.ok));
-function encerra(s){const a=jogo(),ta=titulos(a),ma=missoes();s.fim=fimDe(s);put(s);const d=jogo();ui.ganho={xp:d.xp-a.xp,nv:a.L,tit:titulos(d).filter(t=>!ta.includes(t)),mis:missoes().filter(i=>!ma.includes(i))};if(T.rest)zerar()}
+/* s.pl guarda o plano que valia neste treino */
+function encerra(s){const a=jogo(),ta=titIds(a),ma=missoes().map(m=>m.id);s.fim=fimDe(s);s.pl??=planoHoje();put(s);const d=jogo(),t=ganhos(d).filter(t=>!ta.includes(t[4])),m=missoes().filter(m=>!ma.includes(m.id));
+  ui.ganho={xp:d.xp-a.xp,nv:a.L,tit:t.map(t=>t[0]),tid:t.map(t=>t[4]),mis:m.map(m=>m.id),fala:m.find(m=>m.fala)?.fala||'',chefe:d.chefes.find(c=>!a.chefes.includes(c))||0};if(T.rest)zerar()}
 function descarta(s){s.x=1;put(s);zoa('descarta');if(T.rest)zerar();toast('Treino descartado',()=>{delete s.x;put(s);render()})}
 function terminar(){const s=items[ui.sid],ok=s.ex.flatMap(e=>e.sets).filter(q=>q.ok).length,f=s.ex.flatMap(e=>e.sets).length-ok;const go=()=>{encerra(s);ui.v='fim';render(1);falar(falaFim(s))},desc=()=>{descarta(s);ui.v='';render(1)};
   if(!ok)return pergunta('Nenhuma série marcada','Marque ✓ nas séries que você fez para elas entrarem no histórico.',[['Voltar ao treino'],['Descartar este treino',desc]]);
@@ -898,6 +1016,7 @@ function poeCarga(e,p,d){e.sets.forEach((q,j)=>{if(j<(e.w||0)||q.ok)return;p.cs.
 function mudaAj(n,o){const a=items[eid(n)]||{id:eid(n),k:'e'};delete a.x;put(Object.assign(a,{n},o))}
 const limpo=()=>{const d=ui.draft,o=items[d.id];return JSON.stringify([d.nome,d.cor,d.dias||[],d.ex])==JSON.stringify(o?[o.nome,o.cor,o.dias||[],o.ex]:['',d.cor,[],[{n:'',s:3,r:'10',d:60}]])};
 const A={
+pausaJ(){const p=pausas(),a=p.find(q=>!q[1]);if(a)a[1]=Date.now();else p.push([Date.now(),0]);put({...items.pausaJ,id:'pausaJ',k:'c',x:0,p});render();toast(a?'Pausa encerrada. Bom retorno!':'Sequência pausada')},
 tab(v){pararPrevia();ui.tab=v;if(v=='treino'){if(ui.v!='edit'&&ui.v!='sessao')ui.v=''}else if(v=='hist')ui.hv='';else if(v=='perfil')ui.pv='';render(1)},
 sair(){ui.v='';render(1)},reabrir(v){const s=items[v];if(!s||ativa())return toast('Termine antes o treino que está aberto.');s.fim=0;put(s);ui.sid=v;ui.v='sessao';ui.ganho=null;render(1);toast('Treino reaberto')},config(){pararPrevia();ui.tab='perfil';ui.pv='cfg';render(1);$('config').focus({preventScroll:true})},voltaP(){ui.pv='';render(1)},salvaAb(v){const a=items[v];if(!temSerie(a)){descarta(a);return render(1)}encerra(a);ui.sid=v;ui.v='fim';render(1);falar(falaFim(a))},voltarS(v){ui.sid=v;ui.v='sessao';render(1)},comecar(v){const a=ativa();if(a)return pergunta('Já existe um treino em andamento',a.nome+' ainda não foi terminado.',[[temSerie(a)?'Salvar '+a.nome+' e começar este':'Descartar '+a.nome+' e começar este',()=>{temSerie(a)?encerra(a):descarta(a);comecar(v)}],['Continuar '+a.nome,()=>A.voltarS(a.id)],['Cancelar']]);comecar(v)},
 novo(){ui.draft={id:uid('t'),k:'t',nome:'',cor:CORES[treinos().length%CORES.length],ord:Date.now(),ex:[{n:'',s:3,r:'10',d:60}]};ui.v='edit';render(1)},
@@ -915,7 +1034,7 @@ kg(v,j,b){const c=b.dataset.c;setKg(j,Math.round(Math.max(0,(E().sets[j][c]||0)+
 ok(_,j,el){const s=S(),e=E(),q=e.sets[j],dv=!q.ok&&duvida(e,q);
   if(dv)return pergunta(br(dv.v)+' kg está certo?',(dv.ref?'Seu máximo em '+dv.n+' até agora foi '+br(dv.ref)+' kg.':'É uma carga bem alta para '+dv.n+'.'),[['Está certo',()=>{e['conf'+dv.c]=dv.v;A.ok(_,j,document.querySelector(`#app [data-a=ok][data-j="${j}"]`))}],['Corrigir',()=>$(dv.c+'_'+j)?.focus()]]);
   const chave=s.id+'.'+s.i+'.'+j;q.ok=!q.ok;let rec=false;
-  if(q.ok){const mo=motivo(e,pl(e));if(mo=='dor'||mo=='lesao')e.men=mo;q.t=Date.now();const b=el.getBoundingClientRect(),m=jogo().best.get(nk(e.n)),d=document.createElement('div');rec=m!=null&&q.kg>m&&!e.sets.some(z=>z!=q&&z.ok&&z.kg>m);d.className='voa';d.textContent='+'+(j<(e.w||0)?XP.aquec:XP.serie)+' XP';d.style.cssText=`left:${b.left-30}px;top:${b.top-10}px;${rec?'color:var(--gold)':''}`;document.body.append(d);setTimeout(()=>d.remove(),1000)}
+  if(q.ok){const mo=motivo(e,pl(e));if(mo=='dor'||mo=='lesao')e.men=mo;q.t=Date.now();const b=el.getBoundingClientRect(),d=document.createElement('div');rec=ehRecorde(s,e,q);d.className='voa';d.textContent='+'+(j<(e.w||0)?XP.aquec:XP.serie)+' XP';d.style.cssText=`left:${b.left-30}px;top:${b.top-10}px;${rec?'color:var(--gold)':''}`;document.body.append(d);setTimeout(()=>d.remove(),1000)}
   put(s);const y=scrollY;render();scrollTo(0,y);
   if(rec){falar(fala('recorde',chave+q.kg));toast('Recorde de carga! +'+XP.recorde+' XP ao terminar. '+fala('recorde',chave+q.kg));$('toast').classList.add('rec')}
   /* exercício com peso e série sem carga: avisa uma vez, sem travar */
