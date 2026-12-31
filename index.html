@@ -169,7 +169,8 @@ async function ligar(){try{
    O aparelho continua sendo a fonte: tudo funciona sem conta e sem internet. Com a conta, cada registro
    vai para pessoas/{uid}/itens/{id} como {j: JSON, u: última mudança, s: hora do servidor}.
    mt.nuvem guarda de quem são os dados deste aparelho, até onde já foi lido e o que já foi enviado. */
-const NUVEM=null; /* firebaseConfig do projeto; com null, o login não aparece */
+/* firebaseConfig do projeto: identifica o app, não é senha; quem protege os dados é o firestore.rules. Com null, o login não aparece */
+const NUVEM={apiKey:'AIzaSyD3S2wmgdrHHSdCWGEj6huZE5rP1icvFT4',authDomain:'mickey-treino.firebaseapp.com',projectId:'mickey-treino',storageBucket:'mickey-treino.firebasestorage.app',messagingSenderId:'649742071138',appId:'1:649742071138:web:6e8232276c7362429ae83b'};
 const FB='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 const N={on:!!NUVEM&&!window.claude,m:null,user:null,st:'',vez:null,tm:0,e:Object.assign({uid:'',visto:0,env:{}},jget('mt.nuvem'))};
 const salvaN=()=>jset('mt.nuvem',N.e),faltam=()=>Object.values(items).filter(i=>(i.u||1)>(N.e.env[i.id]||0));
