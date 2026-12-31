@@ -998,10 +998,6 @@ const deHojeS=s=>!!s&&dia0(s.ini)==dia0(Date.now());
 const reabreBt=s=>deHojeS(s)?`<button class="txt" data-a="reabrir" data-v="${s.id}">Reabrir</button>`:'';
 const SEMPESO=/abdom|prancha|flexao (?!de perna|de joelho|plantar)|flexao$|barra fixa|chin.?up|pull.?up|mergulho|paralela|burpee|along|corda naval|polichinelo|elevacao de (pernas|joelhos)|escalador/;
 const temSerie=s=>s.ex.some(e=>e.sets.some(q=>q.ok));
-/* o dia virou com o app aberto: Início, sequência e missões precisam ser refeitos */
-let diaTela=dia0(Date.now());
-function viraDia(){const d=dia0(Date.now());if(d==diaTela||document.hidden||ocupado()||ringing)return;diaTela=d;GC=null;if(ui.v!='sessao')render()}
-setInterval(viraDia,15e3);document.addEventListener('visibilitychange',viraDia);
 function encerra(s){const a=jogo(),ta=titulos(a),ma=missoes();s.fim=fimT(s);delete s.re;put(s);const d=jogo();ui.ganho={xp:d.xp-a.xp,nv:a.L,tit:titulos(d).filter(t=>!ta.includes(t)),mis:missoes().filter(i=>!ma.includes(i))};if(T.rest)zerar()}
 function descarta(s){s.x=1;put(s);zoa('descarta');if(T.rest)zerar();toast('Treino descartado',()=>{delete s.x;put(s);render()})}
 function terminar(){const s=items[ui.sid],ok=s.ex.flatMap(e=>e.sets).filter(q=>q.ok).length,f=s.ex.flatMap(e=>e.sets).length-ok;const go=()=>{encerra(s);ui.v='fim';render(1);falar(falaFim(s))},desc=()=>{descarta(s);ui.v='';render(1)};
@@ -1062,6 +1058,10 @@ function alivia(e){if(!leveOn()||e.men||e.sets.some(q=>q.ok))return e;const p=pl
   e.lv=t;e.men='leve';e.sets=e.sets.slice(0,w+Math.ceil((t-w)*.6));
   e.sets.forEach((q,j)=>{if(j>=w)p.cs.forEach((c,i)=>{const v=q[c],s=passo(e.n,c);if(v)q[c]=p.sg[i]<0?Math.round(v/.9/s)*s:Math.min(v,Math.max(s,Math.round(v*.9/s)*s))})});return e}
 function cheio(e){if(e.men!='leve')return;const m=montaSets(e.n,e.r,Math.max(e.lv||0,e.sets.length),e.w||0);e.sets=m.map((q,j)=>e.sets[j]?.ok?e.sets[j]:q);delete e.men;delete e.lv}
+/* o dia virou com o app aberto: Início, sequência e missões precisam ser refeitos */
+let diaTela=dia0(Date.now());
+function viraDia(){const d=dia0(Date.now());if(d==diaTela||document.hidden||ocupado()||ringing)return;diaTela=d;GC=null;if(ui.v!='sessao')render()}
+setInterval(viraDia,15e3);document.addEventListener('visibilitychange',viraDia);
 function mudaAj(n,o){const a=items[eid(n)]||{id:eid(n),k:'e'};delete a.x;put(Object.assign(a,{n},o))}
 const limpo=()=>{const d=ui.draft,o=items[d.id];return JSON.stringify([d.nome,d.cor,d.dias||[],d.ex])==JSON.stringify(o?[o.nome,o.cor,o.dias||[],o.ex]:['',d.cor,[],[{n:'',s:3,r:'10',d:60}]])};
 const A={
