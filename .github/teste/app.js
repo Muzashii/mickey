@@ -64,6 +64,8 @@ async function treino(b, url, dp) {
     await p.waitForTimeout(500);
     confere('treino terminado', (await sessao()).fim > 0);
 
+    /* a tela de fim pode esconder o menu */
+    if (!await visivel('nav [data-v=cardio]')) await toca(p.locator('#app [data-a=tab][data-v=treino]'));
     for (const aba of ['cardio', 'tempo', 'hist', 'perfil', 'treino']) {
       await toca(p.locator(`nav [data-v=${aba}]`));
       await p.waitForTimeout(150);

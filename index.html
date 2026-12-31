@@ -1505,7 +1505,7 @@ kg(v,j,b){const c=b.dataset.c;setKg(j,Math.round(Math.max(0,(E().sets[j][c]||0)+
 ok(_,j,el){const s=S(),e=E(),q=e.sets[j],dv=!q.ok&&duvida(e,q);
   if(dv)return perguntaDv(dv,()=>{e['conf'+dv.c]=dv.v;A.ok(_,j,document.querySelector(`#app [data-a=ok][data-j="${j}"]`))},()=>$(dv.c=='reps'?'rp'+j:dv.c+'_'+j)?.focus());
   const chave=s.id+'.'+s.i+'.'+j;q.ok=!q.ok;let rec=null;const eraRR=e.rr,eraT=q.t;if(!q.ok)delete e.rr;
-  if(q.ok){const mo=motivo(e,pl(e));if(mo=='dor'||mo=='lesao')e.men=mo;q.t=Date.now();rec=ehRecorde(s,e,q)?recorde(e,q,j):null;const b=el.getBoundingClientRect(),d=document.createElement('div');d.className='voa';d.textContent='+'+(j<(e.w||0)?XP.aquec:XP.serie)+' XP';d.style.cssText=`left:${b.left-30}px;top:${b.top-10}px;${rec?'color:var(--gold)':''}`;document.body.append(d);setTimeout(()=>d.remove(),1000)}
+  if(q.ok){const mo=motivo(e,pl(e));if(mo=='dor'||mo=='lesao')e.men=mo;q.t=Date.now();rec=!nova(s.ini)||ehRecorde(s,e,q)?recorde(e,q,j):null;const b=el.getBoundingClientRect(),d=document.createElement('div');d.className='voa';d.textContent='+'+(j<(e.w||0)?XP.aquec:XP.serie)+' XP';d.style.cssText=`left:${b.left-30}px;top:${b.top-10}px;${rec?'color:var(--gold)':''}`;document.body.append(d);setTimeout(()=>d.remove(),1000)}
   put(s);const y=scrollY,fy=()=>$('faixaC')?.nextElementSibling?.getBoundingClientRect().top||0,y0=fy();render();scrollTo(0,y);/* a faixa mudou de altura: a série não sai do lugar */if(fy()!=y0)scrollBy(0,fy()-y0);
   if(rec){falar(fala('recorde',chave+q.kg));toast('Recorde de carga! '+rec.n+': '+br(rec.kg)+' kg. '+fala('recorde',chave+q.kg));$('toast').classList.add('rec')}
   /* exercício com peso e série sem carga: avisa uma vez, sem travar */
