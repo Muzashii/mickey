@@ -6,7 +6,7 @@ Aplicativo de treino para celular, gamificado como um RPG e com um treinador ran
 
 - **Treinos:** ficha por dia da semana, exercício por exercício, com carga, repetições por série, conjugados, aquecimento, drop e rest-pause.
 - **Cargas:** últimas cargas de cada exercício, sugestão de progressão, aviso de carga fora do comum e gráfico de evolução.
-- **Descanso:** cronômetro que começa ao marcar a série e avisa com vibração, gongo e a fala do Mickey.
+- **Descanso:** cronômetro que começa ao marcar a série e avisa com vibração, gongo e a fala do Mickey. A barra mostra a próxima série, e a tela fica acesa durante o treino.
 - **Cardio:** registro ao vivo ou manual, com distância, ritmo e XP.
 - **Jogo:** XP, níveis, ranks de E a S, missões da semana, atributos e títulos.
 - **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo e a voz do app inteiro por 203 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
