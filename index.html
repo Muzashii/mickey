@@ -241,6 +241,55 @@ body:has(.fimt) nav{display:none}body:has(.fimt) #app{padding-bottom:24px;overfl
 @media(max-width:299px){.evt>p:first-child{font-size:34px}.evt>p+p{text-align:left}.mapa .r{display:none}.gm{grid-template-columns:58px minmax(0,1fr) 22px;gap:6px}.evh .seg button{flex:1 0 auto}.cal.cm{gap:2px}
  .pfg .pf{flex-wrap:wrap}.pfg .pf>div{flex:1 0 100%}.meds{grid-template-columns:repeat(2,minmax(0,1fr))}.pfg .tres b{font-size:28px}.tre summary,#diaL .row,.mes{flex-wrap:wrap}.tre summary .g,#diaL .row>.g{flex:1 0 60%}.mes .g{flex:1 0 100%}.mais summary .mut{display:none}
  .mapa .f{font-size:22px}.lcor input{padding:6px 4px}.lcor{display:grid;gap:6px;grid-template-columns:18px minmax(0,1fr) 48px}.lcor label{grid-column:2}.lcor .chk{grid-area:1/3/span 2}.radar text{font-size:22px}}
+/* ---------- grupo de amigos ---------- */
+nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,112px)}nav button{position:relative;-webkit-text-size-adjust:none;text-size-adjust:none}
+.gnv{position:absolute;top:5px;left:calc(50% + 5px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;line-height:20px;text-align:center}
+.gav{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--card);color:var(--acc);font-size:17px;font-weight:800;box-shadow:inset 0 0 0 2px var(--steel)}
+.gav img{width:100%;height:100%;object-fit:cover}.sis .gav,.card.alto .gav,.gms.eu .gav{background:var(--bg)}
+.gcab{display:flex;align-items:center;gap:2px;padding-top:10px}.gnm{flex:1;display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 8px 4px 0;background:none;text-align:left}
+.gnm h1{font-size:28px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:2px}.gnm .ico{width:20px;height:20px;color:var(--acc)}.gcab .ic{background:none;color:var(--acc)}.gcab .ic:last-child{margin-right:-12px}
+.gsg{margin:8px 0 12px}.gsg button{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink)}.gsg i{min-width:22px;padding:0 6px;border-radius:11px;background:var(--acc);color:var(--bg);font-size:13px;font-style:normal;line-height:22px}
+.gav2{border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin-bottom:12px;font-size:15px}.gav2 .txt{padding:0 8px 0 0;min-height:44px;display:block}
+/* pódio: a ordem na página é 1º, 2º, 3º; só o desenho põe o 1º no meio */
+.pod{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;border-bottom:3px solid var(--steel)}.pod li:nth-child(1){order:2}.pod li:nth-child(2){order:1}.pod li:nth-child(3){order:3}
+.pod button{display:grid;justify-items:center;gap:4px;width:100%;padding:0;background:none;line-height:1.2}.pod .gav{width:52px;height:52px}.pod .n{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.pod .b{display:grid;align-content:start;justify-items:center;width:100%;height:var(--h);margin-top:4px;padding-top:8px;background:var(--card);border-radius:var(--c1) var(--c1) 0 0;font-size:13px;color:var(--mut)}.pod .b b{font-size:34px;font-weight:800;line-height:1;color:var(--ink)}
+.dp .pod .b{border:2px solid #000;border-bottom:0}.pod .p1 .gav{width:68px;height:68px;box-shadow:none;border:3px solid var(--ouro)}.pod .p1 .b{background:var(--ouro)}.pod .p1 .b,.pod .p1 .b b{color:#1c1200}.pod .eu .n{color:var(--acc)}
+.gls{list-style:none;margin:6px 0 0;padding:0}.gls button{display:grid;grid-template-columns:34px 40px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:60px;padding:6px 8px 6px 0;background:none;border-radius:0;border-bottom:1px solid var(--line);text-align:left;line-height:1.25}
+.gls .p{text-align:center;color:var(--mut)}.gls .n{overflow-wrap:anywhere}.gls small{display:block;font-size:15px;font-weight:500;color:var(--mut)}.gls .d{text-align:right;font-size:20px;font-weight:800}.gls .d small{font-size:13px}.gls .eu button{background:rgb(var(--x)/.09);box-shadow:inset 3px 0 0 var(--xp)}
+.gfr{font-size:17px;font-weight:700;margin-top:14px;text-align:center;text-wrap:balance}
+/* conversa: um fio só, com os treinos em cartões largos e as mensagens em balões */
+.gfe{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;overflow-anchor:none;padding-bottom:16px}.gdia{display:flex;align-items:center;gap:12px;margin:8px 0 0;font-size:15px;font-weight:700;color:var(--mut)}.gdia::before,.gdia::after{content:"";flex:1;height:1px;background:var(--line)}.gdia.nova{color:var(--xp)}
+.gp{padding:0;overflow:hidden}.gph{display:flex;align-items:center;padding:4px 4px 4px 0}.gpq{flex:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 12px;background:none;text-align:left;line-height:1.2}.gpq .g{overflow-wrap:anywhere}.gpq small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.lix{display:grid;place-items:center;flex:none;width:44px;min-height:44px;padding:0;background:none;color:var(--mut)}.lix .ico{width:20px;height:20px}
+.gft{position:relative;display:block;width:100%;padding:0;border-radius:0;aspect-ratio:1;background:var(--card3)}.gft:active{transform:none!important}.gft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gft img:not([src]){visibility:hidden}.gft:focus-visible{outline-offset:-4px}
+.gft>span{position:absolute;inset:0;display:grid;place-items:center;padding:20px;font-size:15px;color:var(--mut)}.gft .chip{position:absolute;left:10px;bottom:10px;background:#000c;color:#fff}.gft img[src]+span{visibility:hidden}
+.gpc{padding:12px 14px 2px}.gpc h3{font-size:20px;line-height:1.2;overflow-wrap:anywhere}.gpr{font-size:15px;color:var(--mut);margin-top:2px}.gpr b{color:var(--ouro)}.gtx{white-space:pre-wrap;overflow-wrap:anywhere}.gpc .gtx{margin-top:8px}
+.gpc summary{min-height:44px;gap:4px;font-size:15px;font-weight:700;color:var(--acc)}.gpc summary .ico{width:18px;height:18px}.gpc [open] summary .ico{rotate:180deg}.gpc .exs{margin:0 0 8px}
+.grs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 14px 12px}.grs button{min-width:48px;min-height:44px;padding:4px 10px;background:var(--bg);border:1px solid var(--line);font-size:17px}.grs [aria-pressed=true]{border:2px solid var(--ink)}.grs .rg{border:0;background:none;color:var(--acc);font-size:15px}
+.gms{display:grid;grid-template-columns:44px minmax(0,auto) auto;justify-content:start;align-items:end;gap:0 8px}.gms.eu{grid-template-columns:auto minmax(0,auto);justify-content:end}#app .gms>.gpa{width:44px;padding:0;display:grid;place-items:center;min-height:44px;background:none;border-radius:50%}
+.gbl{padding:8px 12px;border-radius:var(--c3) var(--c3) var(--c3) 2px;background:var(--card2);border:var(--contorno);line-height:1.3}.gms.eu .gbl{background:var(--card);border-radius:var(--c3) var(--c3) 2px}.gbl b{display:block;font-size:15px;color:var(--acc);overflow-wrap:anywhere}.gbl small{display:block;text-align:right;font-size:13px;color:var(--mut)}
+.gms .grs{grid-column:2/-1;padding:4px 0 0}.gms.eu .grs{grid-column:1/-1;justify-content:flex-end}.gsv{font-size:13px;color:var(--mut);text-align:center}
+.gcp{position:fixed;z-index:4;left:0;right:0;bottom:68px;background:var(--bg);border-top:1px solid var(--line)}.gcp form{display:flex;align-items:flex-end;gap:6px;max-width:560px;margin:auto;padding:8px 8px 8px 4px}
+.gcp textarea{flex:1;min-height:48px;max-height:132px;padding:11px 12px;line-height:1.35;resize:none;border-radius:var(--c2)}.gcp button{flex:none;width:48px;padding:0;display:grid;place-items:center;background:none;color:var(--acc)}.gcp .env{color:var(--ink);background:var(--card)}
+@supports (field-sizing:content){.gcp textarea{field-sizing:content}}
+.gdn{position:fixed;z-index:4;right:16px;bottom:144px;background:var(--ink);color:var(--bg);box-shadow:0 4px 16px #000a;display:flex;align-items:center;gap:6px}
+body:has(#rest:not([hidden])) .gcp{bottom:160px}body:has(#rest:not([hidden])) .gdn{bottom:236px}body:has(#rest:not([hidden])) .gfe{padding-bottom:100px}
+/* teclado aberto: o menu sai e o campo encosta no teclado, medido em --tec */
+body.digita nav,body.digita #rest{display:none!important}body.digita .gcp{bottom:var(--tec,0px)!important}body.digita #app{padding-bottom:calc(var(--tec,0px) + 84px)}body.digita .gdn{bottom:calc(var(--tec,0px) + 76px)!important}
+/* postar */
+body:has(.po) nav{display:none}body:has(.po) #app{padding-bottom:0}.pfo{display:block;max-width:100%;max-height:36vh;max-height:36dvh;margin:auto;border-radius:var(--c2)}.pop{position:sticky;bottom:0;margin:0 -16px;padding:10px 16px 12px;background:var(--bg);border-top:1px solid var(--line)}.pvz{display:grid;place-items:center;gap:8px;padding:28px 16px;border:2px dashed var(--bor);border-radius:var(--c2);text-align:center}.pvz .ico{width:44px;height:44px;color:var(--acc)}
+.cam{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.2}
+/* foto em tela cheia */
+#dlg:has(.gz){padding:0;background:#000}#dlg>.gz{display:flex;flex-direction:column;max-width:none;height:100vh;height:100dvh;padding:0;border:0;border-radius:0;background:#000;color:#fff}.gz>div{display:flex;align-items:center;gap:8px;padding:8px 4px 8px 16px}.gz h2{flex:1;font-size:17px}.gz h2 small{display:block;font:500 15px/1.3 "Saira Semi Condensed",sans-serif;letter-spacing:0}
+.gz button{background:none;color:#fff}.gz img{flex:1;min-height:0;width:100%;object-fit:contain;touch-action:pinch-zoom}
+/* convite, perfil do amigo e ajustes */
+.cod{font-size:34px;font-weight:800;letter-spacing:.08em;text-align:center;padding:12px 4px;border-radius:var(--c1);background:var(--bg);overflow-wrap:anywhere;user-select:all}.cod small{display:block;font-size:15px;font-weight:500;letter-spacing:0;color:var(--mut)}
+.gve{margin:0;padding-left:20px;font-size:15px;line-height:1.45}#dlg .erro:empty{display:none}#dlg button[data-g]:not(.pri,.txt){background:var(--card)}
+.pfg .gav.gr{width:92px;height:92px;font-size:34px;position:relative;overflow:visible}.gav.gr>img{border-radius:50%}.gav.gr .emb{position:absolute;right:-18px;bottom:-14px;width:56px}.dia1>.tre>summary{padding:4px 0}
+.gmb{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border-top:1px solid var(--line)}.gmb .g{overflow-wrap:anywhere;line-height:1.25}.gmb small{display:block;color:var(--mut);font-size:15px;font-weight:500}
+@media(max-width:299px){nav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);height:96px}nav button{min-height:48px}.gcab{flex-wrap:wrap}.gnm{flex:1 0 100%}.pod .gav,.pod .p1 .gav{width:40px;height:40px}.pod .b b{font-size:28px}.gls button{grid-template-columns:26px minmax(0,1fr) auto}.gls .gav{display:none}
+ .gcp{bottom:96px}.gdn{bottom:172px}#rest{bottom:104px}.cod{font-size:28px}.gmb{flex-wrap:wrap}.gms>.grs{grid-column:1/-1}.gnm h1{font-size:20px}}
 details summary{cursor:pointer;min-height:48px;list-style:none;display:flex;gap:14px;align-items:center}summary::-webkit-details-marker{display:none}
 </style>
 <main id="app" tabindex="-1"></main>
@@ -248,7 +297,8 @@ details summary{cursor:pointer;min-height:48px;list-style:none;display:flex;gap:
 <nav aria-label="Seções">
 <button data-a="tab" data-v="treino"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M9 6v12M15 6v12M9 12h6"/></svg>Treino</button>
 <button data-a="tab" data-v="cardio"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span id="navc">Cardio</span></button>
-<button data-a="tab" data-v="tempo"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Cronômetro</button>
+<button data-a="tab" data-v="tempo"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Tempo</button>
+<button data-a="tab" data-v="grupo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18.500 14.500c2 .8 3 2.800 3.200 5.500"/></svg>Grupo<span class="gnv" id="navg" hidden></span></button>
 <button data-a="tab" data-v="hist"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l4-5 4 3 5-8"/></svg>Evolução</button>
 <button data-a="tab" data-v="perfil"><svg viewBox="0 0 24 24"><path d="M12 3l8 5v8l-8 5-8-5V8zM8 13l4-3 4 3"/></svg>Perfil</button></nav>
 <div id="toast" role="status" hidden></div>
@@ -256,6 +306,7 @@ details summary{cursor:pointer;min-height:48px;list-style:none;display:flex;gap:
 <div id="ring" class="over" role="alertdialog" aria-label="Tempo esgotado" hidden></div>
 <div id="dlg" class="over" role="dialog" aria-modal="true" hidden></div>
 <datalist id="exs"></datalist>
+<input type="file" id="gfc" accept="image/*" capture="environment" aria-label="Foto do treino pela câmera" hidden><input type="file" id="gfg" accept="image/*" aria-label="Foto do treino da galeria" hidden>
 <input type="file" id="mus" accept="audio/*" hidden>
 <input type="file" id="fotoi" accept="image/*" aria-label="Foto do perfil" hidden><input type="file" id="arq" accept=".json,application/json,text/plain" hidden>
 <script>
@@ -314,9 +365,11 @@ function confere(it,rigor){
     s:{tid:ref,nome:txt(200),cor,ini:dia,fim:tempo,i:num0(0,999,0),ex:lista(exS)},
     r:{tipo:txt(40),seg:num0(0,1e7,0),km:num0(0,1e5),esf:txt(20),ini:dia},
     e:{n:txt(300),nota:txt(2000)},c:{nick:txt(60),al:txt(20)},
+    g:{g:v=>/^\w{20}$/.test(v)?v:quebra(),n:v=>txt(40)(v)?.replace(/[<>"]/g,''),ap:v=>txt(24)(v)?.replace(/[<>"]/g,''),pc:sim,pf:sim,lf:v=>v==null||/^\d{4}-\d\d-\d\d$/.test(v)?v:ruim('')},
     f:{d:v=>v==null||/^data:image\/jpeg;base64,[\w+/=]+$/.test(v)?v:ruim('')}};
   if(!eObj(it)||!IDOK.test(it.id)||!/^[a-z]{1,8}$/.test(it.k))quebra();
   const r=obj({...C[it.k],id:v=>v,k:v=>v,u:num0(0,9e15,0),x:sim},it);
+  if(r.k=='g'&&r.id!='gr_'+r.g)quebra();
   if(r.x)return r;
   if(r.ex?.some(e=>e.n==null||r.k=='s'&&!e.sets)||r.k=='t'&&!r.ex||(r.k=='s'||r.k=='r')&&!r.ini||r.k=='s'&&!r.ex?.length)quebra();
   if(r.k=='s'&&!(r.i<r.ex.length))r.i=0;
@@ -329,7 +382,7 @@ function carrega(){const o={},ruins={};let cru=null,d;try{cru=localStorage.getIt
 /* a tela guardada também é conferida: um pedaço faltando não pode deixar o app em branco */
 function arrumaUi(u){if(!u||typeof u!='object'||Array.isArray(u))return {};const o=k=>u[k]&&typeof u[k]=='object'?u[k]:null;
   try{u.draft=o('draft')&&confere(u.draft)}catch{u.draft=null}if(u.v=='edit'&&!u.draft?.ex?.length)u.v='';
-  u.cl=o('cl');if(u.cl&&!(u.cl.t0>=0&&u.cl.acc>=0))u.cl=null;u.cd=o('cd');u.cola=arrumaCola(o('cola'));if(u.v=='cola'&&!u.cola)u.v='';
+  u.cl=o('cl');if(u.cl&&!(u.cl.t0>=0&&u.cl.acc>=0))u.cl=null;u.cd=o('cd');u.cola=arrumaCola(o('cola'));u.po=arrumaPo(o('po'));u.gtx=o('gtx')||{};if(u.v=='cola'&&!u.cola)u.v='';
   u.pd=Array.isArray(u.pd)?u.pd.filter(d=>d>=0&&d<7):[];return u}
 const relogio=(t,p,ks)=>t&&typeof t=='object'&&ks.every(k=>typeof t[k]=='number'&&isFinite(t[k]))?t:p;
 
@@ -366,17 +419,17 @@ const N={on:!!NUVEM&&!window.claude,m:null,user:null,st:'',vez:null,tm:0,e:Objec
 N.e.dentro??=N.e.uid?1:0;const fora=()=>N.on&&!N.e.dentro;
 /* sem espaço para os treinos, não anota que eles chegaram: senão a nuvem não os mandaria de novo */
 const salvaN=()=>{if(!CHEIO.has('mt.items'))jset('mt.nuvem',N.e)},faltam=()=>Object.values(items).filter(i=>(i.u||1)>(N.e.env[i.id]||0));
-const ocupado=()=>{const f=document.activeElement;return ui.v=='edit'||ui.v=='cola'||!!ui.cd||!$('dlg').hidden||!!f&&f.matches('#app input')};
+const ocupado=()=>{const f=document.activeElement;return ui.v=='edit'||ui.v=='cola'||!!ui.cd||!!ui.po||!$('dlg').hidden||!!f&&f.matches('#app input,#app textarea')};
 const nuTxt=()=>!N.user?(N.st!='erro'&&navigator.onLine?'Conectando à sua conta…':'Sem conexão com a nuvem agora. Os treinos ficam guardados aqui e vão sozinhos depois.'):N.st=='erro'?'Sem conexão com a nuvem agora. O que falta enviar está guardado aqui e vai sozinho depois.':N.st=='junta'?'As séries deste treino estão guardadas aqui e vão para a conta em até 2 minutos.':N.st=='indo'||faltam().length?'Salvando na sua conta…':'Tudo salvo na sua conta.';
 const nuSt=s=>{N.st=s;if($('nux'))$('nux').textContent=nuTxt()};
 const carregaFB=()=>N.m??=(async()=>{const [a,b,c]=await Promise.all(['app','auth','firestore-lite'].map(x=>import(FB+x+'.js'))),app=a.initializeApp(NUVEM),F={...b,...c};F.auth=b.getAuth(app);F.db=c.getFirestore(app);
   F.auth.languageCode='pt-BR';b.onAuthStateChanged(F.auth,u=>entrou(F,u));return F})().catch(e=>{N.m=null;throw e});
 const itensDe=F=>F.collection(F.db,'pessoas',N.user.uid,'itens');
-function entrou(F,u){N.user=null;if(!u){if(N.e.dentro){N.e.dentro=0;salvaN();if(ringing)A.calar();if(T.run)A.zera();calaVoz();L.modo='entrar';render(1)}return}
+function entrou(F,u){N.user=null;if(!u){if(N.e.dentro){N.e.dentro=0;salvaN();grLimpa();if(ringing)A.calar();if(T.run)A.zera();calaVoz();L.modo='entrar';render(1)}return}
   const segue=async()=>{N.user=u;if(N.e.uid!=u.uid)soltaRk(u.uid);Object.assign(RK,{l:null,t:{}});N.e.uid=u.uid;N.e.email=u.email||'';salvaN();if(!fora()){if(ui.tab=='perfil'&&!ocupado())render();return sincroniza()}
     /* primeira vez neste aparelho: espera os treinos chegarem para não abrir vazio */
     login('Buscando seus treinos…');await Promise.race([sincroniza(),new Promise(k=>setTimeout(k,8e3))]);if(N.user!=u)return login();
-    N.e.dentro=1;salvaN();if(L.nome&&!cfg().nick){const c=cfg();c.nick=L.nome;put(c)}Object.assign(L,{modo:'entrar',nome:'',email:'',senha:'',erro:'',aviso:'',indo:''});ui.tab='treino';render(1)};
+    N.e.dentro=1;salvaN();if(L.nome&&!cfg().nick){const c=cfg();c.nick=L.nome;put(c)}Object.assign(L,{modo:'entrar',nome:'',email:'',senha:'',erro:'',aviso:'',indo:''});ui.tab='treino';render(1);grMostraConv()};
   if(!N.e.uid||N.e.uid==u.uid)return segue();
   /* os treinos deste aparelho são de outra conta: não misturar */
   const n=faltam().length,troca=()=>{limpaAparelho();segue();render(1)},cancela=['Cancelar',()=>F.signOut(F.auth)];
@@ -387,7 +440,7 @@ function soltaRk(id){const c=items.cfg;if(c?.rk&&c.rkU!=id){c.rk=false;delete c.
 /* tira tudo o que é da pessoa deste aparelho */
 function limpaAparelho(){if(ringing)A.calar();if(T.run)A.zera();calaVoz();items={};GC=null;ui=Object.assign({},UI0);T={dur:60,end:0,left:60,run:false,rest:''};C={run:false,t0:0,acc:0};
   N.e={uid:'',visto:0,env:{},dentro:0};clearTimeout(N.tm);N.tm=0;clearTimeout(N.rt);Object.assign(RK,{l:null,t:{},oc:{}});meu=null;meuNome='';
-  jset('mt.items',items);saveUI();saveT();salvaN();for(const k of ['mt.ruins','mt.oculta'])try{localStorage.removeItem(k)}catch{}idb('readwrite',q=>q.delete('m')).catch(()=>{})}
+  jset('mt.items',items);saveUI();saveT();salvaN();for(const k of ['mt.ruins','mt.oculta'])try{localStorage.removeItem(k)}catch{}idb('readwrite',q=>q.delete('m')).catch(()=>{});grLimpa(1)}
 /* apagar a conta: o login é confirmado antes de qualquer coisa sumir, porque o Firebase recusa apagar com login antigo */
 function pedeSenha(erro){return new Promise(k=>{$('dlg').innerHTML=`<div class="stack"><h2>Confirme sua senha</h2><p>Falta só isso para apagar a conta ${esc(N.user?.email||'')}.</p>
   <label>Senha<input id="csenha" type="password" autocomplete="current-password" aria-describedby="cmsg" ${erro?'aria-invalid="true"':''}></label><p id="cmsg" role="alert" class="erro">${esc(erro||'')}</p>
@@ -401,13 +454,13 @@ async function apagaConta(daqui){const u=N.user;if(!u)return toast('Espere o app
   try{F=await carregaFB();if(!await confirmaLogin(F,u))return toast('Nada foi apagado.')}
   catch(e){const c=e?.code||'';return toast((/closed-by-user|cancelled/.test(c)?'':/user-mismatch/.test(c)?'Essa não é a conta conectada aqui. ':/too-many|blocked/.test(c)?erroTxt(e)+' ':'Não consegui confirmar o login. ')+'Nada foi apagado.')}
   toast('Apagando sua conta…');
-  try{await N.vez;clearTimeout(N.tm);N.tm=0;clearTimeout(N.rt);const it=F.collection(F.db,'pessoas',u.uid,'itens');N.user=null;
+  try{await grTudoFora(F);await N.vez;clearTimeout(N.tm);N.tm=0;clearTimeout(N.rt);const it=F.collection(F.db,'pessoas',u.uid,'itens');N.user=null;
     await F.deleteDoc(F.doc(F.db,'ranking',u.uid));const d=(await F.getDocs(it)).docs;
     for(let i=0;i<d.length;i+=100){const b=F.writeBatch(F.db);d.slice(i,i+100).forEach(x=>b.delete(x.ref));await b.commit()}
     await F.deleteUser(u)}
   catch{/* a conta continua: o que está aqui volta a valer como não enviado */
     N.user=F.auth.currentUser;Object.assign(N.e,{env:{},visto:0,rk:''});salvaN();render();return toast('Não consegui apagar tudo, e sua conta ainda existe. Confira a internet e tente de novo.')}
-  if(daqui)limpaAparelho();else{N.e={uid:'',visto:0,env:{},dentro:0};soltaRk('');salvaN()}
+  if(daqui)limpaAparelho();else{N.e={uid:'',visto:0,env:{},dentro:0};soltaRk('');salvaN();grEsquece()}
   L.modo='entrar';render(1);toast(daqui?'Conta e treinos apagados':'Conta apagada. Os treinos continuam só neste aparelho.')}
 /* cada série marcada já está no aparelho; para a nuvem elas vão juntas, a cada 2 min, ao terminar o treino ou ao sair do app */
 function enviaLogo(ms=900,id=''){if(!N.user)return;const s=items[id],junta=s?.k=='s'&&!s.fim&&!s.x,q=junta?12e4:Math.max(ms,900),em=Date.now()+q;
@@ -421,7 +474,7 @@ function sincroniza(){if(!N.user)return;if(N.vez){N.dnv=1;return N.vez}clearTime
       if((items[d.id]?.u||0)<v.u){try{const it=confere(JSON.parse(v.j));if(it.id===d.id){items[d.id]=it;mud=true}}catch{}}}
     if(mud){GC=null;jset('mt.items',items);if(!ocupado())render()}salvaN();
     const l=faltam().map(clone);for(let i=0;i<l.length;i+=100){const b=F.writeBatch(F.db),p=l.slice(i,i+100);for(const it of p)b.set(F.doc(col,it.id),{j:JSON.stringify(it),u:it.u||1,s:F.serverTimestamp()});await b.commit();if(!eu())return;for(const it of p)N.e.env[it.id]=it.u||1;salvaN()}
-    nuSt('');N.lido=Date.now();if(mud)usaExtras();await mandaRk(F).catch(()=>{})})().catch(()=>{if(N.user==u){nuSt('erro');clearTimeout(N.tm);N.em=Date.now()+3e4;N.tm=setTimeout(sincroniza,3e4)}}).finally(()=>{N.vez=null;if(N.dnv){N.dnv=0;enviaLogo()}})}
+    nuSt('');N.lido=Date.now();if(mud)usaExtras();await mandaRk(F).catch(()=>{});grSinc(F).catch(()=>{})})().catch(()=>{if(N.user==u){nuSt('erro');clearTimeout(N.tm);N.em=Date.now()+3e4;N.tm=setTimeout(sincroniza,3e4)}}).finally(()=>{N.vez=null;if(N.dnv){N.dnv=0;enviaLogo()}})}
 function ligaNuvem(){if(!N.on)return;if(N.e.uid)carregaFB().catch(()=>nuSt('erro'));
   addEventListener('online',()=>N.e.uid&&carregaFB().then(sincroniza).catch(()=>{}));document.addEventListener('visibilitychange',()=>{if(N.user){if(faltam().length||!document.hidden&&Date.now()-(N.lido||0)>6e4)sincroniza()}else if(N.e.uid&&!document.hidden)carregaFB().catch(()=>nuSt('erro'))})}
 const contaHTML=()=>{if(!N.on)return'';if(!N.user)return (N.e.email?`<p>Sua conta: <b>${esc(N.e.email)}</b></p>`:'')+`<p class="mut" id="nux" role="status">${nuTxt()}</p>`;
@@ -625,7 +678,7 @@ function pintaFaixa(){const x=$('faixaC');if(!x)return;const h=faixa(E());if(x.i
 let GC=null;
 const XP={serie:10,aquec:4,completo:100,recorde:50,tec:10,min:4,teto:60},RANKS=[['E',1],['D',10],['C',20],['B',35],['A',50],['S',70]];
 /* músculo de cada exercício. A ordem das regras importa: "rosca femoral" é perna, "tríceps coice" é braço */
-const GR=[['Pernas'],['Ombros'],['Braços'],['Peito'],['Costas'],['Core']];
+const MUSG=[['Pernas'],['Ombros'],['Braços'],['Peito'],['Costas'],['Core']];
 const MUS=[
 ['Core',/abdom|obliquo|\bprancha|\bplank|lombar|crunch|canivete|sit.?up/],
 ['Pernas',/femoral|flex(ao|ora|or) (de |das? |dos? )?(pernas?|joelhos?)|flexao nordica|plantar|agach|squat|panturr|calcanhar|\bcalf|gemeos|solear|tibial|coxa|quadriceps|glute|pelvic|hip ?thrust|quadril|extensora|flexora|\bleg (press|curl|ext\w*|45)/],
@@ -638,7 +691,7 @@ const MUS=[
 ['Pernas',/\bleg\b|stiff|terra\b|deadlift|afundo|passada|avanco|lunge|abdu|adut|aduc|bulgar|hack|step|subida|sissy|coice|kick ?back|bom dia|good morning|romeno|\brdl\b|sumo|cadeirinha|wall ?sit|\bponte|swing|salto|clean|snatch|arranco|thruster|\bpernas?\b|flexor|pistol/],
 ['Braços',/martelo|scott|concentrad|frances|testa\b/],['Ombros',/elevacao/],['Costas',/\bbarra\b/]];
 const musC=new Map(),musAuto=n=>{const k=nk(n);if(!musC.has(k))musC.set(k,MUS.find(m=>m[1].test(k))?.[0]);return musC.get(k)};
-const grupos=n=>[...new Set((String(n).split(' + ')).map(x=>{const g=aj(x).gr;return GR.some(q=>q[0]==g)?g:musAuto(x)}).filter(Boolean))];
+const grupos=n=>[...new Set((String(n).split(' + ')).map(x=>{const g=aj(x).gr;return MUSG.some(q=>q[0]==g)?g:musAuto(x)}).filter(Boolean))];
 const grupo=n=>grupos(n)[0];
 /* séries de trabalho por músculo entre duas datas; no conjugado cada exercício conta a sua */
 function seriesMusculo(ini,fim=Infinity){const o={};for(const s of feitas())if(s.ini>=ini&&s.ini<fim)for(const e of s.ex){const n=e.sets.filter((q,j)=>j>=(e.w||0)&&q.ok).length;if(n)for(const x of par(e.n)||[e.n])for(const g of grupos(x))o[g]=(o[g]||0)+n}return o}
@@ -969,6 +1022,256 @@ function pedeAp(v,erro,f){$('dlg').innerHTML=`<div class="stack"><h2>Seu apelido
   <label>Apelido<input id="rkn" maxlength="24" autocomplete="off" value="${esc(v)}" aria-describedby="rkm" ${erro?'aria-invalid="true"':''}></label><p id="rkm" role="alert" class="erro">${esc(erro||'')}</p>
   <button type="button" id="rkd">Sortear outro</button><button class="big pri" data-o="ok">Usar este apelido</button><button data-o="x">Cancelar</button></div>`;const i=$('rkn');$('rkd').onclick=()=>{i.value=sugereAp()};
   abreDlg(o=>{if(o!='ok')return;const n=limpaAp(i.value);if(!apelidoOk(i.value))return pedeAp(i.value,/\p{L}/u.test(n)?'Escolha outro apelido. Esse não pode aparecer no ranking.':'Digite um apelido com pelo menos uma letra.',f);f(n)});i.focus()}
+/* ---------- grupos de amigos: dados (GR). As telas ficam em outro bloco e só usam as funções daqui ----------
+   Servidor: convites/{código} e grupos/{gid} com membros, rotinas, posts e fotos; os campos estão em firestore.rules.
+   GR.g[gid] = {id, n, dono, cod, m: {uid: {n, f, l, r, q, e}}, p: posts vivos de quem está no grupo, novo, em, erro}
+   post = {id, k: 't'|'m', u, s: quando chegou (ms), tx, r: {uid: emoji}} e, no treino, {dia, ti, g: 1 se da galeria,
+     j: {i: id do treino, tipo: '' ou tipo do cardio, min, ser, km, kg, rec: [{n, kg}], ex: [{n, s, r, kg}]}}; sem "Mostrar minhas cargas", não há kg
+   ficha da rotina = {nome, cor, dias, ex: [{n, s, r, d, kg, kg2}]}
+   Tudo o que vem de outra pessoa passa por grPost, grGente ou grFichas. O texto continua texto: a tela usa esc(). */
+const GR={volta:1,st:'',erro:'',g:{},ab:'',tm:0,fila:[],vista:new Set(),pronto:null,envio:null,url:new Map(),pt:0,rt:{}};
+const GRX={gente:30,meus:5,msg:500,nome:40,foto:184,volta:371,msgs:400,fotos:150},ALFA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+/* só neste aparelho: l = até onde li cada grupo, rk = última rotina publicada, em = hora da última publicação, at = último grupo aberto */
+const GL=(o=>({l:{},rk:{},em:{},at:'',...(o&&typeof o=='object'&&!Array.isArray(o)?o:{})}))(jget('mt.gr')),salvaGL=()=>jset('mt.gr',GL);
+const grFalha=(txt,code='')=>Object.assign(Error(txt),{txt,code}),GRSEM='Sem internet agora. Tente de novo quando a conexão voltar.',GRDESL='Os grupos ainda não foram ligados no servidor.';
+const grRec=e=>e?.code=='permission-denied',grErr=(e,nega)=>e?.txt?e:(console.warn('grupos',e),0)||grRec(e)?grFalha(nega||'O servidor não aceitou. Tente de novo.','nega')
+  :grFalha(e?.code=='resource-exhausted'?'Os grupos chegaram ao limite de uso de hoje. Tente amanhã.':GRSEM,'rede');
+const grPt=()=>{if(typeof grPinta=='function')try{grPinta()}catch(e){console.error(e)}};
+const grEu=()=>N.user?.uid||N.e.uid||'',grItem=g=>{const i=items['gr_'+g];return i&&!i.x?i:null},grMeus=()=>N.on?all('g').filter(i=>/^\w{20}$/.test(i.g)):[];
+const sorteia=(n,a)=>{const m=256-256%a.length;let r='';while(r.length<n)for(const b of crypto.getRandomValues(new Uint8Array(n*2)))if(b<m&&r.length<n)r+=a[b%a.length];return r};
+const idGr=()=>sorteia(20,ALFA+'abcdefghjkmnpqrstuvwxyz'),prazo=(p,ms=2e4)=>{let t;return Promise.race([p,new Promise((_,n)=>t=setTimeout(()=>n(Error('prazo')),ms))]).finally(()=>clearTimeout(t))};
+const mil0=v=>v?.toMillis?.()||0,diaT=d=>{const p=d.split('-');return new Date(+p[0],p[1]-1,+p[2]).getTime()},diaOk=d=>typeof d=='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&iso(diaT(d))==d;
+async function grFB(){if(!N.on)throw grFalha('Os grupos só funcionam no app com conta.');let F;try{F=await carregaFB()}catch{throw grFalha(GRSEM,'rede')}
+  for(let i=0;!N.user&&i<25;i++)await new Promise(k=>setTimeout(k,300));if(!N.user)throw navigator.onLine?grFalha('Espere o app conectar à sua conta e tente de novo.'):grFalha(GRSEM,'rede');return F}
+const gD=(F,g,...c)=>F.doc(F.db,'grupos',g,...c),gC=(F,g,c)=>F.collection(F.db,'grupos',g,c),gConv=(F,c)=>F.doc(F.db,'convites',c);
+/* ---------- grupos: conferência do que vem dos outros ---------- */
+const semCtl=(v,n)=>typeof v=='string'?v.replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').slice(0,n):'',tx1=(v,n)=>semCtl(v,n).replace(/[<>"\n]/g,'').trim();
+const nuG=(v,m)=>typeof v=='number'&&v>=0&&v<=m?Math.round(v*100)/100:0,lisG=(v,n,f)=>Array.isArray(v)?v.slice(0,n).filter(x=>x&&typeof x=='object').map(f):[];
+const comKg=(o,x)=>{for(const k of ['kg','kg2'])if(nuG(x[k],2e3))o[k]=nuG(x[k],2e3);return o},repG=v=>/^[\p{L}\d\s.,+/()-]{0,24}$/u.test(String(v??''))?String(v??''):'';
+const emojiOk=v=>typeof v=='string'&&v.length<=8&&/^\p{Extended_Pictographic}[\p{Extended_Pictographic}\p{Emoji_Modifier}\ufe0f\u200d]*$/u.test(v);
+const grJ=t=>{try{return typeof t=='string'?JSON.parse(t):null}catch{return null}};
+function grResumo(t){const o=grJ(t),v=o&&typeof o=='object'&&!Array.isArray(o)?o:{};
+  const r={i:typeof v.i=='string'&&IDOK.test(v.i)?v.i:'',tipo:tx1(v.tipo,40),min:nuG(v.min,1440),ser:nuG(v.ser,500),km:nuG(v.km,1e3)};if(nuG(v.kg,1e6))r.kg=nuG(v.kg,1e6);
+  r.rec=lisG(v.rec,20,x=>comKg({n:tx1(x.n,120)},x));r.ex=lisG(v.ex,40,x=>comKg({n:tx1(x.n,120),s:nuG(x.s,99),r:repG(x.r)},x));return r}
+/* devolve null no que não serve e {x: 1} no que foi apagado; m = última mudança no servidor */
+function grPost(id,d){if(!IDOK.test(id)||!d||typeof d.u!='string'||!IDOK.test(d.u)||!['t','m'].includes(d.k))return null;
+  const p={id,k:d.k,u:d.u,s:mil0(d.e)||mil0(d.s),m:mil0(d.s)};if(d.x)return{...p,x:1};
+  p.tx=semCtl(d.tx,GRX.msg).trim();p.r={};if(d.r&&typeof d.r=='object')for(const [u,e] of Object.entries(d.r).slice(0,60))if(IDOK.test(u)&&emojiOk(e))p.r[u]=e;
+  if(d.k=='m')return p.tx?p:null;if(!diaOk(d.dia)||!id.startsWith(d.u+'_'+d.dia))return null;
+  return Object.assign(p,{dia:d.dia,ti:tx1(d.ti,80)||'Treino',g:d.g?1:0,j:grResumo(d.j)})}
+const FOTOG=/^data:image\/jpeg;base64,[\w+/=]+$/,grGente=d=>({n:nomeRk(d.n),f:typeof d.f=='string'&&d.f.length<=12288&&FOTOG.test(d.f)?d.f:'',l:Math.min(999,Math.max(1,nuG(d.l,999)|0)),
+  r:RANKS.some(q=>q[0]==d.r)?d.r:'E',q:nuG(d.q,1e5)|0,e:mil0(d.e)});
+const grFichas=t=>lisG(grJ(t),30,f=>({nome:tx1(f.nome,80)||'Treino',cor:/^#[\da-f]{6}$/i.test(f.cor)?f.cor:CORES[0],dias:Array.isArray(f.dias)?[...new Set(f.dias)].filter(x=>Number.isInteger(x)&&x>=0&&x<7):[],
+  ex:lisG(f.ex,60,x=>comKg({n:tx1(x.n,120),s:nuG(x.s,99),r:repG(x.r),d:nuG(x.d,3600)},x))}));
+/* ---------- grupos: memória do aparelho, chaves gr:{gid}, grf:{gid}/{pid}, gri (ordem das fotos) e grq (fila) no banco mt ---------- */
+const grIdb=async(m,f)=>{const db=await(GR.db??=new Promise((ok,no)=>{const r=indexedDB.open('mt',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>no(r.error);r.onsuccess=()=>ok(r.result)}).catch(e=>{GR.db=null;throw e}));
+  return new Promise((ok,no)=>{const q=f(db.transaction('f',m).objectStore('f'));q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
+const grLe=k=>grIdb('readonly',s=>s.get(k)).catch(()=>null),grPoe=(k,v)=>grIdb('readwrite',s=>s.put(v,k)).catch(()=>{}),grTira=k=>grIdb('readwrite',s=>s.delete(k)).catch(()=>{});
+const grNovoG=(id,n)=>({id,n,dono:'',cod:'',m:{},p:[],novo:0,em:0,erro:'',tp:{},pt:0,mt:0,gs:0,gem:0,mem:0});
+const grGrava=g=>{clearTimeout(g.gv);g.gv=setTimeout(()=>{if(GR.g[g.id]==g){const {gv,vez,erro,p,...o}=g;grPoe('gr:'+g.id,{v:1,u:grEu(),g:clone(o)})}},400)};
+/* põe em GR.g os grupos da pessoa e tira os que ela deixou em outro aparelho */
+function grArruma(){const l=grMeus();for(const i of l)GR.g[i.g]??=grNovoG(i.g,i.n);for(const g in GR.g)if(!l.some(i=>i.g==g))grSolta(g)}
+function grCarrega(){return GR.pronto??=(async()=>{const eu=grEu();for(const i of grMeus()){const c=await grLe('gr:'+i.g);if(c?.v==1&&c.u==eu&&c.g?.id==i.g&&!GR.g[i.g])GR.g[i.g]=grMonta({...grNovoG(i.g,i.n),...c.g,em:0,gem:0})}
+  const q=await grLe('grq');if(Array.isArray(q))GR.fila=[...q.filter(x=>x?.u==eu&&grItem(x.g)),...GR.fila];grArruma();grPt()})()}
+/* a lista da tela: sem os posts de quem não está mais no grupo; mensagens antigas saem da memória, treinos ficam um ano */
+function grMonta(g){const l=Object.values(g.tp).sort((a,b)=>a.s-b.s),v=iso(Date.now()-GRX.volta*864e5),sobra=l.filter(p=>p.k=='m').length-GRX.msgs;let i=0;
+  for(const p of l)if(p.k=='m'?i++<sobra:p.x?p.s<Date.now()-7*864e5:p.dia<v)delete g.tp[p.id];
+  g.p=l.filter(p=>g.tp[p.id]&&!p.x&&g.m[p.u]);const eu=grEu(),ult=Math.max(0,...g.p.map(p=>p.s));
+  if(GL.l[g.id]==null&&g.pt||GR.ab==g.id&&!document.hidden&&ult>(GL.l[g.id]||0)){GL.l[g.id]=ult;salvaGL()}
+  g.novo=GL.l[g.id]==null?0:g.p.filter(p=>p.u!=eu&&p.s>GL.l[g.id]).length;return g}
+function grSolta(g){delete GR.g[g];if(GR.ab==g)grFecha();for(const k of ['l','rk','em'])delete GL[k][g];if(GL.at==g)GL.at='';salvaGL();
+  GR.fila=GR.fila.filter(q=>q.g!=g);grFila();for(const [k,u] of GR.url)if(k.startsWith(g+'/')){URL.revokeObjectURL(u);GR.url.delete(k)}
+  grTira('gr:'+g);grIdb('readwrite',s=>s.delete(IDBKeyRange.bound('grf:'+g,'grf:'+g+'\uffff'))).catch(()=>{})}
+const grFila=()=>GR.fila.length?grPoe('grq',GR.fila):grTira('grq');
+/* sair ou trocar de conta: nada dos outros fica no aparelho. Sem "tudo", ficam só os posts da própria pessoa que ainda não foram enviados */
+function grLimpa(tudo){grFecha();clearTimeout(GR.pt);clearTimeout(GR.rtm);for(const u of GR.url.values())URL.revokeObjectURL(u);
+  for(const g of Object.values(GR.g))clearTimeout(g.gv);Object.assign(GR,{g:{},url:new Map(),rt:{},st:'',erro:'',pronto:null});Object.assign(GL,{l:{},rk:{},em:{},at:''});
+  try{localStorage.removeItem('mt.gr')}catch{}const q=tudo?[]:GR.fila;GR.fila=[];
+  grIdb('readwrite',s=>s.delete(IDBKeyRange.bound('gr','gr\uffff'))).then(()=>q.length&&grPoe('grq',q)).catch(()=>{})}
+/* a conta foi apagada e os treinos ficaram: os grupos saem junto com ela */
+function grEsquece(){for(const id in items)if(items[id].k=='g')delete items[id];jset('mt.items',items);grLimpa(1)}
+/* ---------- grupos: o que os outros veem de mim ---------- */
+async function grMini(){const f=foto();if(!f)return'';if(GR.mini?.[0]==f)return GR.mini[1];let r='';
+  try{const i=new Image();i.src=f;await i.decode();for(const [t,q] of [[112,.75],[96,.6],[72,.5]]){const c=document.createElement('canvas');c.width=c.height=t;c.getContext('2d').drawImage(i,0,0,t,t);r=c.toDataURL('image/jpeg',q);if(r.length<=12288)break}}catch{}
+  if(r.length>12288||!FOTOG.test(r))r='';GR.mini=[f,r];return r}
+const grFicha=async it=>{const J=jogo();return{n:nomeRk(it.ap),f:it.pf?await grMini():'',l:Math.min(999,J.L),r:rank(J.L),q:Math.min(99999,J.n)}};
+/* carga = a maior da última vez, só para quem deixou mostrar */
+function grMinhaRotina(pc){const l=treinos().slice(0,30).map(t=>({nome:t.nome,cor:t.cor,dias:t.dias||[],ex:t.ex.slice(0,60).map(e=>{const x={n:e.n,s:+e.s||0,r:String(e.r??''),d:+e.d||0},h=pc&&base(e.n,e.r)[0];
+    if(h){const m=k=>Math.max(0,...h.sets.map(s=>+s[k]||0));if(m('kg'))x.kg=m('kg');if(par(e.n)&&m('kg2'))x.kg2=m('kg2')}return x})}));
+  while(JSON.stringify(l).length>59e3)l.pop();return JSON.stringify(l)}
+/* só grava quando algo mudou, e no máximo a cada 10 min por grupo; durante um treino ou uma edição espera terminar */
+async function grPublica(F,gid,ja){const it=grItem(gid),g=GR.g[gid],eu=N.user?.uid;if(!it||!eu||!g?.m[eu])return;const f=await grFicha(it),a=g.m[eu],b=F.writeBatch(F.db);
+  const mf=['n','f','l','r','q'].some(k=>a[k]!==f[k]),j=grMinhaRotina(it.pc),mr=GL.rk[gid]!=soma(j);if(!mf&&!mr)return;
+  const falta=6e5-(Date.now()-(GL.em[gid]||0)),ocup=['sessao','edit','cola'].includes(ui.v);
+  if(!ja&&GL.rk[gid]&&(falta>0||ocup)){clearTimeout(GR.pt);GR.pt=setTimeout(()=>grSinc(F),Math.max(falta,6e4));return}
+  if(mf)b.update(gD(F,gid,'membros',eu),{...f,s:F.serverTimestamp()});if(mr)b.set(gD(F,gid,'rotinas',eu),{j,s:F.serverTimestamp()});
+  GL.em[gid]=Date.now();salvaGL();await prazo(b.commit());Object.assign(a,f);GL.rk[gid]=soma(j);salvaGL();delete GR.rt[gid+'/'+eu];grGrava(g)}
+const soma=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)+t.length};
+/* ---------- grupos: buscar só o que mudou ---------- */
+/* forca: 1 = tudo de novo agora; 'p' = só os posts, e o grupo se já passou 1 min */
+async function grBusca(gid,forca){await grCarrega();grArruma();const g=GR.g[gid];if(!g)throw grFalha('Você não está neste grupo.');while(g.vez){await g.vez.catch(()=>{});if(forca!=1)return}
+  if(GR.g[gid]!=g||!forca&&Date.now()-g.em<6e4)return;if(!navigator.onLine){g.erro=GRSEM;if(forca)throw grFalha(GRSEM,'rede');return}
+  return g.vez=(async()=>{const F=await grFB(),eu=N.user.uid,vivo=()=>GR.g[gid]==g&&N.user?.uid==eu,ag=Date.now();let mud=!!g.erro;
+    for(let v=0;;v++){if(v||forca==1||ag-g.gem>55e3){const d=(await prazo(F.getDoc(gD(F,gid)))).data();if(!vivo())return;if(!d)throw{code:'permission-denied'};const gs=mil0(d.s);g.gem=ag;
+      if(gs!=g.gs||!g.mem){const q=await prazo(F.getDocs(F.query(gC(F,gid,'membros'),F.limit(50))));if(!vivo())return;await grPessoas(F,g,q.docs,!g.mem);
+        Object.assign(g,{n:tx1(d.n,GRX.nome)||'Grupo',dono:String(d.d),cod:/^[A-Z2-9]{8}$/.test(d.c)?d.c:'',gs,mem:ag});mud=true;const i=grItem(gid);if(i&&i.n!=g.n)put({...i,n:g.n})}
+      else if(ag-g.mem>6e5){const q=await prazo(F.getDocs(F.query(gC(F,gid,'membros'),F.where('s','>',F.Timestamp.fromMillis(g.mt)),F.orderBy('s'),F.limit(50))));g.mem=ag;
+        for(const x of q.docs)if(g.m[x.id]){const v=x.data();g.mt=Math.max(g.mt,mil0(v.s)+1);g.m[x.id]=grGente(v);mud=true}}}
+    const np=await grPosts(F,g);if(np)mud=true;if(!vivo())return;
+    /* post de quem acabou de entrar: a lista de pessoas está velha, busca de novo já */
+    if(v||!np||Object.values(g.tp).every(p=>g.m[p.u]))break}
+    g.em=Date.now();g.erro='';if(GR.st=='desligado')GR.st='';if(mud){grMonta(g);grGrava(g);grPt()}
+  })().catch(async e=>{if(grRec(e)&&await grFora(gid))return;g.em=Date.now();g.erro=GR.st=='desligado'?GRDESL:grErr(e).txt;grPt();if(forca)throw grFalha(g.erro)}).finally(()=>{g.vez=null})}
+/* a lista completa só é lida de novo quando alguém entra, sai ou o nome muda. Quem volta traz de novo os posts antigos */
+async function grPessoas(F,g,docs,pri){const m={};let mt=0;for(const x of docs)if(IDOK.test(x.id)){const v=x.data();m[x.id]=grGente(v);mt=Math.max(mt,mil0(v.s)+1)}
+  const chegou=pri?[]:Object.keys(m).filter(u=>!g.m[u]);g.m=m;g.mt=mt;for(const p of Object.values(g.tp))if(!m[p.u])delete g.tp[p.id];
+  for(const u of chegou)await grPag(F,g,[F.where('u','==',u)],5)}
+async function grPag(F,g,cond,max){let ult=null,n=0,mud=0,t=0;for(let i=0;i<max;i++){const q=await prazo(F.getDocs(F.query(gC(F,g.id,'posts'),...cond,...(ult?[F.startAfter(ult)]:[]),F.limit(100))));
+    for(const d of q.docs){const p=grPost(d.id,d.data());t=Math.max(t,mil0(d.data().s));if(p&&g.tp[p.id]?.m!==p.m){g.tp[p.id]=p;mud++;if(p.x)grSemFoto(g.id,p.id)}}
+    n+=q.docs.length;if(q.docs.length<100)break;ult=q.docs.at(-1)}return{n,mud,t}}
+async function grPosts(F,g){const ag=Date.now();
+  if(g.pt&&ag-g.pt<60*864e5){const r=await grPag(F,g,[F.where('s','>',F.Timestamp.fromMillis(g.pt-3e3)),F.orderBy('s')],50);g.pt=Math.max(g.pt,r.t);return r.mud}
+  /* primeira vez: os 100 posts mais novos e, para o placar, os treinos do último ano (mensagem não tem o campo dia) */
+  g.tp={};const r=await grPag(F,g,[F.orderBy('s','desc')],1);if(r.n==100)await grPag(F,g,[F.where('dia','>=',iso(ag-GRX.volta*864e5)),F.orderBy('dia')],80);g.pt=r.t||1;return 1}
+/* o servidor negou: ou a pessoa saiu do grupo, ou as regras novas ainda não estão lá. Devolve true se saiu */
+async function grFora(gid){const it=grItem(gid),F=await grFB();if(!it)return true;let d;try{d=await prazo(F.getDoc(gD(F,gid,'membros',N.user.uid)))}catch(e){if(grRec(e)){GR.st='desligado';GR.erro=GRDESL}return false}
+  if(d.exists())return false;put({...it,x:1});grSolta(gid);GR.erro=`Você não está mais no grupo ${it.n}.`;toast(GR.erro);grPt();return true}
+/* depois de cada sincronização: envia o que ficou preso, busca novidades e publica o que mudou em mim */
+function grSinc(F){return GR.sinc??=grSinc1(F).finally(()=>GR.sinc=null)}
+async function grSinc1(F){if(!N.user||!grMeus().length&&!Object.values(items).some(i=>i.k=='g'&&i.lim)&&!GR.fila.length&&!Object.keys(GR.g).length)return;await grCarrega();grArruma();await grEnvia().catch(()=>{});
+  const volta=GR.volta;GR.volta=0;for(const i of grMeus())try{if(volta||!GR.g[i.g].pt)await grBusca(i.g);if(grItem(i.g)&&!GR.g[i.g]?.erro){await grPublica(F,i.g);await grVelhas(F,grItem(i.g))}}catch{}
+  for(const i of Object.values(items))if(i.k=='g'&&i.lim&&N.user)try{await grLimpaMeus(F,i.g,N.user.uid);const {lim,...o}=items[i.id];put(o)}catch{}}
+function grAbre(gid){GR.ab=gid;GL.at=gid;salvaGL();clearInterval(GR.tm);const g=GR.g[gid];if(g)grMonta(g);grBusca(gid,'p').catch(()=>{});
+  GR.tm=setInterval(()=>{if(!document.hidden&&navigator.onLine&&N.user)grBusca(gid,'p').catch(()=>{})},15e3)}
+function grFecha(){clearInterval(GR.tm);GR.tm=0;GR.ab=''}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;GR.volta=1;if(GR.ab&&N.user)grBusca(GR.ab,'p').catch(()=>{})});
+addEventListener('online',()=>{GR.volta=1;if(N.user)grEnvia().catch(()=>{})});
+const grLista=()=>{grArruma();return grMeus().map(i=>GR.g[i.g]).map(g=>({id:g.id,n:g.n,novo:g.novo,q:Object.keys(g.m).length,dono:!!g.dono&&g.dono==grEu(),erro:g.erro})).sort((a,b)=>a.n.localeCompare(b.n))};
+const grAtual=()=>GR.g[GR.ab]||GR.g[GL.at]||Object.values(GR.g)[0]||null,grNovos=()=>grMeus().reduce((a,i)=>a+(GR.g[i.g]?.novo||0),0);
+/* ---------- grupos: criar, entrar, sair e cuidar ---------- */
+const limpaCod=c=>{const t=String(c??'');return (t.match(/[?&]g=([\w-]+)/)?.[1]||t).toUpperCase().replace(/[^A-Z0-9]/g,'')},codOk=c=>/^[A-HJ-NP-Z2-9]{8}$/.test(c);
+const grLink=gid=>GR.g[gid]?.cod?'https://muzashii.github.io/mickey/?g='+GR.g[gid].cod:'';
+function grNomeOk(n){n=tx1(n,200).replace(/\s+/g,' ');if(!n)throw grFalha('Digite o nome do grupo.');if(n.length>GRX.nome)throw grFalha(`O nome pode ter até ${GRX.nome} letras.`);return n}
+function grOps(o={}){const ap=limpaAp(o.ap);if(!apelidoOk(o.ap))throw grFalha(/\p{L}/u.test(ap)?'Escolha outro apelido. Esse não pode aparecer no grupo.':'Digite um apelido com pelo menos uma letra.');return{ap,pc:o.pc!==false&&o.pc!==0,pf:o.pf!==false&&o.pf!==0}}
+const grVaga=()=>{if(grMeus().length>=GRX.meus)throw grFalha(`Você já está em ${GRX.meus} grupos, o máximo. Saia de um deles antes.`)};
+/* guarda o grupo nos dados da pessoa: assim ele aparece nos outros aparelhos dela. lf = até que dia as fotos antigas já foram apagadas */
+async function grGuarda(F,gid,n,o){const a=items['gr_'+gid];await grCarrega();put({id:'gr_'+gid,k:'g',g:gid,n,...o,lf:a?.lf||iso(Date.now()-GRX.foto*864e5),u:a?.u||0});grArruma();
+  await grBusca(gid,1).catch(()=>{});await grPublica(F,gid,1).catch(()=>{});grPt()}
+async function grCria(nome,o){const n=grNomeOk(nome);o=grOps(o);grVaga();const F=await grFB(),eu=N.user.uid,gid=idGr(),c=sorteia(8,ALFA),s=F.serverTimestamp(),b=F.writeBatch(F.db);
+  b.set(gD(F,gid),{n,d:eu,c,q:1,z:eu,s});b.set(gConv(F,c),{g:gid,n,d:eu,s});b.set(gD(F,gid,'membros',eu),{...await grFicha(o),e:s,c,s});
+  try{await prazo(b.commit())}catch(e){throw grErr(e,GRDESL)}await grGuarda(F,gid,n,o);return gid}
+/* diz de que grupo é o convite, antes de entrar */
+async function grConvite(cod){const c=limpaCod(cod);if(!codOk(c))return{ok:false,n:'',erro:'Esse código não está certo. Ele tem 8 letras e números.'};
+  try{const F=await grFB(),d=(await prazo(F.getDoc(gConv(F,c)))).data();if(!d||typeof d.g!='string'||!/^\w{20}$/.test(d.g))return{ok:false,n:'',erro:'Esse convite não vale mais. Peça outro a quem convidou.'};
+    return{ok:true,gid:d.g,n:tx1(d.n,GRX.nome)||'Grupo',ja:!!grItem(d.g),erro:''}}catch(e){return{ok:false,n:'',erro:grErr(e,GRDESL).txt}}}
+async function grEntra(cod,o){o=grOps(o);const v=await grConvite(cod);if(!v.ok)throw grFalha(v.erro);const {gid,n}=v,c=limpaCod(cod),F=await grFB(),eu=N.user.uid,m=gD(F,gid,'membros',eu),s=F.serverTimestamp();if(!v.ja)grVaga();
+  try{if(!(await prazo(F.getDoc(m))).exists()){const b=F.writeBatch(F.db);b.set(m,{...await grFicha(o),e:s,c,s});b.update(gD(F,gid),{q:F.increment(1),z:eu,s});await prazo(b.commit())}}
+  catch(e){if(!grRec(e))throw grErr(e);const d=await grConvite(c);throw grFalha(d.ok?`Este grupo já tem ${GRX.gente} pessoas, o máximo.`:d.erro)}
+  await grGuarda(F,gid,n,o);return gid}
+/* mudar apelido, cargas ou foto depois de entrar */
+async function grOpcoes(gid,o){const it=grItem(gid);if(!it)throw grFalha('Você não está neste grupo.');put({...it,...grOps({...it,...o})});const F=await grFB();try{await grPublica(F,gid,1)}catch(e){throw grErr(e)}grPt()}
+const grDados=async(F,gid)=>{const d=(await F.getDoc(gD(F,gid))).data();if(!d)throw{code:'permission-denied'};return d};
+/* o grupo pode mudar entre a leitura e a gravação: uma nova tentativa lê de novo */
+async function grMuda(gid,f,nega='Só o dono do grupo pode fazer isso.'){const F=await grFB();for(let i=0;;i++)try{const d=await prazo(grDados(F,gid)),b=F.writeBatch(F.db),r=await f(F,b,d,F.serverTimestamp());await prazo(b.commit());return r??F}
+  catch(e){if(grRec(e)&&i<1)continue;if(grRec(e)&&await grFora(gid))throw grFalha('Você não está mais neste grupo.');throw grErr(e,GR.st=='desligado'?GRDESL:nega)}}
+const grTroca=(F,b,d,gid,s,n=d.n)=>{const c=sorteia(8,ALFA);b.delete(gConv(F,d.c));b.set(gConv(F,c),{g:gid,n,d:d.d,s});return c};
+async function grNome(gid,n){n=grNomeOk(n);await grMuda(gid,(F,b,d,s)=>{b.update(gD(F,gid),{n,s});b.update(gConv(F,d.c),{n,s})});await grBusca(gid,1)}
+async function grNovoCod(gid){await grMuda(gid,(F,b,d,s)=>{b.update(gD(F,gid),{c:grTroca(F,b,d,gid,s),s})});await grBusca(gid,1);return GR.g[gid].cod}
+/* quem é removido conhece o código, então ele muda junto */
+async function grRemove(gid,u){if(u==grEu())throw grFalha('Para sair do grupo, use Sair.');await grMuda(gid,(F,b,d,s)=>{b.update(gD(F,gid),{c:grTroca(F,b,d,gid,s),q:F.increment(-1),z:u,s});b.delete(gD(F,gid,'membros',u));b.delete(gD(F,gid,'rotinas',u))});await grBusca(gid,1)}
+/* sair leva junto os próprios posts e fotos. O dono passa o grupo para quem entrou primeiro; sozinho, apaga o grupo */
+async function grSai(gid){const it=items['gr_'+gid],eu=grEu();
+  const F=await grMuda(gid,async(F,b,d,s)=>{const g=gD(F,gid);if(d.d!=eu)b.update(g,{q:F.increment(-1),z:eu,s});
+    else if(d.q>1){const l=(await F.getDocs(F.query(gC(F,gid,'membros'),F.limit(50)))).docs.filter(x=>x.id!=eu).sort((a,b)=>mil0(a.data().e)-mil0(b.data().e));if(!l[0])throw grFalha('Não consegui passar o grupo para outra pessoa. Tente de novo.');b.update(g,{d:l[0].id,q:F.increment(-1),z:eu,s});b.update(gConv(F,d.c),{d:l[0].id,s})}
+    else{await grApagaPosts(F,gid);b.delete(g);b.delete(gConv(F,d.c))}
+    b.delete(gD(F,gid,'membros',eu));b.delete(gD(F,gid,'rotinas',eu))},'Não consegui sair do grupo agora. Tente de novo.');
+  if(it)put({...it,x:1,lim:1});grSolta(gid);grPt();try{await grLimpaMeus(F,gid,eu);if(it){const {lim,...o}=items[it.id];put(o)}}catch{/* tenta de novo na próxima sincronização */}}
+/* as regras conferem até 20 documentos por lote, e cada treino usa 2 (post e foto) */
+async function grApagaPosts(F,gid,...cond){for(;;){const d=(await F.getDocs(F.query(gC(F,gid,'posts'),...cond,F.limit(100)))).docs,t=d.filter(x=>x.data().k=='t'),l=[d.filter(x=>x.data().k!='t')];for(let i=0;i<t.length;i+=7)l.push(t.slice(i,i+7));
+  for(const p of l)if(p.length){const b=F.writeBatch(F.db);for(const x of p){b.delete(x.ref);if(x.data().k=='t')b.delete(gD(F,gid,'fotos',x.id))}await b.commit()}if(d.length<100)return}}
+const grLimpaMeus=(F,gid,u)=>grApagaPosts(F,gid,F.where('u','==',u));
+/* antes de apagar a conta: sai de cada grupo e apaga os próprios posts, também nos grupos de onde a pessoa já saiu. Um erro aqui segura a conta */
+async function grTudoFora(F){await sincroniza();if(N.st=='erro')throw Error('rede');for(const i of Object.values(items).filter(i=>i.k=='g'&&/^\w{20}$/.test(i.g))){
+    if(!i.x)try{await grSai(i.g)}catch(e){if(GR.st=='desligado')continue;if(grItem(i.g))throw e}
+    await grLimpaMeus(F,i.g,N.user.uid).catch(e=>{if(!grRec(e)||GR.st!='desligado')throw e})}}
+/* fotos próprias com mais de 180 dias saem do servidor, uma vez por semana; o post fica, e o dia continua no placar */
+async function grVelhas(F,it){const ate=iso(Date.now()-GRX.foto*864e5),eu=N.user.uid,id=F.documentId(),de=it.lf||'2026-01-01';if(diaT(ate)-diaT(de)<6.5*864e5)return;
+  for(let ult=eu+'_'+de;;){const d=(await F.getDocs(F.query(gC(F,it.g,'posts'),F.where(id,'>',ult),F.where(id,'<',eu+'_'+ate),F.orderBy(id),F.limit(100)))).docs,t=d.filter(x=>x.data().k=='t'&&!x.data().x);
+    if(t.length){const b=F.writeBatch(F.db);for(const x of t){b.delete(gD(F,it.g,'fotos',x.id));grSemFoto(it.g,x.id)}await b.commit()}if(d.length<100)break;ult=d.at(-1).id}
+  const n=grItem(it.g);if(n)put({...n,lf:ate})}
+/* ---------- grupos: postar. Tudo entra numa fila guardada no aparelho; o id é escolhido antes, então reenviar não duplica ---------- */
+const grPendentes=()=>GR.fila.filter(q=>q.u==grEu()&&grItem(q.g)).map(q=>({id:q.p,gid:q.g,k:q.k,u:q.u,s:q.em,tx:q.tx,r:{},pend:1,...(q.k=='t'?{dia:q.dia,ti:q.ti,g:q.gal,j:grResumo(q.j)}:{})}));
+async function grPoeFila(l){await grCarrega();GR.fila.push(...l);for(const q of l)GR.vista.add(q.id);await grFila();grPt();const e=await grEnvia(),r=l.map(q=>e.get(q.id)),ruim=r.filter(x=>x instanceof Error);
+  if(ruim.length&&ruim.length==l.length)throw ruim[0];return{ids:l.map(q=>q.p),pend:l.filter(q=>GR.fila.includes(q)).length,erros:ruim.map(x=>x.txt)}}
+async function grMsg(gid,tx){const t=semCtl(tx,1e4).trim();if(!t)throw grFalha('Escreva uma mensagem.');if(t.length>GRX.msg)throw grFalha(`A mensagem pode ter até ${GRX.msg} letras.`);if(!grItem(gid))throw grFalha('Você não está neste grupo.');
+  return grPoeFila([{id:idGr(),k:'m',g:gid,p:'m'+idGr(),u:grEu(),tx:t,em:Date.now()}])}
+/* foto: redesenhada em JPEG, lado maior de até 960, sem os dados de local e aparelho que a câmera grava */
+async function grComprime(blob){const u=URL.createObjectURL(blob),i=new Image();try{i.src=u;await i.decode()}catch{throw grFalha('Não consegui abrir essa foto. Tente outra.')}finally{URL.revokeObjectURL(u)}
+  const M=Math.max(i.naturalWidth,i.naturalHeight);if(Math.min(i.naturalWidth,i.naturalHeight)<60)throw grFalha('Essa foto é pequena demais. Tente outra.');let ult;
+  for(const [l,q] of [[960,.8],[960,.7],[960,.6],[960,.5],[800,.5],[640,.5],[480,.4]]){const e=Math.min(1,l/M),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*e);c.height=Math.round(i.naturalHeight*e);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const b=await new Promise(k=>c.toBlob(k,'image/jpeg',q));if(!b)break;ult=b;if(b.size<=92160)break}
+  if(!ult||ult.size>204800||ult.size<=1000)throw grFalha('Não consegui preparar essa foto. Tente outra.');return new Uint8Array(await ult.arrayBuffer())}
+/* resumo do treino (k 's') ou cardio (k 'r') que vai no post */
+function grJunta(s,pc){if(s.k=='r')return{i:s.id,tipo:s.tipo||'Cardio',min:Math.round((+s.seg||0)/60),km:+s.km||0,ser:0,rec:[],ex:[]};
+  const f=s.ex.map(e=>({e,q:e.sets.filter(q=>q.ok)})).filter(x=>x.q.length),x=jogo().S[s.id],r={i:s.id,tipo:'',min:Math.max(1,Math.round((s.fim-s.ini)/6e4)),ser:f.reduce((a,x)=>a+x.q.length,0),km:0,
+    rec:(x?.recs||[]).slice(0,10).map(q=>pc?{n:q.n,kg:q.kg}:{n:q.n}),ex:f.slice(0,30).map(({e,q})=>{const o={n:e.n.slice(0,100),s:q.length,r:String(q.at(-1).reps??'').slice(0,12)},m=Math.max(0,...q.map(z=>+z.kg||0)),m2=Math.max(0,...q.map(z=>+z.kg2||0));
+      if(pc&&m)o.kg=m;if(pc&&m2)o.kg2=m2;return o})};
+  if(pc)r.kg=Math.round(f.reduce((a,x)=>a+x.q.reduce((b,q)=>b+volQ(x.e.n,q),0),0));while(JSON.stringify(r).length>8e3)r.ex.pop();return r}
+/* 1º treino do dia: uid_dia; os seguintes, _2 e _3. Um id apagado não volta */
+const grVagaDia=(g,u,dia,fora=[])=>{const b=u+'_'+dia;return [b,b+'_2',b+'_3'].find(p=>!GR.g[g]?.tp[p]&&!fora.includes(p)&&!GR.fila.some(q=>q.g==g&&q.p==p))};
+/* o que já foi postado deste treino: a tela pode esconder o botão */
+const grJaPostou=(gid,sid)=>!!GR.g[gid]?.p.some(p=>p.k=='t'&&p.u==grEu()&&p.j.i==sid)||GR.fila.some(q=>q.g==gid&&q.sid==sid),grNoPrazo=s=>nDias(dia0(s.ini),dia0(Date.now()))<=2;
+async function grTreino(gids,s,{blob,galeria,tx}={}){const it=items[s?.id],u=grEu();if(!it||it.x||it.k!='r'&&!(it.k=='s'&&it.fim))throw grFalha('Termine o treino antes de postar.');if(!blob)throw grFalha('Tire ou escolha uma foto do treino.');
+  if(!grNoPrazo(it))throw grFalha('Dá para postar o treino até 2 dias depois. Esse já passou.');if(it.k=='s'&&!it.ex.some(e=>e.sets.some(q=>q.ok)))throw grFalha('Esse treino não tem nenhuma série feita.');
+  await grCarrega();gids=[...new Set(gids)].filter(grItem);if(!gids.length)throw grFalha('Escolha um grupo.');const novos=gids.filter(g=>!grJaPostou(g,it.id)),dia=iso(it.ini);if(!novos.length)throw grFalha('Esse treino já está no grupo.');
+  const b=await grComprime(blob),t=semCtl(tx,GRX.msg).trim(),l=[];for(const g of novos){const p=grVagaDia(g,u,dia);if(p)l.push({id:idGr(),k:'t',g,p,u,sid:it.id,dia,ti:tx1(it.nome||it.tipo,80)||'Treino',tx:t,gal:galeria?1:0,j:JSON.stringify(grJunta(it,grItem(g).pc)),b,em:Date.now()})}
+  if(!l.length)throw grFalha('Você já postou 3 treinos nesse dia.');return grPoeFila(l)}
+/* envia um por vez; devolve Map(id da fila → true ou Error). Sem internet, o post espera a próxima chance */
+function grEnvia(){return GR.envio=(GR.envio||Promise.resolve()).catch(()=>{}).then(async()=>{const res=new Map();if(!GR.fila.length||!navigator.onLine)return res;let F;try{F=await grFB()}catch{return res}const u=N.user.uid;
+  for(const q of [...GR.fila]){if(!GR.fila.includes(q)||N.user?.uid!=u)continue;if(q.u!=u||!grItem(q.g)){res.set(q.id,grFalha('Você não está neste grupo.'));GR.fila=GR.fila.filter(x=>x!=q);continue}
+    let r=true;try{await grManda(F,q)}catch(e){r=grErr(e);if(r.code=='rede'){clearTimeout(GR.rtm);GR.rtm=setTimeout(()=>grEnvia().catch(()=>{}),3e4);break}}
+    res.set(q.id,r);GR.fila=GR.fila.filter(x=>x!=q);const g=GR.g[q.g];
+    if(r===true&&g){const t=Date.now(),p={id:q.p,k:q.k,u,s:t,m:0,tx:q.tx,r:{}};if(!g.tp[p.id]){g.tp[p.id]=q.k=='t'?{...p,dia:q.dia,ti:q.ti,g:q.gal,j:grResumo(q.j)}:p;if(q.k=='t')grPoeFoto(q.g,q.p,q.b)}grMonta(g);grGrava(g)}
+    else if(r!==true&&!GR.g[q.g]?.erro){GR.erro=r.txt;if(!GR.vista.has(q.id))toast(r.txt)}}
+  await grFila();grPt();return res})}
+async function grManda(F,q){const s=F.serverTimestamp(),t=q.k=='t';for(let i=0;i<4;i++){const b=F.writeBatch(F.db),d={k:q.k,u:q.u,s,e:s,r:{},tx:q.tx};if(t)Object.assign(d,{dia:q.dia,ti:q.ti,j:q.j,g:q.gal});
+    b.set(gD(F,q.g,'posts',q.p),d);if(t)b.set(gD(F,q.g,'fotos',q.p),{u:q.u,b:F.Bytes.fromUint8Array(q.b),s});
+    try{return await prazo(b.commit(),t?6e4:2e4)}catch(e){if(!grRec(e))throw e;let a;try{a=await prazo(F.getDoc(gD(F,q.g,'posts',q.p)))}catch(x){if(!grRec(x))throw x;throw grFalha(await grFora(q.g)?GR.erro:GR.st=='desligado'?GRDESL:'O servidor não aceitou o post.','nega')}
+      /* já estava lá: ou a resposta se perdeu e o post é este mesmo, ou outro aparelho usou este lugar do dia */
+      const v=a.exists()&&a.data();if(v&&!t)return;if(v&&!v.x&&grResumo(v.j).i==q.sid)return;if(!v)throw grFalha(t?'O servidor não aceitou o treino. Ele só entra até 2 dias depois; confira também a data do celular.':'O servidor não aceitou a mensagem.','nega');
+      const usados=[...(q.usados||[]),q.p],p=grVagaDia(q.g,q.u,q.dia,usados);if(!p)throw grFalha('Você já postou 3 treinos nesse dia.','nega');q.usados=usados;q.p=p;await grFila()}}throw grFalha('O servidor não aceitou o treino.','nega')}
+async function grApaga(gid,pid){const q=GR.fila.find(x=>x.g==gid&&x.p==pid);if(q){GR.fila=GR.fila.filter(x=>x!=q);await grFila();return grPt()}
+  const g=GR.g[gid],p=g?.tp[pid];if(!p||p.x)return;if(p.u!=grEu()&&g.dono!=grEu())throw grFalha('Só quem postou ou o dono do grupo pode apagar.');const F=await grFB(),b=F.writeBatch(F.db),n=F.deleteField();
+  b.update(gD(F,gid,'posts',pid),{tx:'',x:1,r:n,s:F.serverTimestamp(),...(p.k=='t'?{dia:n,ti:n,j:n,g:n}:{})});if(p.k=='t')b.delete(gD(F,gid,'fotos',pid));
+  try{await prazo(b.commit())}catch(e){if(grRec(e)){await grBusca(gid,1).catch(()=>{});if(!GR.g[gid]?.tp[pid]||GR.g[gid].tp[pid].x)return}throw grErr(e,'Não consegui apagar esse post.')}
+  g.tp[pid]={id:pid,k:p.k,u:p.u,s:p.s,m:0,x:1};grSemFoto(gid,pid);grMonta(g);grGrava(g);grPt()}
+async function grReage(gid,pid,em){const g=GR.g[gid],p=g?.tp[pid],eu=grEu();if(!p||p.x)return;if(em&&!emojiOk(em))throw grFalha('Essa reação não pode ser usada.');const a=p.r[eu];if((a||'')==(em||''))return;
+  const poe=v=>{if(v)p.r[eu]=v;else delete p.r[eu];grMonta(g);grPt()};poe(em);
+  try{const F=await grFB();await prazo(F.updateDoc(gD(F,gid,'posts',pid),new F.FieldPath('r',eu),em||F.deleteField(),'s',F.serverTimestamp()));grGrava(g)}catch(e){poe(a);throw grErr(e,'Esse post foi apagado.')}}
+/* ---------- grupos: fotos e rotinas dos outros ---------- */
+const jpegOk=b=>b?.length>1000&&b.length<=204800&&b[0]==255&&b[1]==216&&b[2]==255;
+function grUrl(k,b){let u=GR.url.get(k);if(!u){u=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));GR.url.set(k,u);if(GR.url.size>200){const [v,w]=GR.url.entries().next().value;URL.revokeObjectURL(w);GR.url.delete(v)}}return u}
+async function grPoeFoto(gid,pid,b){const k='grf:'+gid+'/'+pid;await grPoe(k,b);const l=((await grLe('gri'))||[]).filter(x=>x!=k);l.push(k);while(l.length>GRX.fotos)await grTira(l.shift());await grPoe('gri',l)}
+function grSemFoto(gid,pid){const k=gid+'/'+pid,u=GR.url.get(k);if(u){URL.revokeObjectURL(u);GR.url.delete(k)}grTira('grf:'+k)}
+/* URL para <img>; '' quando a foto já foi apagada (depois de 180 dias ou com o post) */
+function grFoto(gid,pid){const k=gid+'/'+pid,m=GR.fv??=new Map();if(GR.url.has(k))return Promise.resolve(GR.url.get(k));if(m.has(k))return m.get(k);
+  const p=(async()=>{const q=GR.fila.find(x=>x.g==gid&&x.p==pid);if(q)return grUrl(k,q.b);const c=await grLe('grf:'+k);if(jpegOk(c))return grUrl(k,c);if(!navigator.onLine)throw grFalha(GRSEM,'rede');
+    const F=await grFB();let d;try{d=(await prazo(F.getDoc(gD(F,gid,'fotos',pid)),6e4)).data()}catch(e){throw grErr(e,'Não consegui abrir a foto.')}const b=d?.b?.toUint8Array?.();if(!jpegOk(b))return'';if(!GR.g[gid])return'';grPoeFoto(gid,pid,b);return grUrl(k,b)})().finally(()=>m.delete(k));m.set(k,p);return p}
+async function grRotina(gid,u){const k=gid+'/'+u,c=GR.rt[k];if(c&&Date.now()-c.em<3e5)return c.l;try{if(!navigator.onLine)throw grFalha(GRSEM,'rede');const F=await grFB(),d=(await prazo(F.getDoc(gD(F,gid,'rotinas',u)))).data(),l=d?grFichas(d.j):[];GR.rt[k]={l,em:Date.now()};return l}
+  catch(e){if(c)return c.l;throw grErr(e,'Não consegui abrir a rotina dessa pessoa.')}}
+/* ---------- grupos: placar, sempre contado dos posts com foto; um dia vale uma vez ---------- */
+const grDias=(gid,u)=>[...new Set((GR.g[gid]?.p||[]).filter(p=>p.k=='t'&&p.u==u).map(p=>p.dia))].sort();
+function grPlacar(gid,per='m'){const g=GR.g[gid];if(!g)return[];const h=new Date(),ini=per=='s'?iso(seg(Date.now())):per=='a'?h.getFullYear()+'-01-01':iso(new Date(h.getFullYear(),h.getMonth(),1)),eu=grEu();
+  const l=Object.entries(g.m).map(([uid,m])=>({uid,n:m.n,dias:grDias(gid,uid).filter(d=>d>=ini).length,pos:0,eu:uid==eu})).sort((a,b)=>b.dias-a.dias||a.n.localeCompare(b.n));l.forEach((x,i)=>x.pos=i&&l[i-1].dias==x.dias?l[i-1].pos:i+1);return l}
+/* semanas seguidas, de segunda a domingo, com 3 dias ou mais; a atual só soma quando chega a 3 e não quebra a conta */
+function grSeq(gid,u){const c={};for(const d of grDias(gid,u)){const k=iso(seg(diaT(d)));c[k]=(c[k]||0)+1}const d=new Date(seg(Date.now()));let n=0;if(c[iso(d)]>=3)n++;for(;;){d.setDate(d.getDate()-7);if(!(c[iso(d)]>=3))return n;n++}}
+/* ---------- grupos: link de convite ?g=CÓDIGO; quem ainda não entrou na conta vê o convite logo depois do login ---------- */
+const grPriv=b=>b('Nos grupos, só se você entrar em um',['As pessoas do grupo veem seu apelido, nível, rank, número de treinos, suas fichas de treino e o que você postar: foto, dia, duração, séries, exercícios, mensagens e reações. Quem entrar depois também vê o que já foi postado.',
+  'As cargas e sua foto de perfil aparecem só se você deixar ligado. Seu e-mail nunca aparece. Quem tem o convite vê o nome do grupo.','A foto do treino é reduzida no seu aparelho, e os dados de local e de câmera são retirados. Ela é apagada do servidor cerca de 180 dias depois. O dia continua no placar.',
+  'As regras do servidor só deixam ler quem está no grupo. Quem administra o app consegue ver pelo painel do Firebase. Outra pessoa pode guardar uma captura da tela.','Se o dono remover você, seus posts somem da tela do grupo e ficam guardados até você apagar a conta ou o grupo acabar.']);
+function grAtalho(){const q=new URLSearchParams(location.search),c=q.get('g');if(c==null)return;q.delete('g');const r=q.toString();try{history.replaceState(history.state,'',location.pathname+(r?'?'+r:''))}catch{}
+  if(N.on)jset('mt.conv',{c:limpaCod(c).slice(0,20),em:Date.now()})}
+function grMostraConv(){const v=jget('mt.conv');if(!v||!N.on||fora()||typeof A.grConvida!='function')return;try{localStorage.removeItem('mt.conv')}catch{}if(Date.now()-v.em<7*864e5&&typeof v.c=='string')A.grConvida(v.c)}
 const status=()=>{const j=jogo();return `<section class="prog"><p><b>Faltam ${mil(j.de-j.at)} XP para o nível ${j.L+1}</b><span>${mil(j.at)} de ${mil(j.de)}</span></p>${barra(j.at,j.de)}</section>`};
 /* a missão mais perto de sair fica à vista; as outras abrem no toque */
 const listaMis=()=>typeof missoesHoje=='function'?missoesHoje():(w=>SEMANA.map(m=>{const f=Math.min(m[1],m[3](w));return{nome:m[4],desc:m[0],f,meta:m[1],xp:m[2],ok:f>=m[1]}}))(jogo().sem[seg(Date.now())]||{d:new Set(),r:0,c:0});
@@ -995,7 +1298,7 @@ home(){const l=treinos(),a=ativa(),p=proximo(),h=deHoje(),feito=h&&feitas().find
   else{const sem=!l.some(t=>t.dias?.length);f=balao(h||sem?'dia':'folga',hojeS());
     m=`<p class="aba">${h?hoje:sem?z('Próxima missão','Próximo contrato'):'Dia de descanso, sem perda de XP. Próximo treino'}</p><h1>${esc(p.nome)}</h1><p class="mut">${h?'':frase(p)}${resumoT(p)}</p>${exsHTML(p,6)}<button class="big ${h||sem?'pri':''}" data-a="comecar" data-v="${p.id}">Começar treino</button>`}
   return `<div class="ini"><header class="marca fx">${z(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 12V8M9 8h6"/></svg>`,logo)}<span class="g">${nome()}</span><button class="eu" data-a="tab" data-v="perfil" aria-label="Nível ${J.L}, rank ${rank(J.L)}. Abrir perfil">${emblema(rank(J.L))}Nv ${J.L}</button><button class="ic cfgb" data-a="config" aria-label="Configurações">${GEAR}</button></header>
-  ${l.length||feitas().length?semanaHTML():''}<section class="sis">${m}</section>${f}${typeof leveHTML=='function'?leveHTML():''}${status()}${semanais()}${l.length?lista(l):''}</div>`},
+  ${l.length||feitas().length?semanaHTML():''}<section class="sis">${m}</section>${a?'':lembraPost()}${f}${typeof leveHTML=='function'?leveHTML():''}${status()}${semanais()}${l.length?lista(l):''}</div>`},
 sessao(){const s=items[ui.sid];if(!s||s.x||s.fim){ui.v='';return V.home()}const e=s.ex[s.i],h=hist(e.n),um=base(e.n,e.r)[0],pr=par(e.n),px=proxI(s,s.i),ult=px<0,vez=e.sets.findIndex(q=>!q.ok),a=aj(e.n);
   return `<div class="tr"><header class="trh"><button class="ic" data-a="sair" aria-label="Voltar para o início">${ico('volta')}</button><p class="g"><b>${esc(s.nome)}</b><span class="mut"><span id="dura"></span>, <b class="xp">${xpSeries(s)} XP</b></span></p><button class="txt" data-a="fim">Encerrar</button></header>
   <div class="bar" style="--c:${esc(tom(s.cor))}">${s.ex.map((x,i)=>{const k=x.sets.filter(q=>q.ok).length,n=x.sets.length;return `<button data-a="ir" data-v="${i}" class="${i==s.i?'cur ':''}" style="--p:${k/n*100}%;--n:${n}" ${i==s.i?'aria-current="step"':''} aria-label="${esc(x.n)}, ${k} de ${n} séries"></button>`}).join('')}</div>
@@ -1015,7 +1318,7 @@ fim(){const s=items[ui.sid],x=s&&jogo().S[s.id];if(!x){ui.v='';return V.home()}c
   ${x.recs.length?`<section class="card alto rec1"><p class="aba">${x.recs.length>1?'Recordes de hoje':'Recorde de hoje'}</p>${x.recs.map(q=>`<div><span>${esc(q.n)}</span><b>${q.a?br(q.a)+' → ':''}${br(q.kg)} kg</b></div>`).join('')}</section>`:''}
   ${(g.tit||[]).filter(t=>!String(F.tit).includes(t)).map(t=>`<div class="card"><span class="mut">Novo título</span><h2 class="gold">${t}</h2></div>`).join('')}${balao(kFim(s),s.id)}
   ${mudouFicha(s)?`<div class="card stack"><h2>Você mudou o treino hoje</h2><p class="mut">Quer que ${esc(s.nome)} fique assim nos próximos?</p><button data-a="usaFicha" data-v="${s.id}">Usar assim nos próximos</button></div>`:''}
-  <div class="stack" style="gap:8px"><button class="big pri" data-a="tab" data-v="treino">Voltar ao início</button>${cheio?'':`<button class="big" data-a="reabrir" data-v="${s.id}">Reabrir treino</button>`}<button class="txt" data-a="compartilhar" data-v="${s.id}">Compartilhar treino</button></div>
+  <div class="stack" style="gap:8px">${fimPost(s.id)}<button class="big ${fimPri(s.id)?'':'pri'}" data-a="tab" data-v="treino">Voltar ao início</button>${cheio?'':`<button class="big" data-a="reabrir" data-v="${s.id}">Reabrir treino</button>`}<button class="txt" data-a="compartilhar" data-v="${s.id}">Compartilhar treino</button></div>
   ${sobe.length?`<div class="card"><h2>Prontos para subir a carga</h2><p class="mut">Você bateu a meta em todas as séries. O app sugere a nova carga no próximo treino.</p>${sobe.map(e=>`<p style="margin-top:8px">${esc(e.n)}</p>`).join('')}</div>`:''}
   <div class="card conta" style="--de:${de}%"><div class="row" style="justify-content:space-between"><b>Nível ${J.L}</b><span class="mut">${mil(J.at)} de ${mil(J.de)} XP</span></div>${barra(J.at,J.de)}${[['Séries feitas',x.ser],['Treino completo',x.comp],[x.recs.length==1?'Recorde de carga':'Recordes de carga',x.recs.length*XP.recorde],[g.chefe?'Missões e chefe do mês':'Missões da semana',sm]].filter(q=>q[1]).map(q=>`<div class="hrow"><span>${q[0]}</span><span class="xp">+${q[1]}</span></div>`).join('')}</div></div>`},
 cor(){const s=items[ui.cs];if(!s||s.x){ui.hv='';return V.hist()}
@@ -1036,7 +1339,7 @@ rel(){const R=relatorio(),{h,v}=R,vazio=!h.n&&!h.cs.length,mx=Math.max(1,...h.se
   ${R.gs.length?`<div class="card"><h2>Séries por grupo</h2>${R.gs.map(g=>`<div class="mis"><div class="row"><span>${g[0]}</span><b>${g[1]}</b></div>${barra(g[1],R.gs[0][1])}</div>`).join('')}<p class="mut">Sem contar aquecimento.</p></div>`:''}
   ${ev('Cargas que subiram',h.sobe,'gold')}${ev('Cargas iguais',h.igual,'')}${ev('Cargas que caíram',h.cai,'')}${h.sobe.length+h.igual.length+h.cai.length?'<p class="mut">Compara a maior carga do primeiro e do último treino do período.</p>':'<p class="mut">A evolução das cargas aparece quando você repetir um exercício dentro do período.</p>'}</div>`)},
 perfil(){if(ui.pv=='cfg')return V.config();if(ui.pv=='priv')return V.privacidade();if(ui.pv=='rank'&&N.on)return V.ranking();
-  const J=jogo(),c=cfg(),F=feitas(),G=GR.map(g=>g[0]).filter(n=>n!='Core'||J.gr.Core).concat('Fôlego'),v=G.map(n=>10+(n=='Fôlego'?Math.floor(J.cMin/30):Math.floor((J.gr[n]||0)/10))),mx=Math.max(...v);
+  const J=jogo(),c=cfg(),F=feitas(),G=MUSG.map(g=>g[0]).filter(n=>n!='Core'||J.gr.Core).concat('Fôlego'),v=G.map(n=>10+(n=='Fôlego'?Math.floor(J.cMin/30):Math.floor((J.gr[n]||0)/10))),mx=Math.max(...v);
   const P=(i,k)=>{const a=-Math.PI/2+i*2*Math.PI/G.length;return[173+Math.cos(a)*k,99+Math.sin(a)*k]},pol=f=>G.map((_,i)=>P(i,f(i)).map(n=>n.toFixed(1)).join()).join(' '),forte1=v.indexOf(mx);
   const vol=F.reduce((a,s)=>a+s.ex.reduce((b,e)=>b+e.sets.reduce((d,q)=>d+(q.ok?volQ(e.n,q):0),0),0),0),ser=F.reduce((a,s)=>a+s.ex.reduce((b,e)=>b+e.sets.filter(q=>q.ok).length,0),0),hs=(F.reduce((a,s)=>a+s.fim-s.ini,0)/6e4+J.cMin)/60;
   const pri=Math.min(F.at(-1)?.ini??Infinity,cardios().at(-1)?.ini??Infinity),ga=ganhos(J),tem=new Set(ga),falta=TIT.filter(t=>!tem.has(t)).sort((a,b)=>(J[b[2]]||0)/b[3]-(J[a[2]]||0)/a[3]),px=falta[0],kt=x=>px[2]=='maxV'?Math.floor(x/100)/10:Math.floor(x);
@@ -1072,9 +1375,10 @@ privacidade(){const b=(t,l)=>`<section class="card"><h2 style="margin-bottom:8px
   <p>O app guarda só o que precisa para mostrar seus treinos. Não tem anúncios nem ferramentas que acompanham o que você faz.</p>
   ${b('Neste aparelho',['Treinos, cargas, repetições, cardio, anotações, ajustes, nome de jogador e foto. Se você marcar dor ou lesão num exercício, isso também fica no registro.','Uma música escolhida para o alarme fica só aqui.','Servem para mostrar seu histórico, sugerir cargas e calcular seu nível, mesmo sem internet.'])}
   ${N.on?b('Na sua conta',['O login é feito pelo Firebase, do Google. Ele guarda seu e-mail e, se você entrar com o Google, o nome e a foto dessa conta. A senha fica com o Firebase, e o app não a guarda.','Seus treinos, ajustes, nome de jogador e foto são copiados para o banco de dados do Firebase, para voltarem em outro celular. As regras do servidor só deixam a sua conta ler e mudar esses dados. Quem administra o app consegue vê-los pelo painel do Firebase.'])
+  +grPriv(b)
   +b('No ranking, só se você participar',['Outras pessoas com conta veem seu apelido, nível, XP, número de treinos e XP da semana. Foto, e-mail, cargas e exercícios não aparecem.','Se você denunciar alguém, guardamos o código da sua conta, o da pessoa, o nome dela no ranking e o motivo. Só quem administra o app lê.']):''}
   ${b('Quem mais recebe algo',['O app fica no GitHub Pages, e as letras e o login vêm de servidores do Google. Como em qualquer site, esses serviços recebem o endereço de internet do seu aparelho.'])}
-  ${b('Como apagar',[...(N.on?['Tudo: em Perfil, Configurações, Apagar minha conta. Somem o login, os treinos na nuvem e seu lugar no ranking. Você escolhe se os treinos deste aparelho somem também. Denúncias enviadas continuam guardadas.','Só o ranking: na tela do ranking, Sair do ranking.','Só este aparelho: Sair da conta e apagar deste aparelho.']:['Limpe os dados deste site no navegador.']),'Para levar seus dados, use Salvar cópia nas Configurações.'])}
+  ${b('Como apagar',[...(N.on?['Tudo: em Perfil, Configurações, Apagar minha conta. Somem o login, os treinos na nuvem, seu lugar no ranking e, nos grupos, seu perfil, seus posts e suas fotos. Você escolhe se os treinos deste aparelho somem também. Denúncias enviadas continuam guardadas.','Só o ranking: na tela do ranking, Sair do ranking.','Só um grupo: Sair do grupo. Seus posts e fotos somem dele. Um post sozinho também pode ser apagado.','Só este aparelho: Sair da conta e apagar deste aparelho.']:['Limpe os dados deste site no navegador.']),'Para levar seus dados, use Salvar cópia nas Configurações.'])}
   ${b('Dúvidas e pedidos',['Escreva na página do projeto. Ela é pública, então não coloque dados pessoais lá.','<a class="lk" href="https://github.com/Muzashii/mickey/issues" target="_blank" rel="noopener noreferrer">Abrir a página de contato no GitHub</a>'])}
   </div>`},
 ranking(){const no=noRk(),eu=N.user?.uid,o=RK.por,l=RK.l,oc=Object.keys(RK.oc).length,M={w:['Esta semana',q=>mil(q.w%1e6)+' XP'],x:['XP total',q=>mil(q.x)+' XP'],t:['Treinos',q=>mil(q.t)+(q.t==1?' treino':' treinos')]};
@@ -1103,7 +1407,7 @@ cardio(){const f=ui.cd,l=ui.cl,cs=cardios(),J=jogo(),h=seg(Date.now()),sm=cs.fil
   <div><p class="mut" style="margin-bottom:4px">Esforço</p><div class="tip">${['Leve','Moderado','Forte'].map(x=>`<button data-a="esf" data-v="${x}" aria-pressed="${x==f.esf}">${x}</button>`).join('')}</div></div><p id="rit" class="xp">${ritmoForm()}</p><button class="big pri" data-a="cSalva">Salvar</button>${f.cl?'<button class="big" data-a="clC">Continuar contando</button>':''}<button class="txt" data-a="cCanc">Cancelar</button>`;
   else m=`<h2>Novo cardio</h2>${tipos(ui.ct||'Corrida')}<button class="big pri" data-a="clI">Começar agora</button><button class="big" style="background:var(--bg);border:1px solid var(--acc)" data-a="cNovo">Já fiz, só registrar</button><p class="mut">${XP.min} XP por minuto, até ${XP.teto} min por dia.</p>`;
   const W=Array.from({length:8},(_,i)=>{const d=new Date(h);d.setDate(d.getDate()-7*(7-i));const t=d.getTime();return{t,m:Math.round(J.sem[t]?.c||0)}}),mx=Math.max(...W.map(w=>w.m),1),cor=cs.filter(c=>c.tipo=='Corrida'&&c.km>=1),rap=cor.length&&cor.reduce((a,c)=>c.seg/c.km<a.seg/a.km?c:a),lg=cor.length&&cor.reduce((a,c)=>c.km>a.km?c:a);
-  return `<h1 style="padding:22px 0 16px">Cardio</h1><section class="sis stack">${m}</section><div class="stats"><div><b>${Math.round(mn)} min</b><span class="mut">na semana</span></div><div><b>${br(Math.round(km*100)/100)} km</b><span class="mut">na semana</span></div><div><b>${sm.length}</b><span class="mut">${sm.length==1?'sessão':'sessões'}</span></div></div>`+
+  return `<h1 style="padding:22px 0 16px">Cardio</h1>${fimCardio()||`<section class="sis stack">${m}</section>`}<div class="stats"><div><b>${Math.round(mn)} min</b><span class="mut">na semana</span></div><div><b>${br(Math.round(km*100)/100)} km</b><span class="mut">na semana</span></div><div><b>${sm.length}</b><span class="mut">${sm.length==1?'sessão':'sessões'}</span></div></div>`+
   (cs.length?`<div class="card"><h2>Minutos por semana</h2><div class="sem">${W.map((w,i)=>`<div class="${i==7?'on':''}"><b>${w.m||''}</b><i style="height:${w.m/mx*65}%"></i>${new Date(w.t).getDate()}/${new Date(w.t).getMonth()+1}</div>`).join('')}</div></div>${rap?`<div class="card" style="margin-top:12px"><h2>Melhores na corrida</h2><div class="hrow"><span>Maior distância</span><span class="gold">${br(lg.km)} km</span></div><div class="hrow"><span>Melhor ritmo (1 km ou mais)</span><span class="gold">${ritmo(rap)}</span></div></div>`:''}<div class="sec"><h2>Histórico de cardio</h2></div><div class="stack">${cs.slice(0,ui.lim||30).map(c=>{const x=J.R[c.id];return `<details class="card"><summary><span class="g"><b>${esc(c.tipo)}</b><br><span class="mut">${dtl(c.ini)}</span></span><span style="text-align:right;flex:none"><b>${c.km?br(c.km)+' km':mmss(c.seg)}</b><br><span class="xp">+${x.xp} XP</span></span></summary><div class="hrow"><span>Tempo</span><span>${mmss(c.seg)}</span></div>${c.km?`<div class="hrow"><span>${VEL.includes(c.tipo)?'Velocidade':'Ritmo'}</span><span>${ritmo(c)}</span></div>`:''}${c.esf?`<div class="hrow"><span>Esforço</span><span>${esc(c.esf)}</span></div>`:''}${x.rc?'<p class="gold">Sua maior distância até então</p>':''}<div class="row" style="justify-content:space-between"><button class="txt" data-a="cEdit" data-v="${c.id}">Editar</button><button class="txt" data-a="cApaga" data-v="${c.id}">Apagar</button></div></details>`}).join('')}${cs.length>(ui.lim||30)?'<button data-a="lim">Ver mais antigos</button>':''}</div>`:'')},
 tempo(){const t=ui.som=='timer',ini=!T.run&&T.left==T.dur;const c=cfg();
   const dial=(p,h)=>`<div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--lin2)" stroke-width="12"/><circle id="${p?'arc':''}" cx="100" cy="100" r="80" fill="none" stroke="var(--acc)" stroke-width="12" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 100 100)"/></svg><div class="hub">${h}</div></div>`;
@@ -1228,7 +1532,7 @@ const CORPO=[
    'M62.8 150C62.5 158 62.8 166 63.5 174C60 174 57.5 168 57.8 160C58 155 60 151 62.8 150ZM60.5 177C62 177.5 64.5 177 66 176C65.5 180 64.5 184 63.5 187.5C62 187.5 61 184 60.5 177Z'}]];
 const METAM=10,forte=n=>n>=METAM?1:n>=5?.62:n?.32:0;
 const ROTM=[['Ombros',0,34,'M54 32L89 46',0],['Peito',0,78,'M40 74L104 52',0],['Core',0,122,'M38 118L112 88',0],['Costas',1,34,'M290 34L244 62',0],['Braços',1,84,'M292 82L268 86',0],['Pernas',1,136,'M292 134L246 128',0]];
-const mapaHTML=c=>`<svg class="mapa" viewBox="0 0 346 222" role="img" aria-label="Mapa do corpo, frente e costas. Séries em 7 dias: ${GR.map(g=>g[0]+' '+(c[g[0]]||0)).join(', ')}">${CORPO.map(([nome,s,m],i)=>`<g transform="translate(${i?178:68} 0)">${['','matrix(-1 0 0 1 100 0)'].map(t=>`<g transform="${t}"><path class="base" d="${s}"/>${Object.entries(m).map(([g,d])=>`<path d="${d}" fill="var(--acc)" fill-opacity="${forte(c[g]||0)}" stroke="var(--card2)" stroke-width=".7"/>`).join('')}</g>`).join('')}<ellipse class="base" cx="50" cy="11.500" rx="8.500" ry="10.500"/><text class="f" x="50" y="219" text-anchor="middle">${nome}</text></g>`).join('')}
+const mapaHTML=c=>`<svg class="mapa" viewBox="0 0 346 222" role="img" aria-label="Mapa do corpo, frente e costas. Séries em 7 dias: ${MUSG.map(g=>g[0]+' '+(c[g[0]]||0)).join(', ')}">${CORPO.map(([nome,s,m],i)=>`<g transform="translate(${i?178:68} 0)">${['','matrix(-1 0 0 1 100 0)'].map(t=>`<g transform="${t}"><path class="base" d="${s}"/>${Object.entries(m).map(([g,d])=>`<path d="${d}" fill="var(--acc)" fill-opacity="${forte(c[g]||0)}" stroke="var(--card2)" stroke-width=".7"/>`).join('')}</g>`).join('')}<ellipse class="base" cx="50" cy="11.500" rx="8.500" ry="10.500"/><text class="f" x="50" y="219" text-anchor="middle">${nome}</text></g>`).join('')}
   <g class="r">${ROTM.map(([g,dir,y,l])=>`<path d="${l}" stroke="var(--mut)" stroke-width="1" fill="none"/><text x="${dir?346:0}" y="${y}" ${dir?'text-anchor="end"':''}>${g}</text><text class="n" x="${dir?346:0}" y="${y+20}" ${dir?'text-anchor="end"':''}>${c[g]||0}</text>`).join('')}</g></svg>`;
 /* conselho curto: o grupo da ficha com menos séries e o próximo treino que já tem ele. Sem cobrança em pausa, semana leve ou dor */
 function dicaM(c,ini){const F=feitas();if(!F.length)return '';if(pausado())return 'Sua sequência está pausada. Volte no seu tempo.';if(leveOn())return 'Semana leve: ter menos séries é o esperado.';
@@ -1237,7 +1541,7 @@ function dicaM(c,ini){const F=feitas();if(!F.length)return '';if(pausado())retur
   const g=[...na].filter(x=>(c[x]||0)<METAM&&!doi.has(x)).sort((a,b)=>(c[a]||0)-(c[b]||0))[0];if(!g)return na.size&&!doi.size?`Todos os músculos da sua ficha passaram de ${METAM} séries.`:'';
   const n=c[g]||0,pl=/s$/.test(g),hj=new Date().getDay(),dia=t=>Math.min(...(t.dias||[]).map(d=>(d-hj+6)%7+1),99),t=fi.filter(t=>t.ex.some(e=>grupos(e.n).includes(g))).sort((a,b)=>dia(a)-dia(b))[0],q=Math.min(2,METAM-n);
   return `${g} ${pl?'estão':'está'} com pouco volume. Se estiver bem, some ${plur(q,'série','séries')} ${dia(t)<99?'no treino de '+DIAL[(hj+dia(t))%7]:'no próximo '+t.nome}.`}
-function musHTML(){const d=new Date();d.setHours(0,0,0,0);/* antes do treino de hoje, os 7 dias terminam ontem: senão o treino da semana passada sumiria cedo demais */d.setDate(d.getDate()-(feitas().some(s=>s.ini>=+d)?6:7));const c=seriesMusculo(+d),l=GR.map(g=>[g[0],c[g[0]]||0]).sort((a,b)=>b[1]-a[1]),mx=Math.max(METAM*1.2,...l.map(g=>g[1])),dica=dicaM(c,+d);
+function musHTML(){const d=new Date();d.setHours(0,0,0,0);/* antes do treino de hoje, os 7 dias terminam ontem: senão o treino da semana passada sumiria cedo demais */d.setDate(d.getDate()-(feitas().some(s=>s.ini>=+d)?6:7));const c=seriesMusculo(+d),l=MUSG.map(g=>[g[0],c[g[0]]||0]).sort((a,b)=>b[1]-a[1]),mx=Math.max(METAM*1.2,...l.map(g=>g[1])),dica=dicaM(c,+d);
   return `<section class="card"><div class="cab"><h2>Séries por músculo</h2><span>últimos 7 dias</span></div>${mapaHTML(c)}${l.map(([g,n])=>`<div class="gm ${n<5?'bx':''}" style="--m:${METAM/mx*100}%"><span>${g}</span><i aria-hidden="true"><u style="width:${n/mx*100}%"></u></i><b>${n}</b></div>`).join('')}
   <p class="mut" style="margin-top:6px">O traço marca ${METAM} séries, referência por semana para ganhar músculo. Aquecimento não conta.</p>${dica?`<p style="margin-top:6px;font-size:15px">${esc(dica)}</p>`:''}</section>`}
 /* ---------- recordes mais novos ---------- */
@@ -1263,7 +1567,7 @@ function relatorio(){const n=ui.per||4,am=new Date();am.setHours(24,0,0,0);const
   /* dias previstos na ficha, só a partir do primeiro treino registrado; hoje só conta se já treinou */
   const dd=new Set(treinos().flatMap(t=>t.dias||[])),fez=new Set(h.ss.map(s=>dia0(s.ini)));let prev=0,cumpr=0;if(dd.size)for(const d=new Date(Math.max(h.a,prim));d<am;d.setDate(d.getDate()+1)){const t=dia0(d);if(!dd.has(d.getDay())||t==dia0(Date.now())&&!fez.has(t))continue;prev++;if(fez.has(t))cumpr++}
   /* só compara se o período anterior tiver registro desde a primeira semana dele */
-  const pri0=Math.min(prim,...cardios().map(c=>dia0(c.ini))),naFicha=new Set(treinos().flatMap(t=>t.ex.map(e=>grupo(e.n)))),temAnt=v.n+v.cs.length>0&&pri0<v.a+7*864e5,gs=GR.map(g=>[g[0],h.gr[g[0]]||0]).filter(g=>g[1]||h.n&&naFicha.has(g[0])).sort((a,b)=>b[1]-a[1]),notas=[];
+  const pri0=Math.min(prim,...cardios().map(c=>dia0(c.ini))),naFicha=new Set(treinos().flatMap(t=>t.ex.map(e=>grupo(e.n)))),temAnt=v.n+v.cs.length>0&&pri0<v.a+7*864e5,gs=MUSG.map(g=>[g[0],h.gr[g[0]]||0]).filter(g=>g[1]||h.n&&naFicha.has(g[0])).sort((a,b)=>b[1]-a[1]),notas=[];
   if(prev)notas.push(`Você cumpriu ${cumpr} de ${prev} ${prev==1?'dia previsto':'dias previstos'} na sua ficha (${Math.round(cumpr/prev*100)}%).`);
   if(h.sobe[0])notas.push(`Maior evolução: ${h.sobe[0].n}, de ${br(h.sobe[0].de)} para ${br(h.sobe[0].ate)} kg.`);
   const par=h.igual.filter(e=>e.q>2);if(par.length)notas.push(`Sem mudança de carga em 3 treinos ou mais: ${par.slice(0,3).map(e=>e.n).join(', ')}${par.length>3?' e mais '+(par.length-3):''}.`);
@@ -1530,15 +1834,15 @@ function grafico(){const g=$('graf');if(!g)return;const D=evDados(ui.hv=='exer'?
   if(n<2)h+=t(0,'middle',br(v[0])+un);else{if(W>=170)h+=t(0,'start',br(v[0]));h+=t(n-1,'end',br(v[n-1])+un)}
   h+=n<2?`<text class="d" x="${W/2}" y="154" text-anchor="middle">${dt(d0)}</text>`:(W>=170?`<text class="d" x="0" y="154">${dt(d0)}</text>`:'')+`<text class="d" x="${W}" y="154" text-anchor="end">${dt(p[n-1].d)}</text>`;
   g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=h}
-function render(topoTela){document.documentElement.classList.toggle('dp',dp());document.title=nome();document.body.classList.toggle('fora',fora());if(fora()){const a=document.activeElement?.id;$('app').innerHTML=entradaHTML();tela();rota();if(topoTela)scrollTo(0,0);else if(a&&$(a)&&$('app').contains($(a)))$(a).focus({preventScroll:true});return}const f=document.activeElement,y=scrollY,sel=f&&f!=$('app')&&$('app').contains(f)?f.id?'#'+f.id:f.dataset.a?`[data-a="${f.dataset.a}"]`+['v','j','c'].map(k=>f.dataset[k]!=null?`[data-${k}="${f.dataset[k]}"]`:'').join(''):'':'';const n=ui.tab=='treino'?(ui.v||'home'):ui.tab=='hist'?(ui.hv||'hist'):ui.tab=='perfil'?'perfil':ui.tab=='cardio'?'cardio':'tempo';$('app').innerHTML=(V[n]||V.home)();document.querySelectorAll('nav button').forEach(b=>b.dataset.v==ui.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  $('exs').innerHTML=[...new Set([...treinos().flatMap(t=>t.ex.map(e=>e.n)),...COMUNS])].map(n=>`<option value="${esc(n)}">`).join('');grafico();saveUI();tick();tela();rota();if(topoTela){scrollTo(0,0);if($('dlg').hidden&&$('ring').hidden)$('app').focus({preventScroll:true})}else{scrollTo(0,y);if(sel)$('app').querySelector(sel)?.focus({preventScroll:true})}}
+function render(topoTela){document.documentElement.classList.toggle('dp',dp());document.title=nome();document.body.classList.toggle('fora',fora());if(fora()){const a=document.activeElement?.id;$('app').innerHTML=entradaHTML();tela();rota();if(topoTela)scrollTo(0,0);else if(a&&$(a)&&$('app').contains($(a)))$(a).focus({preventScroll:true});return}const f=document.activeElement,y=scrollY,sel=f&&f!=$('app')&&$('app').contains(f)?f.id?'#'+f.id:f.dataset.a?`[data-a="${f.dataset.a}"]`+['v','j','c'].map(k=>f.dataset[k]!=null?`[data-${k}="${f.dataset[k]}"]`:'').join(''):'':'';const n=poVe()?'postar':ui.tab=='grupo'?'grupo':ui.tab=='treino'?(ui.v||'home'):ui.tab=='hist'?(ui.hv||'hist'):ui.tab=='perfil'?'perfil':ui.tab=='cardio'?'cardio':'tempo';$('app').innerHTML=(V[n]||V.home)();document.querySelectorAll('nav button').forEach(b=>b.dataset.v==ui.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('exs').innerHTML=[...new Set([...treinos().flatMap(t=>t.ex.map(e=>e.n)),...COMUNS])].map(n=>`<option value="${esc(n)}">`).join('');grafico();saveUI();tick();tela();rota();if(topoTela){scrollTo(0,0);if($('dlg').hidden&&$('ring').hidden)$('app').focus({preventScroll:true})}else{scrollTo(0,y);if(sel)$('app').querySelector(sel)?.focus({preventScroll:true})}tgTela(topoTela)}
 addEventListener('resize',grafico);
 let tq;function toast(m,desf,bt='Desfazer'){const t=$('toast');t.classList.remove('rec');t.innerHTML=`<span>${esc(m)}</span>${desf?`<button>${bt}</button>`:'<span></span>'}`;t.hidden=false;if(desf)t.querySelector('button').onclick=()=>{t.hidden=true;desf();if(bt=='Desfazer')zoa('desfazer')};clearTimeout(tq);tq=setTimeout(()=>t.hidden=true,desf?7000:3000)}
 /* botão voltar do Android: uma entrada no histórico para cada camada aberta, e voltar fecha a de cima */
-const camadas=()=>fora()?(L.modo!='entrar'?1:0)+($('dlg').hidden?0:1):(ui.v?1:0)+(ui.tab!='treino'?1:0)+(ui.tab=='hist'&&ui.hv||ui.tab=='perfil'&&ui.pv||ui.tab=='cardio'&&ui.cd?1:0)+($('dlg').hidden?0:1)+($('ring').hidden?0:1);
+const camadas=()=>fora()?(L.modo!='entrar'?1:0)+($('dlg').hidden?0:1):(ui.v?1:0)+(poVe()?1:0)+(ui.tab!='treino'?1:0)+(ui.tab=='grupo'&&ui.gv||ui.tab=='hist'&&ui.hv||ui.tab=='perfil'&&ui.pv||ui.tab=='cardio'&&ui.cd?1:0)+($('dlg').hidden?0:1)+($('ring').hidden?0:1);
 let pulo=0,rt=0;
 function rota(){clearTimeout(rt);rt=setTimeout(()=>{if(window.claude||pulo)return;try{const q=camadas(),h=history.state?.mt||0;for(let i=h+1;i<=q;i++)history.pushState({mt:i},'');if(q<h){pulo=setTimeout(()=>{pulo=0;rota()},800);history.go(q-h)}}catch{}})}
-function fechaCamada(){if(!$('ring').hidden)A.calar();else if(!$('dlg').hidden)fechaDlg();else if(fora())A.modoL('entrar');else if(ui.tab=='cardio'&&ui.cd)A.cCanc();else if(ui.tab=='hist'&&ui.hv)A.voltaH();else if(ui.tab=='perfil'&&ui.pv)A.voltaP();else if(ui.tab!='treino')A.tab('treino');else if(ui.v=='edit')A.cancelar();else if(ui.v=='cola')ui.cola?.fs?A.colaTxt():A.colaSai();else if(ui.v)A.sair()}
+function fechaCamada(){if(!$('ring').hidden)A.calar();else if(!$('dlg').hidden)fechaDlg();else if(fora())A.modoL('entrar');else if(poVe())A.grPoSai();else if(ui.tab=='grupo'&&ui.gv)A.grVolta();else if(ui.tab=='cardio'&&ui.cd)A.cCanc();else if(ui.tab=='hist'&&ui.hv)A.voltaH();else if(ui.tab=='perfil'&&ui.pv)A.voltaP();else if(ui.tab!='treino')A.tab('treino');else if(ui.v=='edit')A.cancelar();else if(ui.v=='cola')ui.cola?.fs?A.colaTxt():A.colaSai();else if(ui.v)A.sair()}
 addEventListener('popstate',()=>{if(pulo){clearTimeout(pulo);pulo=0}else fechaCamada();rota()});
 if(!window.claude){try{history.scrollRestoration='manual'}catch{}addEventListener('pagehide',()=>{try{sessionStorage.setItem('mt.y',scrollY)}catch{}})}
 let dAnt=null;
@@ -1552,7 +1856,7 @@ function pergunta(tit,txt,ops){$('dlg').innerHTML=`<div class="stack"><h2>${esc(
 const AT={on:!window.claude&&'serviceWorker' in navigator&&location.protocol.startsWith('http'),txt:'O app procura uma versão nova sempre que abre.',t:0};
 const atTxt=t=>{AT.txt=t;if($('atx'))$('atx').textContent=t};
 /* recarregar agora não pode interromper treino, cronômetro, cardio nem algo sendo digitado */
-const livre=()=>!L.indo&&!['sessao','edit','fim','cola'].includes(ui.v)&&!ui.cd&&!ui.cl&&!T.run&&!C.run&&!ringing&&$('dlg').hidden&&!document.activeElement?.matches('input,textarea,select');
+const livre=()=>!L.indo&&!['sessao','edit','fim','cola'].includes(ui.v)&&!ui.cd&&!ui.po&&!ui.cl&&!T.run&&!C.run&&!ringing&&$('dlg').hidden&&!document.activeElement?.matches('input,textarea,select');
 async function procuraAt(manual){if(!AT.on||!manual&&Date.now()-AT.t<6e4)return;AT.t=Date.now();
   try{const sw=(await navigator.serviceWorker.ready).active;atTxt('Procurando atualização…');sw.postMessage({quer:extrasEmUso()});
     const r=await new Promise((ok,no)=>{const c=new MessageChannel();c.port1.onmessage=e=>ok(e.data);setTimeout(()=>no(Error('tempo')),12e4);sw.postMessage('procura',[c.port2])});
@@ -1889,13 +2193,13 @@ rkMostra(){RK.oc={};jset('mt.oculta',RK.oc);render()},
 privacidade(){if(fora()){if(L.indo)return;L.modo='priv'}else{ui.tab='perfil';ui.pv='priv'}render(1)},voltaPriv(){fora()?A.modoL('entrar'):A.config()},
 rkSai(){pergunta('Sair do ranking?','Seu nome e seus números somem da lista. Seus treinos continuam iguais.',[['Continuar no ranking'],['Sair do ranking',async()=>{try{const F=await carregaFB();await F.deleteDoc(F.doc(F.db,'ranking',N.user.uid));const c=cfg();c.rk=false;put(c);N.e.rk='';salvaN();toast('Você saiu do ranking');leRk(RK.por,1)}catch{toast('Não consegui sair agora. Confira a internet.')}}]])},
 nomeP(f){$('dlg').innerHTML=`<div class="stack"><h2>Nome de jogador</h2><label>Como quer ser chamado<input id="nick" maxlength="24" autocomplete="off" value="${esc(cfg().nick||'')}"></label><button class="big pri" data-o="ok">Salvar</button><button data-o="x">Cancelar</button></div>`;const i=$('nick');abreDlg(o=>{const n=i.value.trim();if(o!='ok'||!n||n==cfg().nick)return;const c=cfg();c.nick=n;put(c);render();zoa('nick');if(typeof f=='function')f()});i.focus()},
-foto(){if(!foto())return $('fotoi').click();pergunta('Sua foto','Ela aparece só para você.',[['Escolher outra',()=>$('fotoi').click()],['Tirar a foto',()=>{const a=items.foto;put({id:'foto',k:'f',x:1});render();toast('Foto retirada',()=>{put({...a,u:items.foto.u});render()})}],['Cancelar']])},
+foto(){if(!foto())return $('fotoi').click();pergunta('Sua foto','Ela aparece para você e, se você deixar, para as pessoas dos seus grupos.',[['Escolher outra',()=>$('fotoi').click()],['Tirar a foto',()=>{const a=items.foto;put({id:'foto',k:'f',x:1});render();toast('Foto retirada',()=>{put({...a,u:items.foto.u});render()})}],['Cancelar']])},
 trazCopia(){pergunta('Trazer cópia','O que você já tem aqui continua. Em cada registro vale o mais novo.',[['Escolher arquivo',()=>A.abreArq()],['Colar texto do app antigo',()=>A.trazDados()],['Cancelar']])},
 usaFicha(v){const s=items[v],t=items[s?.tid];if(!t||t.x)return;const a=t.ex;t.ex=fichaDe(s);put(t);render();toast('Ficha de '+t.nome+' atualizada',()=>{t.ex=a;put(t);render()})},
 ajustes(){const e=E(),pr=par(e.n),a={...aj(e.n)},ns=pr||[e.n],tit=i=>pr?`<b><span class="ab">${'AB'[i]}</span> ${esc(ns[i])}</b>`:'';
   /* passo e lado ficam no nome completo, como sempre; o resto fica em cada exercício e vale também fora do conjugado */
   const ch=(t,c,ops,at,n)=>`<div role="group" aria-label="${t}"><p class="mut">${t}</p><div class="tip">${ops.map(([v,x])=>`<button data-a="aj" data-c="${c}" data-v="${v}" ${n!=null?`data-n="${esc(n)}"`:''} aria-pressed="${String(v)==String(at??'')}">${x}</button>`).join('')}</div></div>`;
-  const mais=(n,i)=>{const x=aj(n),bar=x.bar??barraAuto(n),fora=![0,10,15,20].includes(bar);return tit(i)+ch('Músculo','gr',[['','Auto: '+(musAuto(n)||'nenhum')],...GR.map(g=>[g[0],g[0]])],x.gr,n)
+  const mais=(n,i)=>{const x=aj(n),bar=x.bar??barraAuto(n),fora=![0,10,15,20].includes(bar);return tit(i)+ch('Músculo','gr',[['','Auto: '+(musAuto(n)||'nenhum')],...MUSG.map(g=>[g[0],g[0]])],x.gr,n)
     +ch('Barra, para calcular as anilhas','bar',[[20,'20 kg'],[15,'15 kg'],[10,'10 kg'],[0,'Não usa']],bar,n)+`<label>Outra barra (kg)<input data-i="barO" data-n="${esc(n)}" inputmode="decimal" autocomplete="off" maxlength="5" value="${fora?br(bar):''}" placeholder="Ex.: 12"></label>`
     +ch('A carga é ajuda, como no graviton','as',[['','Auto: '+(/gravitr?on|assistid/.test(nk(n))?'sim':'não')],[1,'Sim'],[0,'Não']],x.as,n)
     +ch('Conta em','tp',[['','Auto'],[0,'Repetições'],[1,'Segundos']],x.tp,n)};
@@ -1940,7 +2244,7 @@ cNovo(){ui.cd={tipo:ui.ct||'Corrida',min:'',seg:'',km:'',data:iso(Date.now()),es
 cEdit(v){const c=items[v];ui.cd={id:c.id,tipo:c.tipo,min:String(Math.floor(c.seg/60)),seg:String(c.seg%60).padStart(2,'0'),km:br(c.km),data:iso(c.ini),ini:c.ini,esf:c.esf||''};render(1)},
 cSalva(){const f=ui.cd,g=segForm();if(!g)return toast('Coloque o tempo do cardio.');const hj=iso(Date.now());if(!/^\d{4}-\d\d-\d\d$/.test(f.data)||f.data>hj)return toast('Confira o dia do cardio.');
   const alto=cardioAlto(f,g,num(f.km)||0);if(alto&&f.conf!=alto)return pergunta(alto+' está certo?','É um número bem alto para um cardio.',[['Está certo',()=>{f.conf=alto;A.cSalva()}],['Corrigir',()=>$(g>18e3?'cm':'ck')?.focus()]]);
-  const ini=f.ini&&iso(f.ini)==f.data?f.ini:f.data==hj?Date.now():new Date(f.data+'T12:00').getTime(),a=jogo(),ta=titulos(a),ma=missoes(),id=f.id||uid('r');put({...(items[id]||{}),id,k:'r',tipo:f.tipo,seg:g,km:num(f.km)||null,esf:f.esf,ini});ui.cd=null;const d=jogo(),nt=titulos(d).filter(t=>!ta.includes(t));render(1);
+  const ini=f.ini&&iso(f.ini)==f.data?f.ini:f.data==hj?Date.now():new Date(f.data+'T12:00').getTime(),a=jogo(),ta=titulos(a),ma=missoes(),id=f.id||uid('r');put({...(items[id]||{}),id,k:'r',tipo:f.tipo,seg:g,km:num(f.km)||null,esf:f.esf,ini});ui.cd=null;ui.cf=f.id?'':id;const d=jogo(),nt=titulos(d).filter(t=>!ta.includes(t));render(1);
   const mc=missoes().filter(i=>!ma.includes(i)),km=num(f.km)||0,kc=!dp()?'cardio':d.R[id].rc?'cardioLonge':mc.length?'missao'+mc[0]:km>=4.5&&km<=5.5?'cardio5km':'cardio',fc=fala(kc,id);if(!f.id)falar(fc);toast(f.id?'Cardio atualizado':'+'+mil(d.xp-a.xp)+' XP'+(d.L>a.L?'. Você subiu para o nível '+d.L:'')+(nt.length?'. Novo título: '+nt.join(', '):'')+(fc?'. '+fc:''))},
 cApaga(v){const c=items[v];c.x=1;put(c);render();toast('Cardio apagado',()=>{delete c.x;put(c);render()})},
 atualiza(){procuraAt(1)},
@@ -1951,7 +2255,7 @@ async sai(){const F=await carregaFB().catch(()=>null);if(!F)return;await sincron
     if(daqui){limpaAparelho();L.modo='entrar';render(1)}toast(daqui?'Você saiu e os treinos saíram deste aparelho':'Você saiu da conta')};
   n?pergunta('Sair agora?',n+(n==1?' registro ainda não foi salvo':' registros ainda não foram salvos')+' na sua conta. '+(n==1?'Ele fica guardado':'Eles ficam guardados')+' neste aparelho até você entrar de novo.',[['Continuar conectado'],['Sair',f()]])
    :pergunta('Sair da conta?','Está tudo salvo na sua conta. Se outra pessoa usa este aparelho, apague os treinos daqui. Eles voltam quando você entrar de novo.',[['Continuar conectado'],['Sair e manter os treinos aqui',f()],['Sair e apagar deste aparelho',f(1)]])},
-apagaNuvem(){pergunta('Apagar sua conta?','Você vai confirmar o login antes. Depois, a conta, os treinos na nuvem e seu lugar no ranking somem de vez.',[['Cancelar'],['Apagar a conta e manter os treinos aqui',()=>apagaConta()],['Apagar a conta e os treinos deste aparelho',()=>apagaConta(1)]])},
+apagaNuvem(){pergunta('Apagar sua conta?','Você vai confirmar o login antes. Depois, a conta, os treinos na nuvem, seu lugar no ranking e o que você postou nos grupos somem de vez.',[['Cancelar'],['Apagar a conta e manter os treinos aqui',()=>apagaConta()],['Apagar a conta e os treinos deste aparelho',()=>apagaConta(1)]])},
 salvaArq(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([textoDados()],{type:'application/json'}));a.href=u;a.download='mickey-'+iso(Date.now())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast('Cópia salva em Downloads')},abreArq(){$('arq').click()},
 async copiaDados(){const t=textoDados();try{await navigator.clipboard.writeText(t);toast('Dados copiados. No outro app, toque em Trazer meus dados.')}catch{const a=caixa('Copie seus dados','Segure o dedo no texto, escolha Selecionar tudo e Copiar.',1,'Fechar');a.value=t;a.select()}},
 trazDados(){caixa('Traga seus dados','Cole aqui o texto copiado no outro app. O que você já tem aqui continua.',0,'Trazer',(o,t)=>{if(o=='ok')recebe(t,'Não reconheci esse texto. Copie de novo no outro app.')})},
@@ -2164,12 +2468,335 @@ calcA(){calculadora()},calcE(){const e=E(),q=e.sets.find(x=>!x.ok)||e.sets.at(-1
 clC(){const l=ui.cd?.cl;if(!(l?.acc>=0))return;ui.cl={...l,tipo:ui.cd.tipo,run:true,t0:Date.now()};ui.cd=null;render(1)},
 compartilhar(v){compartilha(v)}});
 Object.assign(ZOA,{juntaF:()=>'conjugado',colaOk:()=>()=>ui.v!='cola'&&'salvar',clC:()=>'cardioVolta'});
+/* ---------- grupo de amigos: telas. Os dados vêm da camada GR; aqui nada se inventa ----------
+   Tudo o que vem de outra pessoa passa por tgT (texto), +x||0 (número) ou uma lista fechada (cor, foto, reação). */
+const TG={n:40,rg:'',fu:{},aberto:'',url:'',blob:null,cam:0,indo:[],rot:{},nv:'',posta:0,erro:'',m:null,dia:'',np:10,h:new WeakMap()};
+const tgOk=()=>N.on&&typeof grLista=='function',tgL=()=>tgOk()?grLista():[],tgG=g=>GR.g?.[g],tgEu=()=>N.user?.uid||N.e.uid;
+const tgId=()=>{const l=tgL();if(l.some(g=>g.id==ui.gid))return ui.gid;const a=l.length&&typeof grAtual=='function'?grAtual():'';const id=a?.id||a;return l.some(g=>g.id==id)?id:l[0]?.id||''};
+const tgT=t=>esc(String(t??'').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'')),tgErro=(e,p)=>e?.txt||p||'Não deu certo agora. Confira a internet e tente de novo.';
+const tgN=m=>m?nomeRk(m.n):'Saiu do grupo',tgM=(g,u)=>tgG(g)?.m?.[u],tgPid=q=>String(q.id??q.pid),tgMs=t=>+(t?.toMillis?.()??t)||0,tgS=q=>tgMs(q.e)||tgMs(q.s);
+const TGF=/^data:image\/jpeg;base64,[\w+/=]+$/,tgFoto=m=>typeof m?.f=='string'&&TGF.test(m.f)?m.f:'';
+const tgAv=(m,x='')=>`<span class="gav" aria-hidden="true">${tgFoto(m)?`<img src="${tgFoto(m)}" alt="">`:esc([...tgN(m)][0]||'?').toUpperCase()}${x}</span>`;
+const TGI={cam:'M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.500 3.500 0 1 0 0 7a3.500 3.500 0 0 0 0-7',lixo:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',env:'M4 12L20 4l-5 16-3.500-6.500zM11.500 13.500L20 4',
+  conv:'M10 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M3 20c.5-4 3-6 7-6M18 13v7M14.500 16.500h7'};
+const tgI=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${TGI[k]}"/></svg>`,TGR=['💪','🔥','👏','😂','❤️'];
+const tgHora=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tgDia=t=>{const d=dias(t);return d=='hoje'||d=='ontem'?maiu(d):maiu(dtl(t))};
+const tgData=d=>/^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+'T12:00').getTime():0;
+/* hora do post = e (quando chegou); s muda a cada reação */
+/* resumo do treino: aceita texto ou objeto, com campos a mais ou a menos */
+function tgRes(q){let j=q.j;try{if(typeof j=='string')j=JSON.parse(j)}catch{j=0}if(!j||typeof j!='object')j={};
+  const n=(...k)=>{for(const x of k)if(typeof j[x]=='number'&&isFinite(j[x])&&j[x]>0)return Math.min(j[x],1e7);return 0},l=j.ex??j.exs??j.exercicios;
+  const rc=j.rec??j.recs??j.recordes,ex=(Array.isArray(l)?l:[]).slice(0,60).filter(e=>e&&typeof e=='object');
+  return{min:n('min'),ser:n('ser','series','ns'),kg:n('kg','vol'),km:n('km'),rec:Array.isArray(rc)?rc.length:Math.min(+rc||0,99),ex}}
+/* carga e séries de um exercício do amigo, no que vier: número, texto ou lista de séries */
+const tgExL=e=>{const n=x=>(typeof x=='number'&&isFinite(x)||typeof x=='string')&&String(x).trim()?String(typeof x=='number'?br(x):x).slice(0,60):'',S=Array.isArray(e.sets)?e.sets:0,s=n(S?S.length:e.s),r=n(e.r??e.reps);
+  const kg=n(e.kg??(S&&Math.max(0,...S.map(q=>+q?.kg||0))||'')),k2=n(e.kg2);return[s&&r?s+' × '+r:s?s+(s=='1'?' série':' séries'):r,kg&&kg!='0'?kg+(k2&&k2!='0'?' + '+k2:'')+' kg':''].filter(Boolean).map(tgT)};
+const tgExs=l=>`<ul class="exs">${l.map(e=>{const [a,b]=tgExL(e);return `<li><span>${tgT(e.n)}${a&&b?`<br><span class="mut">${a}</span>`:''}</span>${a?`<b>${b||a}</b>`:''}</li>`}).join('')}</ul>`;
+const tgSub=r=>[r.min?horas0(r.min):'',r.km?br(r.km)+' km':'',r.ser?plur(r.ser,'série','séries'):'',r.kg?mil(Math.round(r.kg))+' kg':''].filter(Boolean).join(', ')+(r.rec?`${r.min||r.ser?', ':''}<b>${plur(r.rec,'recorde','recordes')}</b>`:'');
+const horas0=m=>m<60?Math.max(1,Math.round(m))+' min':Math.floor(m/60)+' h'+(Math.round(m%60)?' '+Math.round(m%60)+' min':'');
+/* o treino que ainda dá para postar: até 2 dias depois. s.gp = grupos em que já foi, s.gn = a pessoa não quer lembrete */
+const tgItem=id=>{const s=items[id];return s&&!s.x&&(s.k=='s'&&s.fim||s.k=='r')?s:null},tgNome=s=>s.k=='r'?s.tipo:s.nome;
+const tgVale=s=>nDias(dia0(s.ini),dia0(Date.now()))<=2,tgJa=(s,g)=>!!s.gp?.includes?.(g)||typeof grJaPostou=='function'&&grJaPostou(g,s.id),tgFalta=s=>tgL().filter(g=>!tgJa(s,g.id));
+const tgDaPara=()=>[...feitas(),...cardios()].filter(tgVale).sort((a,b)=>b.ini-a.ini);
+const tgEntrei=g=>{const e=tgM(g,tgEu())?.e;return +(e?.toMillis?.()??e)||0};
+const tgPend=()=>tgOk()&&typeof grPendentes=='function'?grPendentes()||[]:[];
+function lembraPost(x=''){if(!tgL().length)return '';const s=tgDaPara().find(s=>!s.gn&&tgFalta(s).length==tgL().length&&tgL().some(g=>(s.fim||s.ini)>=tgEntrei(g.id)));if(!s)return '';
+  return `<section class="card stack" style="gap:8px"><div><h2>Falta a foto de ${esc(tgNome(s))}</h2><p class="mut">${maiu(dias(s.ini))}. ${z('Sem foto no grupo, o dia não conta no placar.','Sem foto, ninguém no grupo acredita. Nem eu.')}</p></div>
+  <button class="${x} cam" data-a="grTira" data-v="${esc(s.id)}">${tgI('cam')}Tirar foto e postar</button><div class="two"><button class="txt" data-a="grGal" data-v="${esc(s.id)}">Da galeria</button><button class="txt" data-a="grNao" data-v="${esc(s.id)}">Não postar</button></div></section>`}
+/* ações no fim do treino e do cardio. A cor cheia vai para a foto; depois de postado, para o início */
+function fimPost(id){const s=tgItem(id);if(!s||!tgL().length||!tgVale(s))return '';if(!tgFalta(s).length)return `<p class="gfr">${tgI('cam').replace('class="ico"','class="ico" style="vertical-align:-6px"')} Postado no grupo</p>`;
+  return `<button class="big pri cam" data-a="grTira" data-v="${esc(id)}">${tgI('cam')}Tirar foto e postar no grupo</button><button class="txt" data-a="grGal" data-v="${esc(id)}">Escolher foto da galeria</button>`}
+const fimPri=id=>{const s=tgItem(id);return !!s&&!!tgL().length&&tgVale(s)&&!!tgFalta(s).length};
+function fimCardio(){const c=ui.cf&&tgItem(ui.cf);if(!c||ui.cl||ui.cd||!tgL().length)return '';const p=fimPri(c.id);
+  return `<section class="sis stack" id="cfim"><div><p class="aba">${z('Missão cumprida',
+  'Contrato cumprido')}</p><h1>${esc(c.tipo)}</h1><p>${mmss(c.seg)}${c.km?', '+br(c.km)+' km':''}</p></div>${fimPost(c.id)}<button class="big ${p?'':'pri'}" data-a="tab" data-v="treino">Voltar ao início</button><button class="txt" data-a="grCf">Registrar outro cardio</button></section>`}
+/* ---------- grupo: a tela da aba ---------- */
+V.grupo=()=>{const gid=tgId(),G=gid&&tgG(gid);if(!gid)return tgVazio();if(ui.gid!=gid){ui.gid=gid;ui.gv=''}
+  if(!G||!Object.keys(G.m||{}).length)return tgCab(gid)+(G?.erro||GR.erro?tgAviso():'<p class="mut" role="status">Carregando o grupo…</p>');
+  if(ui.gv=='perfil'&&tgM(gid,ui.gu))return tgPerfil(gid,ui.gu);if(ui.gv=='aj')return tgAjustes(gid);ui.gv='';
+  const c=ui.gs=='c',n=c?0:TG.novo||0;
+  return tgCab(gid)+`<div class="seg gsg" role="group" aria-label="Ver"><button data-a="grVer" data-v="p" aria-pressed="${!c}">Placar</button><button data-a="grVer" data-v="c" aria-pressed="${c}">Conversa${n?`<i aria-hidden="true">${n>99?'99+':n}</i><span class="sr">, ${plur(n,
+  'novidade','novidades')}</span>`:''}</button></div>
+  <div id="gav2">${tgAviso()}</div>`+(c?`<div class="gfe" id="gfe"></div>${tgCampo(gid)}`:`<div id="gpl">${tgPlacar(gid)}</div>`)};
+function tgVazio(){return `<h1 style="padding:22px 0 14px">Grupo</h1>${GR.erro?tgAviso():''}<section class="sis stack"><div><h1 style="font-size:28px">${z('Treine com seus amigos','Monte seu esquadrão')}</h1>
+  <p style="margin-top:8px">${z('Cada treino com foto vale um dia no placar. Ganha quem for mais vezes.','Foto do treino vale um dia no placar. Quem aparece mais, ganha. Quem falta, vira piada.')}</p></div>
+  <button class="big pri" data-a="grCriar">Criar grupo</button><button class="big" data-a="grConv">Entrar com convite</button></section>`}
+const tgCab=gid=>{const g=tgL().find(g=>g.id==gid)||{},n=tgT(tgG(gid)?.n||g.n||'Grupo');
+  return `<header class="gcab"><button class="gnm" data-a="grTroca" aria-label="${n}. Trocar de grupo"><h1>${n}</h1>${ico('baixo')}</button><button class="ic" data-a="grConvite" aria-label="Convidar para o grupo">${tgI('conv')}</button><button class="ic cfgb" style="margin-left:0" data-a="grAj" aria-label="Ajustes do grupo">${GEAR}</button></header>`};
+function tgAviso(){if(!navigator.onLine)return '<p class="gav2" role="status">Sem internet. Aqui está o que já tinha chegado.</p>';
+  const G=tgG(tgId()),e=G?G.erro:GR.erro;return e?`<div class="gav2" role="status">${tgT(e.txt||(typeof e=='string'?e:'Não consegui buscar as novidades do grupo.'))}${G?'<button class="txt" data-a="grDeNovo">Tentar de novo</button>':''}</div>`:''}
+/* ---------- placar ---------- */
+const TGP={s:['Semana','nesta semana'],m:['Mês','neste mês'],a:['Ano','neste ano']},tgPos=n=>n+'º';
+function tgPlacar(gid){const p=TGP[ui.gp]?ui.gp:'m',L=grPlacar(gid,p)||[],G=tgG(gid),so=L.length<2,tem=L.filter(q=>q.dias>0),top=tem.slice(0,3),rs=L.filter(q=>!top.includes(q)),eu=L.find(q=>q.eu);
+  const d=n=>plur(+n||0,'dia','dias'),nm=q=>tgT(tgN(tgM(gid,q.uid)||q)),pess=q=>`data-a="grPerfil" data-v="${esc(q.uid)}"`;
+  const ab=`<div class="per" role="group" aria-label="Período do placar">${Object.entries(TGP).map(([k,t])=>`<button data-a="grPer" data-v="${k}" aria-pressed="${k==p}">${t[0]}</button>`).join('')}</div>`;
+  const h={1:112,2:88,3:70},pod=top.length?`<ol class="pod">${top.map(q=>`<li class="${q.pos==1?'p1':''} ${q.eu?'eu':''}"><button ${pess(q)} aria-label="${tgPos(+q.pos)} lugar, ${nm(q)}${q.eu?', você':''}, ${d(q.dias)}. Ver perfil">${tgAv(tgM(gid,
+  q.uid)||q)}<span class="n">${q.eu?'Você':nm(q)}</span>
+    <span class="b" style="--h:${h[q.pos]||70}px"><b>${+q.dias||0}</b>${q.dias==1?'dia':'dias'}, ${tgPos(+q.pos)}</span></button></li>`).join('')}</ol>`:'';
+  const li=q=>{const m=tgM(gid,q.uid),sq=grSeq(gid,q.uid)|0;return `<li class="${q.eu?'eu':''}"><button ${pess(q)}><span class="p">${q.dias>0?tgPos(+q.pos):'<span class="sr">Sem posição</span>–'}</span>${tgAv(m||q)}<span class="n">${nm(q)}${q.eu?' (você)':''}<small>${sq>1?sq+' semanas seguidas':'Nível '+(+m?.l||1)}</small></span><span class="d">${+q.dias||0}<small>${q.dias==1?'dia':'dias'}</small></span></button></li>`};
+  let fr='';if(!tem.length)fr=z('Ninguém pontuou '+TGP[p][1]+'. O primeiro treino com foto abre o placar.','Placar zerado '+TGP[p][1]+'. Alguém levanta desse sofá e tira uma foto.');
+  else if(eu&&!so){const fr1=tem[0],em=tem.filter(q=>q.pos==eu.pos).length>1,ac=tem.filter(q=>q.dias>eu.dias).at(-1);fr=!ac&&eu.dias?em?'Você divide a liderança':z('Você está na frente',
+  'Você está na frente. Não olha para trás.'):ac?`Faltam ${d(ac.dias-eu.dias)} para alcançar ${tgN(tgM(gid,ac.uid)||ac)}`.replace('Faltam 1 ','Falta 1 '):''}
+  return ab+(so?`<section class="card alto stack" style="margin-top:16px"><div><h2>Falta gente neste grupo</h2><p class="mut">Mande o convite. O placar começa quando seus amigos entrarem.</p></div><button class="big pri" data-a="grConvite">Convidar amigos</button></section>`:'')
+   +pod+(fr?`<p class="gfr">${tgT(fr)}</p>`:'')+(rs.length?`<ol class="gls" ${top.length?`start="${top.length+1}"`:''}>${rs.map(li).join('')}</ol>`:'')
+   +(so?'':`<div style="margin-top:16px">${lembraPost()}</div>`)+'<p class="mut" style="margin-top:14px">Conta um dia para cada dia com foto de treino ou cardio no grupo.</p>'}
+/* ---------- conversa ---------- */
+const PONTOS='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v.1M12 12v.1M12 18.500v.1" stroke-width="3.500"/></svg>';
+const CARA='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.500 14c1 1.700 2.200 2.500 3.500 2.500s2.500-.8 3.500-2.500M9 9.500v.1M15 9.500v.1"/></svg>';
+const tgUrl=(g,p)=>TG.fu[g+'/'+p]||'';
+function tgReac(gid,q,msg,pode){const r=q.r&&typeof q.r=='object'?q.r:{},eu=tgEu(),p=tgPid(q),c=TGR.map(e=>[e,Object.entries(r).filter(([u,x])=>x==e&&tgM(gid,u)).map(([u])=>u)]).filter(x=>x[1].length),ab=TG.rg==p;
+  if(msg&&!c.length&&!ab)return '';const bt=(e,l)=>`<button data-a="grRe" data-v="${esc(p)}" data-c="${e}" aria-pressed="${r[eu]==e}" aria-label="${e} ${l?l.map(u=>u==eu?'você':tgT(tgN(tgM(gid,u)))).join(', '):''}">${e}${l?' '+l.length:''}</button>`;
+  return `<div class="grs" role="group" aria-label="Reações">${ab?TGR.map(e=>bt(e)).join(''):c.map(([e,l])=>bt(e,
+  l)).join('')}${ab&&pode?`<button class="rg" data-a="grApaga" data-v="${esc(p)}">Apagar</button>`:''}${msg&&!ab?'':`<button class="rg" data-a="grReg" data-v="${esc(p)}" aria-expanded="${ab}">${ab?'Fechar':'Reagir'}</button>`}</div>`}
+function tgPost(gid,q,pend){const p=tgPid(q),m=tgM(gid,q.u),eu=q.u==tgEu(),n=tgT(tgN(m)),h=tgS(q)?tgHora(tgS(q)):'',G=tgG(gid),pode=!pend&&(eu||G.dono==tgEu()),est=pend?'Vai quando a internet voltar':h;
+  const lx=pode&&eu?`<button class="lix" data-a="grApaga" data-v="${esc(p)}" aria-label="Apagar seu treino, ${h}">${tgI('lixo')}</button>`:'',tx=q.tx?`<p class="gtx">${tgT(String(q.tx).slice(0,500))}</p>`:'';
+  const op=pend?'':`<button class="lix" data-a="grReg" data-v="${esc(p)}" aria-expanded="${TG.rg==p}" aria-label="${eu?'Reagir ou apagar sua mensagem':'Reagir à mensagem de '+n}">${eu?PONTOS:CARA}</button>`;
+  if(q.k!='t')return `<article class="gms ${eu?'eu':''}" aria-label="Mensagem de ${eu?'você':n}, ${est}">${eu?op:`<button class="gpa" ${m?`data-a="grPerfil" data-v="${esc(q.u)}"`:'disabled'} aria-label="Perfil de ${n}">${tgAv(m)}</button>`}
+  <div class="gbl">${eu?'':`<b>${n}</b>`}${tx}<small>${est}</small></div>${eu?'':op}${pend?'':tgReac(gid,q,1,pode)}</article>`;
+  const r=tgRes(q),sub=tgSub(r),d=tgData(q.dia),ou=d&&tgS(q)&&iso(tgS(q))!=q.dia?', treino de '+dias(d):'',ti=tgT(String(q.ti||'Treino').slice(0,80)),u=tgUrl(gid,p),seg=/_\d$/.test(p);
+  return `<article class="gp card" aria-label="${ti}, treino de ${eu?'você':n}, ${est}"><header class="gph"><button class="gpq" ${m?`data-a="grPerfil" data-v="${esc(q.u)}"`:'disabled'}>${tgAv(m)}<span class="g"><b>${eu?'Você':n}</b><small>${est}${ou}</small></span></button>${lx}</header>
+  <button class="gft" data-a="grVe" data-v="${esc(p)}" aria-label="Foto do treino de ${eu?'você':n}. Abrir em tela cheia"><img ${u?`src="${esc(u)}"`:''} data-f="${esc(p)}" alt=""><span>Carregando a foto…</span>${q.g?'<i class="chip" style="font-style:normal">da galeria</i>':''}</button>
+  <div class="gpc"><h3>${ti}</h3>${sub?`<p class="gpr">${sub}</p>`:''}${tx}${seg?'<p class="mut">Mais um treino no mesmo dia. O dia conta uma vez.</p>':''}${r.ex.length?`<details data-k="${esc(p)}"><summary>Ver exercícios${ico('baixo')}</summary>${tgExs(r.ex)}</details>`:''}</div>${pend?'':tgReac(gid,
+  q,0,pode&&!eu)}</article>`}
+const tgVivos=gid=>(tgG(gid)?.p||[]).filter(q=>q&&!q.x&&(q.k=='t'||q.k=='m'));
+/* lista de [chave, html]; o que não mudou não é redesenhado */
+function tgFio(gid){const P=tgVivos(gid),v=P.slice(-TG.n),o=[],pd=tgPend().filter(q=>(q.gid??q.gr??gid)==gid);let dia='';
+  if(P.length>v.length)o.push(['mais',`<button data-a="grMais">Ver anteriores</button>`]);
+  if(!P.length&&!pd.length&&!TG.indo.length)o.push(['nada',`<div class="card stack" style="margin-top:8px"><h2>${z('Ninguém postou ainda','Silêncio constrangedor')}</h2><p class="mut">${z('Termine um treino, tire a foto e ela aparece aqui.',
+  'Termina um treino, tira a foto e quebra o gelo.')}</p></div>`]);
+  for(const q of v){const t=tgS(q),d=iso(t||Date.now());if(d!=dia){dia=d;o.push(['d'+d,`<h2 class="gdia" style="font-family:inherit">${tgDia(t||Date.now())}</h2>`])}if(tgPid(q)==TG.nv)o.push(['nv','<p class="gdia nova">Novas</p>']);o.push(['p'+tgPid(q),tgPost(gid,q)])}
+  for(const q of pd)o.push(['w'+tgPid(q),tgPost(gid,{u:tgEu(),...q},1)]);
+  for(const q of TG.indo)if(q.gid==gid&&!pd.some(x=>x.tx==q.tx))o.push(['i'+q.i,`<article class="gms eu"><div class="gbl"><p class="gtx">${esc(q.tx)}</p><small>Enviando…</small></div></article>`]);return o}
+const tgFim=()=>document.documentElement.scrollHeight-innerHeight-scrollY<160,tgDesce=()=>scrollTo(0,document.documentElement.scrollHeight);
+function tgPoeFio(fim){const b=$('gfe'),gid=ui.gid;if(!b||!tgG(gid))return;const no=fim??tgFim(),velho=new Map([...b.children].map(x=>[x.dataset.k,x])),tinha=b.lastElementChild?.dataset.k,nd=[];
+  /* referência: o primeiro item à vista fica no mesmo lugar */
+  const ref=!no&&[...b.children].find(x=>x.matches('article')&&x.getBoundingClientRect().bottom>60),y=ref&&ref.getBoundingClientRect().top,fo=document.activeElement,fs=b.contains(fo)&&fo.dataset.a?`[data-a="${fo.dataset.a}"][data-v="${CSS.escape(fo.dataset.v||'')}"]`:'';
+  for(const [k,h] of tgFio(gid)){let x=velho.get(k);if(!x||TG.h.get(x)!=h){const t=document.createElement('template');t.innerHTML=h;const a=t.content.firstElementChild;a.dataset.k=k;TG.h.set(a,h);
+  if(x?.querySelector('details')?.open)a.querySelector('details')?.setAttribute('open','');x=a}nd.push(x)}
+  const mudou=nd.length!=b.children.length||nd.some((x,i)=>x!=b.children[i]);if(mudou)b.replaceChildren(...nd);
+  if(mudou&&fs&&document.activeElement!=fo)b.querySelector(fs)?.focus({preventScroll:true});else if(mudou&&fo?.isConnected&&b.contains(fo))fo.focus({preventScroll:true});
+  tgOlha();if(no)tgDesce();else if(ref&&ref.isConnected&&y!=null)scrollBy(0,ref.getBoundingClientRect().top-y);
+  if(tinha&&nd.at(-1)?.dataset.k!=tinha){const q=tgVivos(gid).at(-1);if(q&&q.u!=tgEu()&&'p'+tgPid(q)==nd.at(-1)?.dataset.k)$('anun').textContent=(q.k=='t'?'Novo treino de ':'Nova mensagem de ')+tgN(tgM(gid,q.u))}
+  if(!no&&tinha&&nd.at(-1)?.dataset.k!=tinha&&nd.at(-1)?.dataset.k[0]=='p')tgBaixo(1)}
+function tgBaixo(on){const b=$('gdn');if(b)b.hidden=!on}
+addEventListener('scroll',()=>{if($('gdn')&&!$('gdn').hidden&&tgFim())tgBaixo(0)},{passive:true});
+const tgCampo=gid=>`<button class="gdn" id="gdn" data-a="grFim" hidden>${ico('baixo')}Novidades</button><div class="gcp"><form id="gfm"><button type="button" data-a="grEsc" aria-label="Postar um treino com foto">${tgI('cam')}</button><textarea id="gmsg" data-i="gmsg" rows="1" maxlength="500" placeholder="${z('Mensagem para o grupo',
+  'Fala, esquadrão')}" aria-label="Mensagem para o grupo">${esc(ui.gtx?.[gid]||'')}</textarea><button class="env" aria-label="Enviar mensagem">${tgI('env')}</button></form></div>`;
+/* fotos: só as que estão perto da tela são buscadas */
+let tgOb=null;
+function tgOlha(){tgOb?.disconnect();const l=[...document.querySelectorAll('#app img[data-f]:not([src])')];if(!l.length)return;tgOb??=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){tgOb.unobserve(e.target);tgPegaF(e.target)}},{rootMargin:'500px 0px'});
+  l.forEach(x=>tgOb.observe(x))}
+async function tgPegaF(i){const g=ui.gid,p=i.dataset.f,tx=t=>{const s=i.nextElementSibling;if(s)s.textContent=t};
+  try{const u=await grFoto(g,p);if(!u)throw 0;TG.fu[g+'/'+p]=u;for(const x of document.querySelectorAll('#app img[data-f]'))if(x.dataset.f==p&&ui.gid==g)x.src=u}catch{tx(navigator.onLine?'A foto não chegou. Toque para tentar de novo.':'A foto aparece quando a internet voltar.')}}
+/* endereço que deixou de valer: busca a foto outra vez, uma vez só */
+document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('img[data-f][src]'))return;const k=ui.gid+'/'+i.dataset.f;delete TG.fu[k];i.removeAttribute('src');if(!i.dataset.t){i.dataset.t=1;tgPegaF(i)}},true);
+/* a camada GR chama a cada busca: muda o fio, o placar e o contador, nunca o campo de mensagem */
+function grPinta(){tgConta();if(ui.tab!='grupo'||poVe()||fora())return;const l=tgL().map(g=>g.id+!!tgG(g.id)).join();
+  if(l!=TG.l){if(document.activeElement?.id=='gmsg'&&tgG(ui.gid))return tgPoeFio();return render()}
+  const a=$('gav2'),h=tgAviso();if(a&&TG.h.get(a)!=h){a.innerHTML=h;TG.h.set(a,h)}
+  if($('gfe'))tgPoeFio();else if($('gpl')){const b=$('gpl'),h=tgPlacar(ui.gid);if(TG.h.get(b)!=h){const f=document.activeElement,s=b.contains(f)&&f.dataset.a?`[data-a="${f.dataset.a}"][data-v="${CSS.escape(f.dataset.v||'')}"]`:'';b.innerHTML=h;TG.h.set(b,h);
+  if(s)b.querySelector(s)?.focus({preventScroll:true})}}}
+function tgConta(){const b=$('navg');if(!b)return;const n=tgOk()&&tgL().length&&ui.tab!='grupo'?+grNovos()||0:0,t=n>99?'99+':String(n);b.hidden=!n;b.innerHTML=n?`<span aria-hidden="true">${t}</span><span class="sr">, ${plur(n,'novidade','novidades')}</span>`:'';
+  b.parentNode.hidden=!N.on}
+/* depois de cada desenho: liga ou desliga a busca de 15 s e põe o fio no lugar */
+/* com a câmera aberta, ui.po já existe, mas a tela de postar ainda não aparece */
+const poVe=()=>!!ui.po&&!!(ui.po.ab||!TG.cam);
+function tgTela(topo){const on=ui.tab=='grupo'&&!poVe()&&!fora(),g=on?tgId():'';TG.l=tgL().map(g=>g.id+!!tgG(g.id)).join();
+  if(g!=TG.aberto){const a=TG.aberto;TG.aberto=g;if(g){tgNovas(g);if(topo||!a)TG.n=40;if(ui.gs!='c'&&TG.novo)render();grAbre(g)}else if(tgOk())grFecha()}
+  if($('gfe')){tgPoeFio(topo?true:undefined);const nv=topo&&document.querySelector('#gfe [data-k=nv]');if(nv&&nv.getBoundingClientRect().top<70)scrollBy(0,nv.getBoundingClientRect().top-70)}
+  else tgOlha();if(ui.po)tgVoltouPo();else if(TG.blob||!TG.lim){TG.lim=1;tgPoeB(null);idb('readwrite',s=>s.delete('gpo')).catch(()=>{})}if(!$('gmsg'))document.body.classList.remove('digita');tgConta()}
+/* onde começam as novidades, antes de a tela aberta marcar tudo como visto */
+function tgNovas(g){const n=+(tgG(g)?.novo??tgL().find(x=>x.id==g)?.novo)||0,l=tgVivos(g).filter(q=>q.u!=tgEu());TG.novo=Math.min(n,l.length);TG.nv=TG.novo?tgPid(l[l.length-TG.novo]):''}
+/* teclado aberto: em parte dos aparelhos ele cobre a página em vez de encolher */
+const tgTec=()=>{const v=visualViewport;if(v)document.body.style.setProperty('--tec',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px')};
+visualViewport?.addEventListener('resize',tgTec);
+/* quem estava no fim da conversa continua no fim quando o teclado abre */
+for(const v of [window,visualViewport])v?.addEventListener('resize',()=>{if(TG.fd&&document.body.classList.contains('digita'))requestAnimationFrame(tgDesce)});
+addEventListener('touchmove',()=>{TG.fd=0},{passive:true});
+visualViewport?.addEventListener('scroll',tgTec);
+document.addEventListener('focusin',e=>{if(e.target.id!='gmsg')return;TG.fd=tgFim();tgTec();document.body.classList.add('digita');if(TG.fd)setTimeout(()=>TG.fd&&tgDesce(),250)});
+document.addEventListener('focusout',e=>{if(e.target.id=='gmsg')setTimeout(()=>{if(document.activeElement?.id!='gmsg')document.body.classList.remove('digita')},120)});
+/* tocar em Enviar não fecha o teclado */
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.gcp .env'))e.preventDefault()});document.addEventListener('mousedown',e=>{if(e.target.closest('.gcp .env'))e.preventDefault()});
+document.addEventListener('submit',e=>{if(e.target.id!='gfm')return;e.preventDefault();tgEnvia()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='gmsg'){(ui.gtx??={})[ui.gid]=t.value;saveUI()}else if(t.id=='potx'&&ui.po){ui.po.tx=t.value;saveUI()}else if(t.dataset.i=='pog'&&ui.po){const g=t.dataset.v,a=new Set(ui.po.gs);t.checked?a.add(g):a.delete(g);
+  ui.po.gs=[...a];saveUI()}});
+async function tgEnvia(){const c=$('gmsg'),gid=ui.gid,tx=c.value.trim();if(!tx)return c.focus();const q={gid,tx,i:uid('m')};c.value='';(ui.gtx??={})[gid]='';saveUI();TG.indo.push(q);TG.nv='';tgPoeFio(true);
+  try{await grMsg(gid,tx)}catch(e){/* o texto volta para o campo, sem apagar o que já foi escrito depois */const v=ui.gtx[gid];ui.gtx[gid]=(tx+(v?'\n'+v:'')).slice(0,500);saveUI();if($('gmsg')&&ui.gid==gid)$('gmsg').value=ui.gtx[gid];
+  toast(tgErro(e,'A mensagem não foi enviada. Ela voltou para o campo.'))}
+  TG.indo=TG.indo.filter(x=>x!=q);if(ui.gid==gid&&$('gfe'))tgPoeFio(true)}
+/* ---------- perfil do amigo ---------- */
+const tgTopo=(t,h='h2')=>`<div class="row" style="padding:12px 0"><button class="ic" data-a="grVolta" aria-label="Voltar para o grupo">${ico('volta')}</button><${h} class="g" style="font-size:20px">${t}</${h}></div>`;
+function tgPerfil(gid,u){const m=tgM(gid,u),eu=u==tgEu(),n=tgT(tgN(m)),nv=Math.min(999,Math.max(1,+m.l||1)),rk=RANKS.some(r=>r[0]==m.r)?m.r:rank(nv),D=new Set(grDias(gid,u)||[]),ma=mk(Date.now()),mm=Math.min(ma,TG.m??ma),a=iniMes(mm),b=iniMes(mm+1),pf=iso(a).slice(0,7),
+  hj=dia0(Date.now());
+  const T=tgVivos(gid).filter(q=>q.k=='t'&&q.u==u).reverse(),noM=[...D].filter(d=>String(d).startsWith(pf)).length,pl=(grPlacar(gid,'m')||[]).find(q=>q.uid==u),sq=grSeq(gid,u)|0,mAt=[...D].filter(d=>String(d).startsWith(iso(iniMes(ma)).slice(0,7))).length;
+  let h='';for(let i=(new Date(a).getDay()+6)%7;i>0;i--)h+='<span></span>';
+  for(const d=new Date(a);+d<b;d.setDate(d.getDate()+1)){const t=+d,k=iso(t),o=t==hj?' hoje':'',f=D.has(k);
+  h+=f?`<button class="tr1${o}" style="--c:var(--acc);--t:var(--bg)" data-a="grDia" data-v="${k}" aria-pressed="${TG.dia==k}" aria-label="${d.getDate()} de ${nMes(mm).toLowerCase()}: treinou">${d.getDate()}</button>`:`<span class="${t>hj?'fut':''}${o}">${d.getDate()}</span>`}
+  const ini=Math.min(ma,mk(Math.min(+(m.e?.toMillis?.()??m.e)||Date.now(),...[...D].map(tgData).filter(Boolean)))),L=TG.dia?T.filter(q=>q.dia==TG.dia):T.slice(0,TG.np);
+  return tgTopo(eu?'Seu perfil no grupo':'Perfil')+`<div class="pfg"><section class="pf">${tgAv(m,emblema(rk)).replace('class="gav"',
+  'class="gav gr"')}<div><h1>${n}</h1><p class="gold"><span class="sr">Rank ${rk}: </span>${rnome(nv)}</p><p class="mut">Nível ${nv}${m.q>0?', '+plTr(+m.q):''}</p></div></section>
+  ${eu?'<p class="mut">É isto que o grupo vê de você.</p>':''}<div class="tres">${[[mAt,mAt==1?'dia no mês':'dias no mês'],[pl?.dias>0?tgPos(+pl.pos):'–','no placar do mês'],[sq,
+  sq==1?'semana seguida':'semanas seguidas']].map(q=>`<p><b>${q[0]}</b><small>${q[1]}</small></p>`).join('')}</div>
+  <section><div class="mes"><div class="g"><h2 id="gmT">${nMes(mm)}</h2><p class="mut">${noM?plur(noM,'dia treinado',
+  'dias treinados'):'Nenhum treino postado'}</p></div><button class="ic" data-a="grMes" data-v="-1" aria-label="Mês anterior" ${mm>ini?'':'disabled'}>${ico('volta')}</button><button class="ic" data-a="grMes" data-v="1" aria-label="Próximo mês" ${mm<ma?'':'disabled'}>${ico('ir')}</button></div>
+  <div class="cal cm" role="group" aria-label="Dias de ${nMes(mm).toLowerCase()}">${[1,2,3,4,5,6,0].map(w=>`<small aria-hidden="true">${DIAS[w]}</small>`).join('')}${h}</div></section>
+  <section id="grot"><h2 style="margin-bottom:8px">${eu?'Sua rotina':'Rotina'}</h2><div id="groc">${tgRotina(gid,u)}</div></section>
+  <section id="gtr"><div class="cab"><h2>Treinos postados</h2>${TG.dia?`<button class="txt" data-a="grDia" data-v="">Ver todos</button>`:''}</div><div class="stack dia1">${L.map(q=>tgTreino(gid,
+  q)).join('')||'<p class="mut">Nenhum treino postado ainda.</p>'}${!TG.dia&&T.length>TG.np?'<button data-a="grMaisT">Ver mais antigos</button>':''}</div></section></div>`}
+const tgTreino=(gid,q)=>{const r=tgRes(q),p=esc(tgPid(q)),u=tgUrl(gid,tgPid(q)),ti=tgT(String(q.ti||'Treino').slice(0,80)),d=tgData(q.dia)||tgS(q);
+  return `<details class="card tre" ${TG.dia?'open':''}><summary><span class="g"><b>${ti}</b><br><span class="mut">${maiu(dtl(d))}</span></span>${ico('baixo')}</summary><p class="gpr" style="margin-bottom:8px">${tgSub(r)}</p><button class="gft" style="border-radius:var(--c1);overflow:hidden" data-a="grVe" data-v="${p}" aria-label="Foto de ${ti}. Abrir em tela cheia"><img ${u?`src="${esc(u)}"`:''} data-f="${p}" alt=""><span>Carregando a foto…</span>${q.g?'<i class="chip" style="font-style:normal">da galeria</i>':''}</button>${q.tx?`<p class="gtx" style="margin-top:8px">${tgT(String(q.tx).slice(0,
+  500))}</p>`:''}${tgExs(r.ex)}</details>`};
+function tgRotina(gid,u){const k=gid+'/'+u,R=TG.rot[k],eu=u==tgEu();if(!R){tgBuscaR(gid,u);return '<p class="mut" role="status">Carregando a rotina…</p>'}
+  if(R.erro)return `<p>${tgT(R.erro)}</p><button class="txt" style="padding-left:0" data-a="grRot">Tentar de novo</button>`;if(R.indo)return '<p class="mut" role="status">Carregando a rotina…</p>';
+  if(!R.l.length)return `<p class="mut">${eu?'Você ainda não tem treinos montados.':tgT(tgN(tgM(gid,u)))+' ainda não montou nenhum treino.'}</p>`;
+  return `<div class="stack">${R.l.map((t,i)=>{const dd=tgDias(t),cr=/^#[\da-f]{6}$/i.test(t.cor)?t.cor:CORES[0];
+return `<details class="card tre"><summary>${disco(cr)}<span class="g"><b>${tgT(t.nome??t.n)}</b><br><span class="mut">${dd.length?maiu(dd.map(d=>DIAL[d]).join(' e '))+', ':''}${plur(tgFx(t).length,'exercício',
+  'exercícios')}</span></span>${ico('baixo')}</summary>${tgExs(tgFx(t))}${eu?'':`<button style="width:100%" data-a="grCopia" data-v="${i}">Copiar esta ficha</button>`}</details>`}).join('')}</div>`}
+const tgFx=t=>(Array.isArray(t.ex)?t.ex:[]).filter(e=>e&&typeof e=='object'&&typeof e.n=='string').slice(0,60),tgDias=t=>(Array.isArray(t.dias)?t.dias:[]).filter(d=>Number.isInteger(d)&&d>=0&&d<7).slice(0,7);
+async function tgBuscaR(gid,u){const k=gid+'/'+u,R=TG.rot[k]={indo:1};try{const l=await grRotina(gid,u);R.l=(Array.isArray(l)?l:[]).filter(t=>t&&typeof t=='object').slice(0,30)}catch(e){R.erro=tgErro(e,'A rotina não chegou. Confira a internet.')}delete R.indo;
+  if($('groc')&&ui.gu==u&&ui.gid==gid)$('groc').innerHTML=tgRotina(gid,u)}
+/* só passa para os meus treinos o que uma ficha tem, conferido como qualquer dado de fora */
+function tgCopia(t,de){const s=v=>String(v??'').replace(/[<>"\u202a-\u202e\u2066-\u2069]/g,'').trim(),ex=tgFx(t).map(e=>({n:s(e.n).slice(0,120),s:Math.min(12,Math.max(1,parseInt(e.s)||3)),r:s(e.r||'10').slice(0,24).replace(/[^\p{L}\d\s.,+/()-]/gu,'')||'10',d:Math.min(600,
+  Math.max(0,+(e.d??60)||0)),o:s(e.o).slice(0,140),w:Math.min(9,Math.max(0,parseInt(e.w)||0)),...(['drop','rest'].includes(e.tec)&&{tec:e.tec})})).filter(e=>e.n);
+  return confere({id:uid('t'),k:'t',nome:(s(t.nome??t.n).slice(0,60)||'Treino')+' de '+de,cor:/^#[\da-f]{6}$/i.test(t.cor)?t.cor:CORES[0],ord:Date.now(),dias:[],ex})}
+/* ---------- ajustes do grupo ---------- */
+const tgMeu=g=>({pc:true,pf:true,...items['gr_'+g]});
+function tgAjustes(gid){const G=tgG(gid),dn=G.dono==tgEu(),M=Object.entries(G.m||{}).sort((a,b)=>(b[0]==G.dono)-(a[0]==G.dono)||tgN(a[1]).localeCompare(tgN(b[1]),'pt')),o=tgMeu(gid);
+  return tgTopo('Ajustes do grupo','h1')+`<div class="stack"><section class="card stack"><h2>${tgT(G.n)}</h2>${dn?'<button data-a="grNomeG">Mudar o nome</button>':''}<p class="cod"><small>Código do convite</small>${tgT(G.cod)}</p><button data-a="grConvite">Compartilhar convite</button>${dn?'<button class="txt" data-a="grNovoC">Gerar um convite novo</button>':''}</section>
+  <section class="card stack"><h2>O que mostro neste grupo</h2><label class="sw"><input type="checkbox" id="gopc" data-a="grOpc" data-v="pc" ${o.pc===false||o.pc===0?'':'checked'}><span>Mostrar minhas cargas<small>Os kg da rotina e dos treinos postados</small></span></label><label class="sw"><input type="checkbox" id="gopf" data-a="grOpc" data-v="pf" ${o.pf===false||o.pf===0?'':'checked'}><span>Mostrar minha foto de perfil</span></label><button data-a="grApel">Mudar meu apelido</button><button class="txt" data-a="grPerfil" data-v="${esc(tgEu())}">Ver como o grupo me vê</button></section>
+  <section class="card"><h2>${plur(M.length,'pessoa','pessoas')}</h2><p class="mut" style="margin-bottom:8px">Cabem 30.</p>${M.map(([u,
+  m])=>`<div class="gmb">${tgAv(m)}<span class="g"><b>${tgT(tgN(m))}${u==tgEu()?' (você)':''}</b>${u==G.dono?'<small>Dono do grupo</small>':''}</span>${dn&&u!=tgEu()?`<button data-a="grTiraP" data-v="${esc(u)}" aria-label="Remover ${tgT(tgN(m))}">Remover</button>`:''}</div>`).join('')}</section><button class="big" data-a="grSaiG">Sair do grupo</button></div>`}
+/* ---------- diálogos que esperam a internet: ficam abertos até dar certo e mostram o erro no lugar ---------- */
+function tgDlg(html,ac,foc){const ja=!$('dlg').hidden,a=dAnt;$('dlg').innerHTML=`<div class="stack dlx">${html}</div>`;abreDlg(()=>{});if(ja)dAnt=a;const d=$('dlg').firstElementChild;
+  d.onclick=async e=>{const b=e.target.closest('[data-g]');if(!b||d.dataset.on)return;const er=d.querySelector('.erro'),t=b.textContent;if(er)er.textContent='';d.dataset.on=1;b.setAttribute('aria-busy','true');if(b.dataset.w)b.textContent=b.dataset.w;
+    try{await ac[b.dataset.g]()}catch(x){if(d.isConnected&&!$('dlg').hidden){if(er)er.textContent=tgErro(x);else toast(tgErro(x));if(x.campo)$(x.campo)?.focus()}else toast(tgErro(x))}finally{delete d.dataset.on;b.removeAttribute('aria-busy');b.textContent=t}};
+  d.onkeydown=e=>{if(e.key=='Enter'&&e.target.matches('input:not([type=checkbox])')){e.preventDefault();d.querySelector('.pri[data-g]')?.click()}};if(foc)$(foc)?.focus()}
+const tgFalha=(txt,campo)=>Object.assign(Error(txt),{txt,campo}),tgSim=(tit,txt,bt,f,
+  w)=>tgDlg(`<h2>${esc(tit)}</h2><p>${esc(txt)}</p><p class="erro" role="alert"></p><button class="big" data-o="x">Cancelar</button><button class="big" data-g="ok" data-w="${w||'Um instante…'}">${esc(bt)}</button>`,{ok:async()=>{await f();fechaDlg()}});
+/* criar ou entrar: a pessoa escolhe o apelido e vê antes o que os amigos vão ver */
+function tgForm(cod,n){const c=cfg(),ap=[c.rkn,c.nick].find(x=>x&&apelidoOk(x))||sugereAp();
+  tgDlg(`<h2>${cod?'Entrar em '+tgT(n):'Criar grupo'}</h2>${cod?'':'<label>Nome do grupo<input id="gn" maxlength="40" autocomplete="off" placeholder="Ex.: Treino das 7"></label>'}<label>Seu apelido no grupo<input id="gap" maxlength="24" autocomplete="off" value="${esc(ap)}" aria-describedby="ger"></label>
+  <div><p><b>Quem está no grupo vai ver</b></p><ul class="gve"><li>Seu apelido, nível e número de treinos</li><li>Sua rotina: as fichas e os exercícios</li><li>Os treinos que você postar, com a foto</li></ul></div>
+  <label class="sw"><input type="checkbox" id="gpc" checked><span>Mostrar minhas cargas</span></label><label class="sw"><input type="checkbox" id="gpf" checked><span>Mostrar minha foto de perfil</span></label><p class="mut">Seu e-mail nunca aparece. Dá para mudar isso depois, nos ajustes do grupo.</p><p class="erro" id="ger" role="alert"></p>
+  <button class="big pri" data-g="ok" data-w="${cod?'Entrando…':'Criando…'}">${cod?'Entrar no grupo':'Criar grupo'}</button><button data-o="x">Cancelar</button>`,{ok:async()=>{const nm=cod?'':$('gn').value.trim(),v=$('gap').value;
+    if(!cod&&!nm)throw tgFalha('Dê um nome ao grupo.','gn');if(!apelidoOk(v))throw tgFalha(/\p{L}/u.test(v)?'Escolha outro apelido. Esse não pode aparecer.':'Digite um apelido com pelo menos uma letra.','gap');if(!tgOk())throw tgFalha('Os grupos não estão disponíveis agora.');
+    const o={ap:limpaAp(v),pc:$('gpc').checked,pf:$('gpf').checked},r=cod?await grEntra(cod,o):await grCria(nm,o),id=r?.gid||r;fechaDlg();tgVai(typeof id=='string'?id:'');if(!cod)A.grConvite();else toast('Você entrou em '+n)}},cod?'gap':'gn')}
+function tgVai(gid,s='p'){if(gid)ui.gid=gid;ui.gs=s;ui.gv='';ui.po=null;ui.tab='treino';A.tab('grupo')}
+/* ---------- postar ---------- */
+/* o que ficou guardado do post passa por aqui ao abrir: a foto fica no idb, o resto na tela guardada */
+function arrumaPo(p){if(!p||typeof p.s!='string'||!Array.isArray(p.gs))return null;return{s:p.s,gs:p.gs.filter(g=>typeof g=='string').slice(0,5),tx:String(p.tx||'').slice(0,500),gal:p.gal?1:0,foto:p.foto?1:0,cam:p.cam?1:0,ab:p.ab?1:0}}
+function tgPrep(id,gal){const s=tgItem(id);if(!s)return 0;if(!tgVale(s)){toast('Só dá para postar até 2 dias depois do treino.');return 0}
+  if(ui.po?.s!=id){const f=tgFalta(s).map(g=>g.id);ui.po={s:id,gs:f.includes(ui.gid)||f.length<2?[...f]:f,tx:'',gal:0,foto:0,cam:0,ab:0};if(!f.length)ui.po.gs=tgL().map(g=>g.id)}ui.po.cam=1;TG.cam=1;saveUI();return 1}
+/* a câmera é outro app: se o Android fechar esta página, ui.po diz em que ponto a pessoa estava */
+function tgAbre(id,gal){if(!tgPrep(id,gal))return;$(gal?'gfg':'gfc').click()}
+function tgDesiste(){TG.cam=0;if(!ui.po)return;ui.po.cam=0;if(!ui.po.ab)ui.po=null;saveUI()}
+for(const i of ['gfc','gfg']){$(i).addEventListener('cancel',tgDesiste);$(i).addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!ui.po)return tgDesiste();const gal=i=='gfg'?1:0,po=ui.po;TG.cam=0;po.cam=0;po.ab=1;TG.erro='';TG.lendo=1;
+  if(!po.foto)render(1);
+  try{const b=await tgComprime(f);if(ui.po!=po)return;tgPoeB(b);po.gal=gal;po.foto=1;await idb('readwrite',s=>s.put(b,'gpo')).catch(()=>{})}catch(x){TG.erro=tgErro(x,'Não consegui abrir essa foto. Tire outra.')}
+  finally{TG.lendo=0}saveUI();if(ui.po==po)render(1)})}
+const tgPoeB=b=>{if(TG.url)URL.revokeObjectURL(TG.url);TG.blob=b;TG.url=b?URL.createObjectURL(b):''},tgLimpaPo=()=>{ui.po=null;TG.erro='';TG.cam=0;tgPoeB(null);saveUI();idb('readwrite',s=>s.delete('gpo')).catch(()=>{})};
+/* a página voltou depois de descarregada: a foto pronta volta do idb; a que estava na câmera se perdeu, o treino não */
+async function tgVoltouPo(){const p=ui.po;if(p.foto&&!TG.blob&&!TG.busca){TG.busca=1;const b=await idb('readonly',s=>s.get('gpo')).catch(()=>null);TG.busca=0;if(ui.po!=p)return;if(b instanceof Blob)tgPoeB(b);else{p.foto=0;TG.erro='A foto não ficou guardada. Tire de novo.'}render()}}
+/* foto do post: JPEG de até 960 px, 60 a 90 KB, no máximo 200 KB. Redesenhar tira a localização e os outros dados da câmera; o navegador já gira pela orientação */
+async function tgComprime(file){const ruim=t=>Object.assign(Error(t),{txt:t}),u=URL.createObjectURL(file),i=new Image();
+  try{if(!file.size)throw ruim('Essa foto veio vazia. Tire outra.');i.src=u;
+    try{await i.decode()}catch{throw ruim(/hei[cf]/i.test(file.type+file.name)?'Este celular não abre fotos HEIC no app. Tire a foto pela câmera daqui ou escolha uma em JPG.':'Não consegui abrir esse arquivo. Escolha uma foto em JPG ou PNG.')}
+    const w=i.naturalWidth,h=i.naturalHeight,c=document.createElement('canvas');let bom=null;if(!w||!h)throw ruim('Não consegui abrir esse arquivo. Escolha uma foto em JPG ou PNG.');
+    for(const l of [960,800,640]){const k=Math.min(1,l/Math.max(w,h));c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const x=c.getContext('2d');if(!x)break;x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  x.drawImage(i,0,0,c.width,c.height);
+      for(const q of [.8,.7,.6,.5,.42]){const b=await new Promise(k=>c.toBlob(k,'image/jpeg',q));if(!b||b.type!='image/jpeg')continue;if(b.size<=9e4)return b;if(b.size<=2e5&&(!bom||b.size<bom.size))bom=b}if(bom)return bom}
+    throw ruim('Faltou memória para preparar a foto. Feche outros apps e tente de novo.')}finally{URL.revokeObjectURL(u)}}
+V.postar=()=>{const p=ui.po,s=p&&tgItem(p.s);if(!s||!tgL().length){tgLimpaPo();return V[ui.tab=='treino'?ui.v||'home':ui.tab]?.()||V.home()}
+  const L=tgL(),x=s.k=='s'?plur(s.ex.flatMap(e=>e.sets).filter(q=>q.ok).length,'série','séries')+', '+horas0((s.fim-s.ini)/6e4):mmss(s.seg)+(s.km?', '+br(s.km)+' km':''),gs=p.gs.filter(g=>L.some(q=>q.id==g)),pr=p.foto&&TG.url,perd=p.cam&&!TG.cam,at=TG.posta?'disabled':'';
+  const bt=(pri)=>`<button class="${pri?'big pri':''} cam" data-a="grTira" data-v="${esc(p.s)}" ${at}>${tgI('cam')}${pr?'Tirar outra':'Tirar foto'}</button><button class="${pri?'big':''}" data-a="grGal" data-v="${esc(p.s)}" ${at}>${pr?'Da galeria':'Escolher da galeria'}</button>`;
+  return `<div class="po stack"><div class="row" style="padding-top:12px"><button class="ic" data-a="grPoSai" aria-label="Voltar sem postar">${ico('volta')}</button><div class="g"><h1 style="font-size:20px">Postar ${esc(tgNome(s))}</h1><p class="mut">${maiu(dias(s.ini))}, ${x}</p></div></div>
+  ${perd?'<p class="gav2" role="alert">A foto não chegou: o celular fechou o app enquanto a câmera estava aberta. Seu treino está salvo. Tire de novo ou escolha da galeria.</p>':''}${TG.erro?`<p class="erro" role="alert">${tgT(TG.erro)}</p>`:''}
+  ${pr?`<img class="pfo" src="${esc(TG.url)}" alt="Foto que vai para o grupo"><div class="two">${bt()}</div><label>Legenda<textarea id="potx" rows="2" maxlength="500" placeholder="Opcional" ${at}>${esc(p.tx)}</textarea></label>`
+   :TG.lendo||p.foto?'<div class="pvz" role="status">Preparando a foto…</div>':`<div class="pvz">${tgI('cam')}<p>${z('A foto prova que você foi. Vale você, o aparelho ou o espelho.','A foto é a prova do crime. Vale você, o ferro ou o espelho.')}</p></div>${bt(1)}`}
+  ${L.length>1?`<fieldset style="border:0;margin:0;padding:0"><legend class="mut">Postar em</legend>${L.map(g=>{const ja=tgJa(s,g.id);
+  return `<label class="sw"><input type="checkbox" data-i="pog" id="pog_${esc(g.id)}" data-v="${esc(g.id)}" ${gs.includes(g.id)?'checked':''} ${at}><span>${tgT(g.n)}${ja?'<small>Já postado aqui</small>':''}</span></label>`}).join('')}</fieldset>`:pr?`<p class="mut">Quem está em ${tgT(L[0].n)} vai ver a foto, o tempo, as séries e os exercícios.</p>`:''}
+  ${pr?`<div class="pop"><button class="big pri" id="pobt" data-a="grPosta" ${at}>${TG.posta?'Postando…':'Postar'}</button></div>`:''}</div>`};
+/* ---------- grupo: ações ---------- */
+const tabG=A.tab,fotoG=A.foto;
+Object.assign(A,{
+tab(v){ui.cf='';ui.gv='';TG.rg='';TG.erro='';if(v!='grupo')TG.novo=0;tabG(v)},
+grVer(v){ui.gs=v;TG.n=40;TG.rg='';if(v=='c')TG.novo=0;render(1)},grPer(v){ui.gp=v;render()},
+grDeNovo(){tgBusca()},grFim(){tgBaixo(0);tgDesce()},
+grMais(){TG.n+=40;tgPoeFio(false)},grMaisT(){TG.np+=20;render()},
+grTroca(){const l=tgL();$('dlg').innerHTML=`<div class="stack exl"><h2>Seus grupos</h2>${l.map(g=>`<button data-o="g${esc(g.id)}" class="${g.id==ui.gid?'aqui':''}"><b>${tgT(g.n)}</b><span class="mut">${g.id==ui.gid?'aberto':g.novo?plur(+g.novo,'novidade',
+  'novidades'):''}</span></button>`).join('')}
+  <button data-o="criar"><b>+ Criar grupo</b></button><button data-o="conv"><b>Entrar com convite</b></button><button class="txt" style="justify-content:center" data-o="x">Fechar</button></div>`;
+  abreDlg(o=>{if(o=='criar')A.grCriar();else if(o=='conv')A.grConv();else if(o?.[0]=='g'){ui.gid=o.slice(1);ui.gv='';TG.rg='';render(1)}})},
+grCriar(){tgForm()},
+grConv(v){tgDlg(`<h2>Entrar com convite</h2><label>Código ou link do convite<input id="gcod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="200" value="${esc(typeof v=='string'?v:'')}" aria-describedby="ger"></label><p class="erro" id="ger" role="alert"></p><button class="big pri" data-g="ok" data-w="Procurando…">Continuar</button><button data-o="x">Cancelar</button>`,
+  {ok:async()=>{const t=$('gcod').value.trim(),c=(t.match(/[?&]g=([\w-]+)/)?.[1]||t).replace(/[\s-]/g,'').toUpperCase();if(!/^[A-Z0-9]{4,16}$/.test(c))throw tgFalha('Confira o código. Ele tem 8 letras e números.','gcod');await tgConvite(c)}},'gcod')},
+/* chamada também pelo link ?g=CODIGO */
+async grConvida(c){toast('Abrindo o convite…');try{await tgConvite(String(c).toUpperCase());$('toast').hidden=true}catch(e){pergunta('Convite não aberto',tgErro(e),[['Tentar de novo',()=>A.grConv(String(c))],['Fechar']])}},
+grConvite(){const gid=tgId(),G=tgG(gid);if(!G)return toast('Espere o grupo carregar.');const u=grLink(gid),tx=`Entra no meu grupo de treino "${G.n}". O código é ${G.cod}.`,sh=!!navigator.share;
+  tgDlg(`<h2>Convidar amigos</h2><p>Quem abrir o link entra no grupo. Cada pessoa precisa ter conta no app.</p><p class="cod"><small>Código do convite</small>${tgT(G.cod)}</p>${sh?'<button class="big pri" data-g="env">Compartilhar convite</button>':''}<button class="big ${sh?'':'pri'}" data-g="cop">Copiar link</button><p class="erro" role="alert"></p><button class="txt" data-o="x">Fechar</button>`,
+  {env:async()=>{try{await navigator.share({title:G.n,text:tx,url:u})}catch(e){if(e?.name!='AbortError')await tgCop(u)}},cop:()=>tgCop(u)})},
+grPerfil(v){if(!tgM(ui.gid,v))return;if(ui.gv!='perfil'){ui.gy=ui.gv?0:scrollY;ui.gde=ui.gv}Object.assign(TG,{m:null,dia:'',np:10});delete TG.rot[ui.gid+'/'+v];ui.gu=v;ui.gv='perfil';render(1)},
+grAj(){if(!tgG(ui.gid))return toast('Espere o grupo carregar.');ui.gv='aj';ui.gy=0;render(1)},
+grVolta(){const p=ui.gv=='perfil',y=ui.gy,u=ui.gu;ui.gv=p&&ui.gde=='aj'?'aj':'';ui.gde='';render(1);if(p&&!ui.gv){if(y)scrollTo(0,y);document.querySelector(`#app [data-a=grPerfil][data-v="${CSS.escape(u)}"]`)?.focus({preventScroll:true})}},
+grMes(v){TG.m=(TG.m??mk(Date.now()))+ +v;if(TG.m>=mk(Date.now()))TG.m=null;TG.dia='';render();$('anun').textContent=$('gmT').textContent+': '+$('gmT').nextElementSibling.textContent},
+grDia(v){TG.dia=TG.dia==v?'':v;render();if(TG.dia)$('gtr').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
+grRot(){delete TG.rot[ui.gid+'/'+ui.gu];$('groc').innerHTML=tgRotina(ui.gid,ui.gu)},
+grCopia(v){const t=TG.rot[ui.gid+'/'+ui.gu]?.l?.[+v],de=tgN(tgM(ui.gid,ui.gu));if(!t||!tgFx(t).length)return toast('Essa ficha está vazia.');const n=tgCopia(t,de);
+  pergunta('Copiar esta ficha?',`${n.nome} entra em Meus treinos, com ${plur(n.ex.length,'exercício','exercícios')}. As cargas não vêm junto: você começa com as suas.`,[['Copiar ficha',()=>{put(n);
+  toast('Ficha copiada para Meus treinos',()=>put({...items[n.id],x:1}))}],['Cancelar']])},
+grReg(v){TG.rg=TG.rg==v?'':v;tgPoeFio(false);if(TG.rg)$('gfe').querySelector(`[data-a=grRe][data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true})},
+async grRe(v,_,b){const gid=ui.gid,e=b.dataset.c,q=tgVivos(gid).find(q=>tgPid(q)==v);if(!q)return;const x=q.r?.[tgEu()]==e?'':e;TG.rg='';
+  try{const p=grReage(gid,v,x);tgPoeFio(false);$('gfe')?.querySelector(`[data-a=grReg][data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true});await p}catch(e){toast(tgErro(e,'A reação não foi enviada.'))}if(ui.gid==gid&&$('gfe'))tgPoeFio(false)},
+grApaga(v){const gid=ui.gid,q=tgVivos(gid).find(q=>tgPid(q)==v);if(!q)return;const t=q.k=='t',eu=q.u==tgEu();
+  tgSim(t?'Apagar este treino do grupo?':'Apagar esta mensagem?',t?'A foto some para todo mundo e o dia pode deixar de contar no placar.'+(eu?' Seu histórico não muda.':''):'Ela some para todo mundo.','Apagar',async()=>{await grApaga(gid,v);
+    if(t&&eu)for(const s of [...feitas(),...cardios()])if(iso(s.ini)==q.dia&&s.gp?.includes(gid)){s.gp=s.gp.filter(g=>g!=gid);s.gn=1;put(s)}delete TG.fu[gid+'/'+v];if($('gfe'))tgPoeFio(false);else render();toast('Apagado')},'Apagando…')},
+async grVe(v){const gid=ui.gid,q=tgVivos(gid).concat(tgPend()).find(q=>tgPid(q)==v);if(!q)return;let u=tgUrl(gid,v);if(!u){const i=[...document.querySelectorAll('#app img[data-f]')].find(x=>x.dataset.f==v);if(i){i.nextElementSibling.textContent='Carregando a foto…';
+  await tgPegaF(i)}u=tgUrl(gid,v);if(!u||!$('dlg').hidden)return}
+  const n=q.u==tgEu()?'você':tgT(tgN(tgM(gid,q.u))),t=tgT(String(q.ti||'Treino').slice(0,80));
+  $('dlg').innerHTML=`<div class="gz"><div><h2>${t}<small>${maiu(n)}, ${dias(tgData(q.dia)||tgS(q)||Date.now())}</small></h2><button class="ic" data-o="x" aria-label="Fechar a foto">${ico('tira')}</button></div><img src="${esc(u)}" alt="Foto do treino de ${n}"></div>`;abreDlg(()=>{})},
+/* postar */
+grTira(v){tgAbre(v,0)},grGal(v){tgAbre(v,1)},grCf(){ui.cf='';render(1)},
+/* vale também para os outros que estavam esperando, para o lembrete não voltar com o treino de anteontem */
+grNao(){const l=tgDaPara().filter(s=>!s.gn&&!s.gp?.length);for(const s of l){s.gn=1;put(s)}render();toast('Certo, sem lembrete',()=>{for(const s of l){delete s.gn;put(s)}render()})},
+grEsc(){const l=tgDaPara();if(!l.length)return pergunta('Nenhum treino para postar','Termine um treino ou registre um cardio. Ele pode ser postado até 2 dias depois.',[['Ir para o treino',()=>A.tab('treino')],['Fechar']]);
+  $('dlg').innerHTML=`<div class="stack exl"><h2>Qual treino?</h2>${l.map(s=>`<button data-o="${esc(s.id)}"><b>${esc(tgNome(s))}</b><span class="mut">${tgJa(s,
+  ui.gid)?'já postado':dias(s.ini)}</span></button>`).join('')}<button class="txt" style="justify-content:center" data-o="">Cancelar</button></div>`;
+  abreDlg(o=>{if(!o)return;const s=items[o];if(tgJa(s,ui.gid)&&!tgFalta(s).length)return toast('Esse treino já está no grupo.');TG.erro='';ui.po={s:o,gs:tgFalta(s).map(g=>g.id),tx:'',gal:0,foto:0,cam:0,ab:1};render(1)})},
+grPoSai(){if(TG.posta)return toast('A foto ainda está sendo enviada.');const s=tgItem(ui.po?.s);tgLimpaPo();render(1);if(s&&!s.gp?.length)toast('Seu treino está salvo. Dá para postar até 2 dias depois.')},
+async grPosta(){const p=ui.po,s=p&&tgItem(p.s);if(!s||!TG.blob||TG.posta)return;const L=tgL(),gs=p.gs.filter(g=>L.some(q=>q.id==g));if(!gs.length)return toast('Escolha pelo menos um grupo.');
+  if(!tgVale(s))return toast('Só dá para postar até 2 dias depois do treino.');TG.posta=1;TG.erro='';render();
+  try{await grTreino(gs,s,{blob:TG.blob,galeria:!!p.gal,tx:p.tx.trim()});const a=items[p.s];if(a){a.gp=[...new Set([...(a.gp||[]),...gs])];put(a)}TG.posta=0;tgLimpaPo();if(ui.v=='fim')ui.v='';tgVai(gs.includes(ui.gid)?ui.gid:gs[0],'c');const off=tgPend().length&&!navigator.onLine;
+    toast(off?'Sem internet. A foto vai sozinha quando a conexão voltar.':z('Treino postado','Postado. Agora ninguém pode duvidar.'))}
+  catch(e){TG.posta=0;TG.erro=tgErro(e,'A foto não foi enviada. Confira a internet e tente de novo.');if(ui.po){render();document.querySelector('.po .erro')?.scrollIntoView({block:'center'})}else toast(TG.erro)}},
+/* ajustes */
+grNomeG(){const gid=ui.gid;tgDlg(`<h2>Nome do grupo</h2><label>Nome<input id="gn" maxlength="40" autocomplete="off" value="${tgT(tgG(gid).n)}" aria-describedby="ger"></label><p class="erro" id="ger" role="alert"></p><button class="big pri" data-g="ok" data-w="Salvando…">Salvar</button><button data-o="x">Cancelar</button>`,
+  {ok:async()=>{const n=$('gn').value.trim();if(!n)throw tgFalha('Digite um nome.','gn');await grNome(gid,n);fechaDlg();render();toast('Nome mudado')}},'gn')},
+grNovoC(){const gid=ui.gid;tgSim('Gerar um convite novo?','O link e o código de agora param de funcionar. Quem já entrou continua no grupo.','Gerar convite novo',async()=>{await grNovoCod(gid);render();toast('Convite novo pronto')})},
+grTiraP(v){const gid=ui.gid,n=tgN(tgM(gid,v));tgSim('Remover '+n+'?','Essa pessoa sai do grupo e deixa de ver a conversa. O código do convite também muda, para ela não voltar com o antigo.','Remover '+n,async()=>{await grRemove(gid,v);render();
+  toast(n+' saiu do grupo')},'Removendo…')},
+grSaiG(){const gid=ui.gid,G=tgG(gid),dn=G.dono==tgEu(),so=Object.keys(G.m||{}).length<2;tgSim('Sair de '+G.n+'?',
+(so?'Você é a única pessoa aqui, então o grupo e a conversa serão apagados.':'Você deixa de ver a conversa e sai do placar. Seus posts e suas fotos deste grupo são apagados de vez.'+(dn?' O grupo passa para quem entrou primeiro.':''))+' Seus treinos continuam no app.','Sair do grupo',async()=>{await grSai(gid);ui.gid='';ui.gv='';
+  TG.aberto='';render(1);toast('Você saiu do grupo')},'Saindo…')},
+grApel(){const gid=ui.gid;tgDlg(`<h2>Seu apelido no grupo</h2><label>Apelido<input id="gap" maxlength="24" autocomplete="off" value="${esc(tgN(tgM(gid,
+  tgEu())))}" aria-describedby="ger"></label><p class="erro" id="ger" role="alert"></p><button class="big pri" data-g="ok" data-w="Salvando…">Salvar</button><button data-o="x">Cancelar</button>`,
+  {ok:async()=>{const v=$('gap').value;if(!apelidoOk(v))throw tgFalha('Escolha outro apelido, com pelo menos uma letra.','gap');await tgOpc(gid,{ap:limpaAp(v)});fechaDlg();render();toast('Apelido mudado')}},'gap')},
+async grOpc(k){const gid=ui.gid,v=$('gop'+k[1]).checked,o={[k]:v};try{await tgOpc(gid,o);toast('Salvo')}catch(e){render();toast(tgErro(e))}},
+/* a foto de perfil agora também pode aparecer nos grupos */
+foto(){if(!foto()||!tgL().length)return fotoG();const p=pergunta;pergunta('Sua foto','Ela aparece nos seus grupos, se você deixou essa opção ligada.',[['Escolher outra',()=>$('fotoi').click()],['Tirar a foto',()=>{put({id:'foto',k:'f',x:1});render();
+  toast('Foto retirada')}],['Cancelar']])}});
+async function tgOpc(gid,o){if(typeof grOpcoes=='function')await grOpcoes(gid,o);else put({id:'gr_'+gid,k:'g',g:gid,...items['gr_'+gid],...o})}
+async function tgConvite(c){if(!tgOk())throw tgFalha('Os grupos não estão disponíveis agora.');const r=await grConvite(c);if(!r?.ok)throw tgFalha(r?.erro?.txt||r?.erro||'Esse convite não vale mais. Peça outro a quem criou o grupo.','gcod');
+  if(r.gid&&tgL().some(g=>g.id==r.gid)){if(!$('dlg').hidden)fechaDlg();tgVai(r.gid);return toast('Você já está nesse grupo')}tgForm(c,r.n)}
+async function tgCop(u){try{await navigator.clipboard.writeText(u);toast('Link copiado')}catch{throw tgFalha('Não consegui copiar. Passe o código para seus amigos.')}}
+async function tgBusca(){try{await grBusca(ui.gid,1)}catch(e){toast(tgErro(e))}grPinta()}
+addEventListener('online',()=>grPinta());addEventListener('offline',()=>grPinta());
 /* atalhos do ícone (manifest): ?ir=treino ou ?ir=tempo. Um treino em andamento ou uma ficha sendo editada continuam como estavam */
-function atalho(){const v=new URLSearchParams(location.search).get('ir');if(!v)return;try{history.replaceState(history.state,'',location.pathname)}catch{}
+function atalho(){grAtalho();const v=new URLSearchParams(location.search).get('ir');if(!v)return;try{history.replaceState(history.state,'',location.pathname)}catch{}
   if(v=='tempo')ui.tab='tempo';else if(v=='treino'){ui.tab='treino';const a=ativa();if(!['edit','cola'].includes(ui.v)){ui.v=a?'sessao':'';if(a)ui.sid=a.id}}}
 /* tela guardada que não abre: volta para o início em vez de ficar em branco, e o erro continua aparecendo no console */
 function abre1(){try{render()}catch(e){setTimeout(()=>{throw e});ui=Object.assign({},UI0);render()}}
-function boot(d){if(d?.ui){ui=Object.assign({},UI0,d.ui);T=d.T||T;C=d.C||C}if(ui.v=='sessao'&&(!S()||dia0(S().ini)<dia0(Date.now())&&(!temSerie(S())||fimDe(S())<Date.now()-18e5)))ui.v='';if(!window.claude)atalho();abre1();try{scrollTo(0,+sessionStorage.getItem('mt.y')||0)}catch{}ligar();ligaAt();ligaNuvem();if(vozOn())carregaVoz();idb('readonly',s=>s.get('m')).then(async f=>{if(f){await lerMusica(f);if(ui.tab=='tempo'&&!document.activeElement?.matches('#app input'))render()}}).catch(()=>{})}
+function boot(d){if(d?.ui){ui=Object.assign({},UI0,d.ui);T=d.T||T;C=d.C||C}if(ui.v=='sessao'&&(!S()||dia0(S().ini)<dia0(Date.now())&&(!temSerie(S())||fimDe(S())<Date.now()-18e5)))ui.v='';if(!window.claude)atalho();abre1();setTimeout(grMostraConv);try{scrollTo(0,+sessionStorage.getItem('mt.y')||0)}catch{}ligar();ligaAt();ligaNuvem();if(vozOn())carregaVoz();idb('readonly',s=>s.get('m')).then(async f=>{if(f){await lerMusica(f);if(ui.tab=='tempo'&&!document.activeElement?.matches('#app input'))render()}}).catch(()=>{})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>clone({ui,T,C}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>

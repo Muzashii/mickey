@@ -56,5 +56,162 @@ service cloud.firestore {
         && request.resource.data.s == request.time
         && exists(/databases/$(database)/documents/ranking/$(request.resource.data.a));
     }
+    // ---------- grupos de amigos ----------
+    // Convite: o código é o id. Quem tem conta abre um código que conhece; ninguém consegue listar.
+    // Só o dono do grupo cria, muda e apaga, e sempre de acordo com o que está em grupos/{g}.
+    match /convites/{cod} {
+      function gr(g) { return /databases/$(database)/documents/grupos/$(g); }
+      function igual() {
+        let d = request.resource.data;
+        let a = getAfter(gr(d.g)).data;
+        return d.keys().hasOnly(['g', 'n', 'd', 's']) && d.s == request.time && a.c == cod && a.n == d.n && a.d == d.d;
+      }
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && cod.matches('[A-HJ-NP-Z2-9]{8}') && request.resource.data.d == request.auth.uid && igual();
+      allow update: if request.auth != null && resource.data.d == request.auth.uid
+        && request.resource.data.g == resource.data.g && igual();
+      allow delete: if request.auth != null && resource.data.d == request.auth.uid
+        && (!existsAfter(gr(resource.data.g)) || getAfter(gr(resource.data.g)).data.c != cod);
+    }
+    // grupos/{g} = {n: nome, d: dono, c: código atual, q: pessoas, z: quem entrou ou saiu por último, s: hora}
+    // q só anda de um em um e junto com a ficha de z, no mesmo lote. É isso que garante o limite de 30.
+    match /grupos/{g} {
+      function eu() { return request.auth.uid; }
+      function raiz() { return /databases/$(database)/documents/grupos/$(g); }
+      function mem(u) { return /databases/$(database)/documents/grupos/$(g)/membros/$(u); }
+      function membro() { return request.auth != null && exists(mem(request.auth.uid)); }
+      function dono() { return request.auth != null && get(raiz()).data.d == request.auth.uid; }
+      function conv(c) { return /databases/$(database)/documents/convites/$(c); }
+      function nomeOk(n) { return n is string && n.size() > 0 && n.size() <= 40; }
+      function mudou() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      function conviteOk() {
+        let d = request.resource.data;
+        let c = getAfter(conv(d.c)).data;
+        return c.g == g && c.n == d.n && c.d == d.d;
+      }
+      function trocouCodigo() { return request.resource.data.c != resource.data.c && !existsAfter(conv(resource.data.c)); }
+      function entra() {
+        return mudou().hasOnly(['q', 'z', 's']) && request.resource.data.q == resource.data.q + 1 && request.resource.data.q <= 30
+          && request.resource.data.z == eu() && !exists(mem(eu())) && existsAfter(mem(eu()));
+      }
+      function tira(u) {
+        return request.resource.data.q == resource.data.q - 1 && request.resource.data.z == u
+          && exists(mem(u)) && !existsAfter(mem(u));
+      }
+      function sai() { return resource.data.d != eu() && mudou().hasOnly(['q', 'z', 's']) && tira(eu()); }
+      // o dono que sai escolhe outra pessoa do grupo
+      function passa() {
+        return resource.data.d == eu() && request.resource.data.d != eu() && mudou().hasOnly(['d', 'q', 'z', 's'])
+          && tira(eu()) && existsAfter(mem(request.resource.data.d)) && conviteOk();
+      }
+      function edita() {
+        return resource.data.d == eu() && mudou().hasOnly(['n', 'c', 's']) && nomeOk(request.resource.data.n)
+          && (request.resource.data.c == resource.data.c || trocouCodigo()) && conviteOk();
+      }
+      // quem foi removido conhece o código: por isso ele troca no mesmo lote
+      function remove() {
+        return resource.data.d == eu() && request.resource.data.z != eu() && mudou().hasOnly(['c', 'q', 'z', 's'])
+          && tira(request.resource.data.z) && trocouCodigo() && conviteOk();
+      }
+      allow get: if membro();
+      allow create: if request.auth != null && g.matches('[A-Za-z0-9]{20}')
+        && request.resource.data.keys().hasOnly(['n', 'd', 'c', 'q', 'z', 's']) && nomeOk(request.resource.data.n)
+        && request.resource.data.d == eu() && request.resource.data.z == eu() && request.resource.data.q == 1
+        && request.resource.data.s == request.time && existsAfter(mem(eu())) && conviteOk();
+      allow update: if request.auth != null && request.resource.data.s == request.time
+        && (entra() || sai() || passa() || edita() || remove());
+      // só o dono sozinho apaga o grupo, com a própria ficha e o convite
+      allow delete: if request.auth != null && resource.data.d == eu() && resource.data.q == 1
+        && !existsAfter(mem(eu())) && !existsAfter(conv(resource.data.c));
+
+      match /membros/{u} {
+        function fichaOk() {
+          let d = request.resource.data;
+          return d.keys().hasAll(['n', 'f', 'l', 'r', 'q', 'e', 'c', 's']) && d.keys().hasOnly(['n', 'f', 'l', 'r', 'q', 'e', 'c', 's'])
+            && d.n is string && d.n.size() > 0 && d.n.size() <= 24 && d.n.matches('[\\p{L}\\p{M}0-9 ._-]*\\p{L}[\\p{L}\\p{M}0-9 ._-]*')
+            && d.f is string && d.f.size() <= 12288 && (d.f == '' || d.f.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'))
+            && d.l is int && d.l > 0 && d.l < 1000 && d.r in ['E', 'D', 'C', 'B', 'A', 'S']
+            && d.q is int && d.q >= 0 && d.q < 100000 && d.s == request.time;
+        }
+        // o grupo foi mudado neste mesmo pedido por causa de quem? As regras de grupos/{g} já conferiram o resto
+        function noLote(quem) { return getAfter(raiz()).data.z == quem && getAfter(raiz()).data.s == request.time; }
+        // a própria ficha abre mesmo de fora: é assim que o app sabe que a pessoa foi removida
+        allow get: if request.auth != null && (request.auth.uid == u || membro());
+        allow list: if membro() && request.query.limit <= 50;
+        allow create: if request.auth != null && request.auth.uid == u && fichaOk() && request.resource.data.e == request.time
+          && request.resource.data.c == getAfter(raiz()).data.c && noLote(u);
+        allow update: if request.auth != null && request.auth.uid == u && fichaOk()
+          && request.resource.data.e == resource.data.e && request.resource.data.c == resource.data.c;
+        allow delete: if request.auth != null && (request.auth.uid == u || dono()) && (!existsAfter(raiz()) || noLote(u));
+      }
+      match /rotinas/{u} {
+        allow get: if membro();
+        allow create, update: if request.auth != null && request.auth.uid == u && membro()
+          && request.resource.data.keys().hasOnly(['j', 's']) && request.resource.data.j is string
+          && request.resource.data.j.size() <= 60000 && request.resource.data.s == request.time;
+        allow delete: if request.auth != null && (request.auth.uid == u || dono());
+      }
+      function fotoDe(p) { return /databases/$(database)/documents/grupos/$(g)/fotos/$(p); }
+      function postDe(p) { return /databases/$(database)/documents/grupos/$(g)/posts/$(p); }
+      // k 't' treino ou 'm' mensagem; e = quando chegou, s = última mudança (reação, apagado); x: 1 = apagado
+      match /posts/{p} {
+        // o dia D vale enquanto for D, D+1 ou D+2 em algum fuso do mundo, de UTC+14 a UTC-12
+        function diaOk(d) {
+          let t = timestamp.date(int(d[0:4]), int(d[5:7]), int(d[8:10]));
+          return d.matches('20[0-9][0-9]-[01][0-9]-[0-3][0-9]') && request.time > t - duration.value(14, 'h') && request.time < t + duration.value(84, 'h');
+        }
+        function baseOk() {
+          let d = request.resource.data;
+          return d.u == request.auth.uid && d.s == request.time && d.e == request.time && d.r == {} && d.tx is string && d.tx.size() <= 500;
+        }
+        function mensagem() {
+          let d = request.resource.data;
+          return d.k == 'm' && p.matches('m[A-Za-z0-9]{20}') && d.keys().hasOnly(['k', 'u', 's', 'e', 'r', 'tx']) && d.tx.size() > 0;
+        }
+        // o id sai de quem posta e do dia; a foto vai no mesmo lote
+        function treino() {
+          let d = request.resource.data;
+          let i = request.auth.uid + '_' + d.dia;
+          return d.k == 't' && d.keys().hasOnly(['k', 'u', 's', 'e', 'r', 'tx', 'dia', 'ti', 'j', 'g']) && p in [i, i + '_2', i + '_3']
+            && d.ti is string && d.ti.size() > 0 && d.ti.size() <= 80 && d.j is string && d.j.size() <= 8192 && d.g in [0, 1]
+            && diaOk(d.dia) && getAfter(fotoDe(p)).data.u == request.auth.uid && getAfter(fotoDe(p)).data.s == request.time;
+        }
+        // cada pessoa só mexe na própria reação
+        function reage() {
+          let d = request.resource.data;
+          return !('x' in resource.data) && d.diff(resource.data).affectedKeys().hasOnly(['r', 's']) && d.s == request.time
+            && d.r.diff(resource.data.r).affectedKeys().hasOnly([request.auth.uid])
+            && (!(request.auth.uid in d.r) || d.r[request.auth.uid] is string && d.r[request.auth.uid].size() > 0 && d.r[request.auth.uid].size() <= 8);
+        }
+        // apagado: sobra só de quem era e quando; a foto some no mesmo lote
+        function esvazia() {
+          let d = request.resource.data;
+          return (resource.data.u == request.auth.uid || dono()) && !('x' in resource.data)
+            && d.keys().hasOnly(['k', 'u', 's', 'e', 'tx', 'x']) && d.k == resource.data.k && d.u == resource.data.u && d.e == resource.data.e
+            && d.tx == '' && d.x == 1 && d.s == request.time && semFoto();
+        }
+        function semFoto() { return resource.data.k == 'm' || !existsAfter(fotoDe(p)); }
+        allow get: if membro();
+        // quem saiu ou foi removido ainda acha os próprios posts, para poder apagar
+        allow list: if request.auth != null && request.query.limit <= 100 && (membro() || resource.data.u == request.auth.uid);
+        allow create: if membro() && baseOk() && (mensagem() || treino());
+        allow update: if membro() && (reage() || esvazia());
+        // sem deixar lápide: só quem já saiu, nos próprios posts, ou o dono sozinho, antes de apagar o grupo
+        allow delete: if request.auth != null && semFoto()
+          && (resource.data.u == request.auth.uid && !membro() || dono() && get(raiz()).data.q == 1);
+      }
+      match /fotos/{p} {
+        function postSumiu() { return !existsAfter(postDe(p)) || 'x' in getAfter(postDe(p)).data; }
+        allow get: if membro();
+        allow create: if membro() && request.resource.data.keys().hasOnly(['u', 'b', 's']) && request.resource.data.u == request.auth.uid
+          && request.resource.data.s == request.time && request.resource.data.b is bytes
+          && request.resource.data.b.size() > 1000 && request.resource.data.b.size() <= 204800
+          && !exists(postDe(p)) && getAfter(postDe(p)).data.u == request.auth.uid && getAfter(postDe(p)).data.k == 't';
+        // a foto só some com o post, ou depois de 180 dias, pela mão de quem postou
+        allow delete: if request.auth != null && (resource == null
+          || resource.data.u == request.auth.uid && (resource.data.s < request.time - duration.value(180, 'd') || postSumiu())
+          || dono() && postSumiu());
+      }
+    }
   }
 }
