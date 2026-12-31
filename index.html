@@ -188,7 +188,7 @@ function confere(it,rigor){
     :n>6?ruim(null):Array.isArray(v)?v.slice(0,2000).map(x=>solto(x,n+1)):obj({},v,n+1);
   const obj=(spec,o,n=0)=>{const r={};for(const k of Object.keys(o)){if(!/^(?!__)[\w-]{1,140}$/.test(k)){ruim();continue}r[k]=Object.hasOwn(spec,k)?spec[k](o[k]):solto(o[k],n)}return r};
   const em=(spec,vazio)=>o=>eObj(o)?obj(spec,o):vazio&&o==null?null:quebra();
-  const kg=num0(0,1e5),serieC={kg,kg2:kg,reps,ok:sim,t:num0(0,FIMT),gkg:num0(0,99),gkg2:num0(0,99),gr:num0(0,99),dr:lista(em({kg,reps},1)),rp:lista(reps)};
+  const kg=num0(0,1e5),serieC={kg,kg2:kg,reps,ok:sim,t:num0(0,FIMT),gkg:num0(0,99),gkg2:num0(0,99),gr:num0(0,99),dr:lista(q=>em({kg,reps})(q??{kg:null,reps:''})),rp:lista(reps)};
   const nomeEx=v=>typeof v=='string'?v.slice(0,300):quebra(),exC={n:nomeEx,r:txt(60),d:num0(0,36e3,60),o:txt(2000),w:num0(0,99,0),men:txt(20),tec:txt(20)};
   const exT=em({...exC,s:num0(0,99,3)}),serieL=lista(em(serieC)),exS=em({...exC,sets:v=>Array.isArray(v)?serieL(v):quebra(),orig:em({...exC,sets:serieL},1),confkg:kg,confkg2:kg,semKg:sim});
   const dia=v=>typeof v=='number'&&v>0&&v<FIMT?v:quebra(),tempo=num0(0,FIMT,0);
@@ -200,7 +200,7 @@ function confere(it,rigor){
   if(!eObj(it)||!IDOK.test(it.id)||!/^[a-z]{1,8}$/.test(it.k))quebra();
   const r=obj({...C[it.k],id:v=>v,k:v=>v,u:num0(0,9e15,0),x:sim},it);
   if(r.x)return r;
-  if(r.k=='t'&&!r.ex||(r.k=='s'||r.k=='r')&&!r.ini||r.k=='s'&&!r.ex?.length)quebra();
+  if(r.ex?.some(e=>e.n==null||r.k=='s'&&!e.sets)||r.k=='t'&&!r.ex||(r.k=='s'||r.k=='r')&&!r.ini||r.k=='s'&&!r.ex?.length)quebra();
   if(r.k=='s'&&!(r.i<r.ex.length))r.i=0;
   return r}
 /* o que não abre vai para mt.ruins, em vez de sumir ou de travar a tela */
@@ -542,9 +542,10 @@ const FEIA=/^(cu|cus|puta|puto|putas|putos|putinha|putaria|porra|merda|foda|fode
 const TROCA={0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a',$:'s','!':'i'};
 /* o servidor só aceita letras, números, espaço, ponto, hífen e sublinhado */
 const limpaAp=t=>[...String(t??'').normalize('NFC').replace(/[^\p{L}\p{M}\d ._-]/gu,'').replace(/(\p{M})\p{M}+/gu,'$1').replace(/\s+/g,' ')].slice(0,24).join('').trim();
-function apelidoOk(t){if(!/\p{L}/u.test(limpaAp(t)))return false;
-  const n=nk(t).replace(/[013457@$!]/g,c=>TROCA[c]).replace(/(.)\1{2,}/g,'$1'),p=n.split(/[^a-z]+/).filter(Boolean),junto=p.join('');
-  return !FEIO.test(n)&&!p.some(x=>FEIA.test(x))&&!(p.length>1&&p.every(x=>x.length==1)&&(FEIA.test(junto)||FEIO.test(junto)))}
+function apelidoOk(t){if(!/\p{L}/u.test(limpaAp(t)))return false;const base=nk(t).replace(/[013457@$!]/g,c=>TROCA[c]);
+  /* letras repetidas: "porrra" e "puuuta" */
+  return [base,base.replace(/(.)\1{2,}/g,'$1$1'),base.replace(/(.)\1+/g,'$1')].every(n=>{const p=n.split(/[^a-z]+/).filter(Boolean),junto=p.length>1&&p.every(x=>x.length==1)?p.join(''):'';
+    return !FEIO.test(n)&&!FEIO.test(junto)&&![...p,junto].some(x=>FEIA.test(x))})}
 const nomeRk=t=>apelidoOk(t)?limpaAp(t):'Jogador';
 const sugereAp=()=>{const s=l=>l[Math.random()*l.length|0];return s(['Halter','Anilha','Barra','Supino','Remada','Agacho','Kettlebell','Esteira'])+' '+s(['Firme','Forte','Veloz','Feroz','Leal','Gigante','Valente','Tenaz'])+' '+(10+Math.random()*90|0)};
 const meuRk=()=>{const J=jogo();return{n:nomeRk(cfg().rkn||cfg().nick),l:J.L,x:Math.round(J.xp),t:J.n,w:nSem()*1e6+Math.min(999999,Math.round(xpSem()))}};
@@ -572,7 +573,7 @@ async function denunciaRk(id,n,m){ocultaRk(id,n);try{const F=await carregaFB();i
 function pedeAp(v,erro,f){$('dlg').innerHTML=`<div class="stack"><h2>Seu apelido no ranking</h2><p>Quem tem conta no app vai ver o apelido, seu nível, XP e número de treinos. Prefira não usar seu nome real.</p>
   <label>Apelido<input id="rkn" maxlength="24" autocomplete="off" value="${esc(v)}" aria-describedby="rkm" ${erro?'aria-invalid="true"':''}></label><p id="rkm" role="alert" class="erro">${esc(erro||'')}</p>
   <button type="button" id="rkd">Sortear outro</button><button class="big pri" data-o="ok">Usar este apelido</button><button data-o="x">Cancelar</button></div>`;const i=$('rkn');$('rkd').onclick=()=>{i.value=sugereAp()};
-  abreDlg(o=>{if(o!='ok')return;const n=limpaAp(i.value);if(!apelidoOk(i.value))return pedeAp(i.value,n?'Escolha outro apelido. Esse não pode aparecer no ranking.':'Digite um apelido com pelo menos uma letra.',f);f(n)});i.focus()}
+  abreDlg(o=>{if(o!='ok')return;const n=limpaAp(i.value);if(!apelidoOk(i.value))return pedeAp(i.value,/\p{L}/u.test(n)?'Escolha outro apelido. Esse não pode aparecer no ranking.':'Digite um apelido com pelo menos uma letra.',f);f(n)});i.focus()}
 const status=()=>{const j=jogo(),t=titulos(j).at(-1);return `<section class="stt">${emblema(rank(j.L))}<div><p class="mut">${esc(cfg().nick||'Jogador')}${t?', '+t:''}</p><div class="nv fx">Nível ${j.L}</div>${barra(j.at,j.de)}<p class="mut"><span class="xp">${mil(j.at)}</span> de ${mil(j.de)} XP</p><p class="gold" style="line-height:1.2;margin-top:2px">Rank ${rank(j.L)}: ${rnome(j.L)}</p></div></section>`};
 const semanais=()=>{const w=jogo().sem[seg(Date.now())]||{d:new Set(),r:0,c:0};return `<div class="card" style="margin-top:14px"><h2 style="margin-bottom:6px">Missões da semana</h2>${SEMANA.map(m=>{const f=Math.min(m[1],m[3](w)),ok=f>=m[1];return `<div class="mis ${ok?'ok':''}"><div class="row"><span><b>${ok?'✓ ':''}${m[4]}</b><br><span class="mut">${m[0]}${ok?'':', '+f+' de '+m[1]}</span></span><span class="${ok?'mut':'xp'}">${ok?'recebido':'+'+m[2]+' XP'}</span></div>${barra(f,m[1])}</div>`}).join('')}<button class="txt" style="margin-top:4px;padding-left:0" data-a="rel">Ver relatório das últimas semanas</button></div>`};
 const maxXP=t=>t.ex.reduce((a,e)=>a+Math.min(e.s,e.w||0)*XP.aquec+Math.max(0,e.s-(e.w||0))*XP.serie,XP.completo);
