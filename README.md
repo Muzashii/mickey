@@ -5,13 +5,47 @@ Aplicativo de treino para celular, gamificado como um RPG e com um treinador ran
 ## O que ele faz
 
 - **Treinos:** ficha por dia da semana, exercício por exercício, com carga, repetições por série, conjugados, aquecimento, drop e rest-pause.
+- **Primeiro uso:** a pessoa diz em que dias treina e o app monta de 1 a 6 dias de treino, já nos dias certos. Também dá para criar do zero ou colar a ficha em texto.
+- **Colar ficha:** lê textos como "Supino reto 4x8-12 90s", com títulos de treino e dias da semana. Mostra o que entendeu, aponta as linhas que não entendeu e só grava depois da confirmação.
+- **Cartão do treino:** no fim, "Compartilhar treino" gera uma imagem de 1080 x 1350 no próprio aparelho, sem nome, foto nem e-mail.
 - **Cargas:** últimas cargas de cada exercício, sugestão de progressão, aviso de carga fora do comum e gráfico de evolução.
 - **Descanso:** cronômetro que começa ao marcar a série e avisa com vibração, gongo e a fala do Mickey. A barra mostra a próxima série, e a tela fica acesa durante o treino.
 - **Plano de carga:** em cada exercício, uma faixa diz se é hora de subir, quantas repetições faltam ou se você está abaixo do que já fez. A regra é a progressão dupla: chegue ao topo das repetições em todas as séries, suba um passo de carga e recomece do mínimo. Se o próximo peso for mais de 10% maior, o app pede 2 repetições a mais antes. Quem baixa a carga por dor, lesão ou técnica não é cobrado. A regra fica em `plano()` no `index.html`.
-- **Cardio:** registro ao vivo ou manual, com distância, ritmo e XP.
-- **Jogo:** XP, níveis, ranks de E a S, missões da semana, atributos e títulos.
-- **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo e a voz do app inteiro por 719 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
+- **Cardio:** registro ao vivo ou manual, com distância, ritmo e XP. Enquanto conta, o tempo aparece na aba do menu, e dá para continuar depois de terminar sem querer.
+- **Calculadora de anilhas:** no Cronômetro e no menu dos exercícios com barra.
+- **Jogo:** XP, níveis, ranks de E a S, missões ligadas ao plano da ficha, sequência com proteção, chefe do mês, atributos e títulos. As regras estão em [Regras do jogo](#regras-do-jogo).
+- **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo, os nomes do jogo e a voz do app inteiro por 719 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
+- **Atalhos do ícone:** no Android, segurar o ícone do app instalado abre "Treino de hoje" ou "Cronômetro".
 - **Relatório:** resumo de 2, 4, 8 ou 12 semanas, com cópia em texto.
+
+## Regras do jogo
+
+Tudo sai do histórico, em `jogo()`: corrigir ou apagar um treino refaz a conta. Só dois dados são gravados: `pl` em cada treino (quantos dias o plano tinha naquele momento) e o registro `pausaJ` (trechos de pausa).
+
+**Virada:** treinos até 3/1/2027 seguem a conta antiga. A partir de segunda, 4/1/2027 (`VIRADA`), valem as regras abaixo. O custo por nível novo vale para todo o histórico e nunca passa do antigo, então ninguém perde nível.
+
+| Regra | Valor |
+|---|---|
+| Custo do nível L | o menor entre 300 + 100 × L e 2.300 XP |
+| Séries | 10 XP, aquecimento 4, drop ou rest-pause mais 10, até 300 XP por dia |
+| Treino completo | 100 XP, uma vez por dia, com 8 séries ou mais |
+| Recorde | 50 XP, até 2 por dia, com o mínimo de repetições da meta. No conjugado, cada exercício conta |
+| Cardio | 4 XP por minuto, até 60 min por dia e 150 por semana. Recorde de distância a partir de 10 min, no mesmo limite de 2 por dia |
+| Cumpra seu plano | 250 XP; falta de 1 dia rende 125 em planos de 3 dias ou mais. Plano de 1 dia vale 125 |
+| Outras missões da semana | 2 recordes, 75 XP; 60 min de cardio, 75 XP |
+| Chefe do mês | 300 XP e medalha com 75% dos treinos do plano, a partir de janeiro de 2027. No mínimo 3 treinos |
+
+- **Plano:** número de dias da semana marcados nas fichas, até 6. Sem dias marcados, 3. Vale o plano do primeiro treino da semana (ou do mês, no chefe), para mudar a ficha não mexer no passado. Um dia conta com 3 séries ou mais.
+- **Sequência:** semanas seguidas com o plano cumprido. A semana que falha é protegida, nesta ordem: pausa; semana leve, com pelo menos metade do plano, uma a cada 4 semanas; Curativo. Semana protegida não soma nem zera. Começa com 1 Curativo, ganha outro a cada 4 semanas cumpridas e guarda até 2. Nas semanas antigas a meta é 3 dias.
+- **Pausa:** em Configurações. Congela a sequência e reduz a meta do chefe em até metade.
+- **Títulos:** cada um tem um identificador fixo em `TIT`; nome e descrição mudam com o modo.
+- **Festa:** `festa()` decide o que comemorar. Rank, título e chefe ganham tela cheia; nível mostra o número.
+
+## Fichas
+
+- **Modelo:** `PLANOS` e `EXM` no `index.html`. Cada item, como `sr4`, é um exercício e o número de séries. A partir de 3 dias, peito, costas, ombros, braços e pernas somam 10 séries ou mais por semana. É um critério do projeto, não uma prescrição.
+- **Leitor de texto:** `leFicha()` devolve as fichas e as linhas não entendidas, sem gravar. Uma linha nova que ele deva aceitar entra como caso no teste do leitor.
+- **Conjugado e técnica:** conjugado é um exercício com ` + ` no nome. A técnica sai da observação (drop, rest-pause); `tec` só é gravado quando a escolha da pessoa é diferente dela.
 
 ## Como rodar
 
@@ -25,11 +59,20 @@ Depois acesse `http://localhost:8000`.
 
 ## Atualização automática
 
-A cada push na `main`, o workflow `publica.yml` publica o app no GitHub Pages com um `versao.json` (commit e hash de cada arquivo). Ao abrir, o app consulta esse arquivo, baixa só o que mudou, confere os hashes e recarrega na versão nova. Durante um treino, cardio ou cronômetro ele não recarrega: a versão nova entra na próxima abertura. Sem internet, abre a última versão baixada.
+A cada push na `main`, o workflow `publica.yml` monta o app, abre num navegador sem internet, faz um treino curto nos dois modos e só publica no GitHub Pages se tudo passar. O mesmo teste roda nos pull requests, sem publicar. Para rodar no computador:
+
+```bash
+.github/publica.sh _site teste
+cd .github/teste && npm ci && npx playwright install chromium && node app.js ../../_site
+```
+
+A publicação inclui um `versao.json`, com o commit e o hash de cada arquivo. O `sw.js` consulta esse arquivo em toda abertura, sem depender da página, baixa só o que mudou e confere os hashes. A versão nova entra na abertura seguinte, ou na hora se nada estiver em andamento. Se uma versão sair com defeito, publicar a correção basta: o app se conserta na segunda abertura. Sem internet, abre a última versão baixada.
+
+O primeiro acesso baixa cerca de 1,5 MB. As falas do Deadpool (16 MB) e os vídeos do cronômetro flutuante são extras: só são baixados quando a pessoa liga a opção, um por um, e ficam guardados. Eles aparecem em `arquivos` e em `extras` no `versao.json`, porque o `sw.js` antigo só conhece o primeiro.
 
 Como artefato no Claude, essa atualização fica desligada, porque lá a página não pode acessar o GitHub.
 
-Um arquivo novo do app precisa entrar na lista de `.github/publica.sh`.
+Um arquivo novo do app precisa entrar na lista de `.github/publica.sh`: em `arquivos` se todos precisam dele, em `extras` se só uma opção usa.
 
 ## Arquivos
 
@@ -41,15 +84,23 @@ Um arquivo novo do app precisa entrar na lista de `.github/publica.sh`.
 | `sw.js` | Guarda o app no aparelho, para abrir sem internet, e baixa as versões novas |
 | `manifest.webmanifest`, `icone-*.png` | Nome e ícone do app instalado |
 | `firestore.rules` | Regras de acesso do Firestore, coladas no console do Firebase |
-| `.github/` | Publicação no GitHub Pages |
+| `.github/` | Teste e publicação no GitHub Pages |
 
 ## Onde ficam os dados
 
-Treinos e histórico ficam no `localStorage` do navegador. Quando o app roda como artefato no Claude, ele também sincroniza com a conta da pessoa. Fora do Claude, limpar os dados do navegador apaga o histórico. Em Configurações, "Cópia dos treinos" salva uma cópia em arquivo e a traz de volta, também em outro aparelho.
+Treinos e histórico ficam no `localStorage` do navegador. Quando o app roda como artefato no Claude, ele também sincroniza com a conta da pessoa. Fora do Claude, limpar os dados do navegador apaga o histórico. Em Configurações, "Cópia dos treinos" salva uma cópia em arquivo e a traz de volta, também em outro aparelho. O arquivo é conferido por inteiro antes de gravar: com um valor errado, nada muda. Se a memória do aparelho encher, um aviso fixo oferece salvar uma cópia.
 
-No app público, a primeira tela é a de entrada: com Google ou com e-mail e senha (Firebase Authentication). Depois do primeiro login o app abre direto, também sem internet. Os treinos são copiados para o Firestore, em `pessoas/{uid}/itens`, e voltam em outro aparelho. As regras em `firestore.rules` só deixam cada pessoa ler e gravar os próprios dados. A configuração do projeto fica na constante `NUVEM` do `index.html`; com `null`, o app abre sem login.
+Tudo o que vem de arquivo, da nuvem ou do `localStorage` passa por `confere()` no `index.html`. Um campo novo com formato próprio deve entrar lá; os que ela não conhece passam sem os sinais `<`, `>` e `"`. Registros que não abrem vão para `mt.ruins`, em vez de travar o app.
 
-O ranking global fica em `ranking/{uid}` e só recebe quem escolhe participar: nome de jogador, nível, XP, número de treinos e XP da semana. Os números são calculados no aparelho, então o servidor não garante que sejam verdadeiros. Mudanças em `firestore.rules` precisam ser coladas no console do Firebase.
+No app público, a primeira tela é a de entrada: com Google ou com e-mail e senha (Firebase Authentication). Depois do primeiro login o app abre direto, também sem internet. Os treinos são copiados para o Firestore, em `pessoas/{uid}/itens`, e voltam em outro aparelho. Durante um treino, as séries vão para a nuvem juntas, a cada 2 minutos, ao terminar ou ao sair do app. As regras em `firestore.rules` só deixam cada pessoa ler e gravar os próprios dados. A configuração do projeto fica na constante `NUVEM` do `index.html`; com `null`, o app abre sem login.
+
+O ranking global fica em `ranking/{uid}` e só recebe quem escolhe participar, com um apelido: nível, XP, número de treinos e XP da semana. Os números são calculados no aparelho. As regras barram semana futura, nível impossível para o XP e nome sem letras, mas não garantem que os números sejam verdadeiros. O filtro de palavrões (`apelidoOk()`) fica no app.
+
+Cada pessoa pode ocultar outra, só no próprio aparelho, ou denunciar. As denúncias ficam em `denuncias/{quem denuncia}_{denunciado}` e só aparecem no console do Firebase. Os motivos são `nome`, `imita` e `pontos`.
+
+Mudanças em `firestore.rules` precisam ser coladas no console do Firebase. O app funciona com as regras antigas, mas sem as denúncias.
+
+Para apagar a conta, o app pede o login de novo antes de remover qualquer coisa. A tela Privacidade, na entrada e nas Configurações, diz o que é guardado e como apagar: mantenha-a de acordo com o app.
 
 Nenhum dado pessoal ou de treino faz parte deste repositório.
 

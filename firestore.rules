@@ -6,7 +6,7 @@ service cloud.firestore {
       function dona() { return request.auth != null && request.auth.uid == uid; }
       function valido() {
         let d = request.resource.data;
-        return d.keys().hasOnly(['j', 'u', 's']) && d.j is string && d.j.size() < 200000
+        return id.size() <= 140 && d.keys().hasOnly(['j', 'u', 's']) && d.j is string && d.j.size() < 200000
           && d.u is number && d.s == request.time;
       }
       allow read, delete: if dona();
@@ -14,18 +14,47 @@ service cloud.firestore {
       // um registro mais antigo não passa por cima de um mais novo
       allow update: if dona() && valido() && request.resource.data.u >= resource.data.u;
     }
-    // Ranking: quem tem conta lê; cada pessoa só grava e apaga a própria linha, sem nada além destes campos.
+    // Ranking: quem tem conta lê, até 50 linhas por consulta; cada pessoa só grava e apaga a própria linha, sem nada além destes campos.
+    // Os números são calculados no aparelho: as regras barram o impossível, não toda mentira.
     match /ranking/{uid} {
-      allow read: if request.auth != null;
+      // XP mínimo de um nível. O nível L custa 300+100L, e no máximo 2300 (a partir do 20).
+      // A conta antiga, sem esse teto, pede mais XP para o mesmo nível, então também passa.
+      function xpDoNivel(l) {
+        return l <= 21 ? 300 * (l - 1) + 50 * l * (l - 1) : 27000 + 2300 * (l - 21);
+      }
+      // w = semana * 1000000 + XP da semana. A semana 0 começou na segunda-feira 05/01/1970.
+      // Aceita até um dia adiante, por causa do fuso horário, e nunca uma semana futura.
+      function semanaOk(w) {
+        return w >= 0 && w < 1000000000000
+          && int(w / 1000000) * 604800000 + 345600000 <= request.time.toMillis() + 86400000;
+      }
+      function linhaOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['n', 'l', 'x', 't', 'w', 's'])
+          // pelo menos uma letra; só letras, números, espaço, ponto, hífen e sublinhado
+          && d.n is string && d.n.size() > 0 && d.n.size() <= 24
+          && d.n.matches('[\\p{L}\\p{M}0-9 ._-]*\\p{L}[\\p{L}\\p{M}0-9 ._-]*')
+          && d.x is int && d.x >= 0 && d.x < 100000000
+          && d.l is int && d.l > 0 && d.l < 1000 && d.x >= xpDoNivel(d.l)
+          && d.t is int && d.t >= 0 && d.t < 100000
+          && d.w is int && semanaOk(d.w) && d.w % 1000000 <= d.x + 500
+          && d.s == request.time;
+      }
+      allow get: if request.auth != null;
+      allow list: if request.auth != null && request.query.limit <= 50;
       allow delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['n', 'l', 'x', 't', 'w', 's'])
-        && request.resource.data.n is string && request.resource.data.n.size() > 0 && request.resource.data.n.size() <= 24
-        && request.resource.data.l is int && request.resource.data.l > 0 && request.resource.data.l < 1000
-        && request.resource.data.x is int && request.resource.data.x >= 0 && request.resource.data.x < 100000000
-        && request.resource.data.t is int && request.resource.data.t >= 0 && request.resource.data.t < 100000
-        && request.resource.data.w is int && request.resource.data.w >= 0
-        && request.resource.data.s == request.time;
+      allow create, update: if request.auth != null && request.auth.uid == uid && linhaOk();
+    }
+    // Denúncias de nomes ou números do ranking: só entram, e só o painel do Firebase lê.
+    // Uma por pessoa denunciada (o id é quem denuncia + _ + denunciado), sem mudar nem apagar depois.
+    match /denuncias/{id} {
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['a', 'n', 'm', 's'])
+        && request.resource.data.a is string && request.resource.data.a != request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.a
+        && request.resource.data.n is string && request.resource.data.n.size() <= 24
+        && request.resource.data.m in ['nome', 'imita', 'pontos']
+        && request.resource.data.s == request.time
+        && exists(/databases/$(database)/documents/ranking/$(request.resource.data.a));
     }
   }
 }
