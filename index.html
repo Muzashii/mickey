@@ -391,24 +391,28 @@ function tick(){if(lock&&!acesa())tela();if(FL)pintaFl();const f=T.run?(T.end-Da
   const cl=$('clt');if(cl&&ui.cl)cl.textContent=mmss(Math.floor(tempoCl()/1000));
   const d=$('dura');if(d){const s=items[ui.sid];if(s)d.textContent=Math.floor((Date.now()-s.ini)/6e4)+' min'}}
 setInterval(tick,200);
-/* cronômetro flutuante: uma tela desenhada vira vídeo sem som, e o Android deixa esse vídeo por cima dos outros apps.
+/* cronômetro flutuante: um vídeo sem som em picture-in-picture, que o Android deixa por cima dos outros apps.
+   O vídeo nunca toca: fica parado, e cada segundo é um quadro que o app procura (de 0 a 600 = segundos que faltam,
+   601 = mais de 10 min, 602 e 603 = VOLTA! piscando; ferramentas/flutua.py gera os arquivos). Isso é de propósito:
+   ao tocar um vídeo nessa janela, mesmo mudo, o Chrome toma o som do celular e pausa a música da pessoa.
    Só abre logo depois de um toque, por isso abre ao iniciar o descanso, e não ao minimizar.
    O ritmo vem de um Worker porque o Chrome atrasa os timers da página quando ela sai da tela. */
-const FLOK=()=>!window.claude&&!!document.pictureInPictureEnabled&&'captureStream' in HTMLCanvasElement.prototype;
-let FL=null,flAnt='';
-async function flutua(){if(FL||!FLOK())return;const c=document.createElement('canvas'),v=document.createElement('video');c.width=640;c.height=360;const f=FL={c,x:c.getContext('2d'),v,w:null,on:false};flAnt='';
-  v.muted=v.playsInline=true;v.srcObject=c.captureStream();v.onleavepictureinpicture=()=>fechaFl(f);pintaFl();
-  try{await v.play();if(FL!=f)return;await v.requestPictureInPicture();if(FL!=f){if(document.pictureInPictureElement==v)document.exitPictureInPicture().catch(()=>{});return}f.on=true;v.onpause=()=>FL==f&&v.play().catch(()=>{});
+const FLOK=()=>!window.claude&&!!document.pictureInPictureEnabled&&!!document.createElement('video').canPlayType('video/webm; codecs="vp8"');
+let FL=null;const flArq={};
+const flUrl=()=>{const n=z('flutua-mickey.webm','flutua-deadpool.webm');return flArq[n]??=fetch(n).then(async r=>{if(!r.ok)throw Error(n);return URL.createObjectURL(await r.blob())}).catch(e=>{delete flArq[n];throw e})};
+const flMidia=f=>{try{for(const a of ['play','pause'])navigator.mediaSession.setActionHandler(a,f)}catch{}};
+async function flutua(){if(FL||!FLOK())return;solta();const v=document.createElement('video'),f=FL={v,w:null,i:-1};
+  v.muted=v.playsInline=true;v.preload='auto';v.onplay=()=>v.pause();v.onleavepictureinpicture=()=>fechaFl(f);
+  try{v.src=await flUrl();await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=no});if(FL!=f)return;pintaFl();if(FL!=f)return;flMidia(()=>{});
+    await v.requestPictureInPicture();if(FL!=f){if(document.pictureInPictureElement==v)document.exitPictureInPicture().catch(()=>{});return}
     const u=URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'],{type:'text/javascript'}));f.w=new Worker(u);URL.revokeObjectURL(u);f.w.onmessage=()=>FL==f&&tick()}
   catch{fechaFl(f);toast('Não consegui abrir o cronômetro flutuante neste celular.')}}
-function fechaFl(f=FL){if(!f)return;if(FL==f)FL=null;f.w?.terminate();const v=f.v;v.onpause=null;if(document.pictureInPictureElement==v)document.exitPictureInPicture().catch(()=>{});v.srcObject?.getTracks().forEach(t=>t.stop());v.srcObject=null}
-function pintaFl(){if(!T.run&&!ringing&&T.left==T.dur)return fechaFl();
-  const s=T.run?Math.max(0,(T.end-Date.now())/1000):ringing?0:T.left,pisca=ringing&&Math.floor(Date.now()/500)%2,fim=T.run&&s<=10,nm=T.rest||'Cronômetro',k=[mmss(s),ringing,pisca,T.run,nm,dp(),T.dur].join('|');
-  if(k==flAnt)return;flAnt=k;const {x}=FL,q=getComputedStyle(document.documentElement),cor=n=>q.getPropertyValue(n).trim(),letra=getComputedStyle(document.body).fontFamily;
-  const txt=(t,y,tam,c,peso=800)=>{x.fillStyle=c;do x.font=`${peso} ${tam}px ${letra}`;while(x.measureText(t).width>590&&(tam-=4)>30);while(x.measureText(t).width>590&&t.length>2)t=t.replace(/.…?$/u,'')+'…';x.fillText(t,320,y)};
-  x.textAlign='center';x.textBaseline='middle';x.fillStyle=pisca?cor('--gold'):cor(ringing?'--ringt':'--rest');x.fillRect(0,0,640,360);
-  if(ringing){const c=pisca?'#140405':'#fff';txt(T.rest?'VOLTA!':'ACABOU!',150,150,c);txt(T.rest?nm:'O tempo acabou',285,52,c,600);return}
-  txt(mmss(s),165,210,fim?cor('--gold'):cor('--ink'));txt(T.run?nm:'Pausado',300,48,cor('--mut'),600);x.fillStyle=cor(fim?'--gold':'--acc');x.fillRect(0,0,640*Math.min(1,s/T.dur),18)}
+function fechaFl(f=FL){if(!f)return;if(FL==f){FL=null;flMidia(null)}f.w?.terminate();const v=f.v;if(document.pictureInPictureElement==v)document.exitPictureInPicture().catch(()=>{});v.onerror=null;v.removeAttribute('src');v.load()}
+function pintaFl(){if(!T.run&&!ringing&&T.left==T.dur)return fechaFl();const v=FL.v;if(v.readyState<1)return;
+  const i=ringing?602+Math.floor(Date.now()/500)%2:Math.min(601,Math.max(0,Math.ceil(T.run?(T.end-Date.now())/1000:T.left)));
+  if(i!=FL.i){FL.i=i;v.currentTime=(i+.5)/200}}
+/* deixa o vídeo pronto, para a janelinha abrir logo no toque */
+if(cfg().flut&&FLOK())flUrl().catch(()=>{});
 /* aviso do Android no fim do descanso, só com o app fora da tela; tocar nele traz o app de volta */
 const reg=()=>navigator.serviceWorker?.getRegistration();
 async function avisaFim(){if(!cfg().flut||!document.hidden||!('Notification' in window)||Notification.permission!='granted')return;
@@ -752,7 +756,8 @@ const AND=/Android/.test(navigator.userAgent),baixo={l:[],tm:0,url:''};
 const mudo=()=>{if(baixo.url)return baixo.url;const n=36e3,b=new ArrayBuffer(44+n*2),v=new DataView(b),t=(o,x)=>[...x].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));t(0,'RIFF');v.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8e3,true);v.setUint32(28,16e3,true);v.setUint16(32,2,true);v.setUint16(34,16,true);t(36,'data');v.setUint32(40,n*2,true);return baixo.url=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
 /* tirar o src, em vez de só pausar, é o que devolve o som aos outros apps na hora */
 function solta(){clearTimeout(baixo.tm);for(const a of baixo.l){a.removeAttribute('src');a.load()}baixo.l=[]}
-function abaixa(seg){solta();if(!AND||window.claude)return;const fim=Date.now()+seg*1e3,um=()=>{const a=new Audio(mudo());a.play().catch(()=>{});baixo.l=[...baixo.l.slice(-1),a];const f=fim-Date.now();baixo.tm=f>4e3?setTimeout(um,4e3):setTimeout(solta,Math.max(0,f)+400)};um()}
+/* com a janelinha aberta não abaixa: o Chrome pode só devolver o volume quando ela fechar */
+function abaixa(seg){solta();if(!AND||window.claude||FL)return;const fim=Date.now()+seg*1e3,um=()=>{const a=new Audio(mudo());a.play().catch(()=>{});baixo.l=[...baixo.l.slice(-1),a];const f=fim-Date.now();baixo.tm=f>4e3?setTimeout(um,4e3):setTimeout(solta,Math.max(0,f)+400)};um()}
 /* deixa a fala mais cheia e alta sem distorcer: comprime, aumenta e segura os picos */
 let mesa=null;
 function saidaVoz(c){const p=(t,k,r,a,s)=>{const d=c.createDynamicsCompressor();d.threshold.value=t;d.knee.value=k;d.ratio.value=r;d.attack.value=a;d.release.value=s;return d},e=p(-26,8,5,.004,.15),g=c.createGain(),l=c.createWaveShaper();g.gain.value=1.5;l.curve=Float32Array.from({length:2049},(_,i)=>Math.tanh((i/1024-1)*1.6)*.97);l.oversample='2x';e.connect(g).connect(l).connect(c.destination);return e}
@@ -1012,7 +1017,7 @@ document.addEventListener('input',e=>{const t=e.target,i=t.dataset.i,j=+t.datase
   
   else if(i=='nome'){ui.draft.nome=t.value;saveUI()}else if('nsrdo'.includes(i)){const x=ui.draft.ex[j];x[i]=t.value;if(i!='n')x.mx=1;else if(x.falta){delete x.falta;t.removeAttribute('aria-invalid');$('ef'+j)?.remove()}saveUI()}
   else if(i=='pm'||i=='ps'){const m=parseInt($('pm').value)||0,s=parseInt($('ps').value)||0;T.dur=T.left=Math.min(35999,m*60+s);T.rest='';saveT()}
-  else if(i=='flut'){const c=cfg();c.flut=t.checked;put(c);if(!t.checked)fechaFl();else{if(T.run)flutua();if(window.Notification?.permission=='default')Notification.requestPermission().then(render).catch(()=>{})}render()}
+  else if(i=='flut'){const c=cfg();c.flut=t.checked;put(c);if(!t.checked)fechaFl();else{flUrl().catch(()=>{});if(T.run)flutua();if(window.Notification?.permission=='default')Notification.requestPermission().then(render).catch(()=>{})}render()}
   else if(i=='al'||i=='auto'){const c=cfg();c[i]=i=='auto'?t.checked:t.value;put(c);if(i=='al'){const o=previa;pararPrevia();if(o&&c.al!='nada')A.ouvir();else render();if(T.run)agendar()}}});
 /* foto do perfil: recorte quadrado de 256 px, para caber na conta */
 $('fotoi').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const u=URL.createObjectURL(f),i=new Image();i.src=u;await i.decode();const n=Math.min(i.naturalWidth,i.naturalHeight),c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(i,(i.naturalWidth-n)/2,(i.naturalHeight-n)/2,n,n,0,0,256,256);URL.revokeObjectURL(u);put({id:'foto',k:'f',d:c.toDataURL('image/jpeg',.82)});render();toast('Foto salva')}catch{toast('Não consegui abrir essa imagem. Tente outra.')}});
