@@ -2773,7 +2773,7 @@ grNovoC(){const gid=ui.gid;tgSim('Gerar um convite novo?','O link e o código de
 grTiraP(v){const gid=ui.gid,n=tgN(tgM(gid,v));tgSim('Remover '+n+'?','Essa pessoa sai do grupo e deixa de ver a conversa. O código do convite também muda, para ela não voltar com o antigo.','Remover '+n,async()=>{await grRemove(gid,v);render();
   toast(n+' saiu do grupo')},'Removendo…')},
 grSaiG(){const gid=ui.gid,G=tgG(gid),dn=G.dono==tgEu(),so=Object.keys(G.m||{}).length<2;tgSim('Sair de '+G.n+'?',
-(so?'Você é a única pessoa aqui, então o grupo e a conversa serão apagados.':'Você deixa de ver a conversa e sai do placar.'+(dn?' O grupo passa para quem entrou primeiro.':''))+' Seus treinos continuam no app.','Sair do grupo',async()=>{await grSai(gid);ui.gid='';ui.gv='';
+(so?'Você é a única pessoa aqui, então o grupo e a conversa serão apagados.':'Você deixa de ver a conversa e sai do placar. Seus posts e suas fotos deste grupo são apagados de vez.'+(dn?' O grupo passa para quem entrou primeiro.':''))+' Seus treinos continuam no app.','Sair do grupo',async()=>{await grSai(gid);ui.gid='';ui.gv='';
   TG.aberto='';render(1);toast('Você saiu do grupo')},'Saindo…')},
 grApel(){const gid=ui.gid;tgDlg(`<h2>Seu apelido no grupo</h2><label>Apelido<input id="gap" maxlength="24" autocomplete="off" value="${esc(tgN(tgM(gid,
   tgEu())))}" aria-describedby="ger"></label><p class="erro" id="ger" role="alert"></p><button class="big pri" data-g="ok" data-w="Salvando…">Salvar</button><button data-o="x">Cancelar</button>`,
