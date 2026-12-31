@@ -39,11 +39,14 @@ Um arquivo novo do app precisa entrar na lista de `.github/publica.sh`.
 | `deadpool.mp3` | As 203 falas do modo Deadpool, um MP3 curto depois do outro; a posição de cada uma fica em `VOZD`, e o momento em `FALASD` e `ZOA` |
 | `sw.js` | Guarda o app no aparelho, para abrir sem internet, e baixa as versões novas |
 | `manifest.webmanifest`, `icone-*.png` | Nome e ícone do app instalado |
+| `firestore.rules` | Regras de acesso do Firestore, coladas no console do Firebase |
 | `.github/` | Publicação no GitHub Pages |
 
 ## Onde ficam os dados
 
 Treinos e histórico ficam no `localStorage` do navegador. Quando o app roda como artefato no Claude, ele também sincroniza com a conta da pessoa. Fora do Claude, limpar os dados do navegador apaga o histórico. Em Perfil, "Seus dados" salva uma cópia em arquivo e a traz de volta, também em outro aparelho.
+
+No app público, quem entra com a conta Google em Perfil tem os treinos copiados para o Firestore, em `pessoas/{uid}/itens`, e os recupera em outro aparelho. As regras em `firestore.rules` só deixam cada pessoa ler e gravar os próprios dados. A configuração do projeto fica na constante `NUVEM` do `index.html`; com `null`, o login não aparece.
 
 Nenhum dado pessoal ou de treino faz parte deste repositório.
 
