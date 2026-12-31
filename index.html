@@ -1112,12 +1112,15 @@ const soma=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>
 async function grBusca(gid,forca){await grCarrega();grArruma();const g=GR.g[gid];if(!g)throw grFalha('Você não está neste grupo.');while(g.vez){await g.vez.catch(()=>{});if(forca!=1)return}
   if(GR.g[gid]!=g||!forca&&Date.now()-g.em<6e4)return;if(!navigator.onLine){g.erro=GRSEM;if(forca)throw grFalha(GRSEM,'rede');return}
   return g.vez=(async()=>{const F=await grFB(),eu=N.user.uid,vivo=()=>GR.g[gid]==g&&N.user?.uid==eu,ag=Date.now();let mud=!!g.erro;
-    if(forca==1||ag-g.gem>55e3){const d=(await prazo(F.getDoc(gD(F,gid)))).data();if(!vivo())return;if(!d)throw{code:'permission-denied'};const gs=mil0(d.s);g.gem=ag;
+    for(let v=0;;v++){if(v||forca==1||ag-g.gem>55e3){const d=(await prazo(F.getDoc(gD(F,gid)))).data();if(!vivo())return;if(!d)throw{code:'permission-denied'};const gs=mil0(d.s);g.gem=ag;
       if(gs!=g.gs||!g.mem){const q=await prazo(F.getDocs(F.query(gC(F,gid,'membros'),F.limit(50))));if(!vivo())return;await grPessoas(F,g,q.docs,!g.mem);
         Object.assign(g,{n:tx1(d.n,GRX.nome)||'Grupo',dono:String(d.d),cod:/^[A-Z2-9]{8}$/.test(d.c)?d.c:'',gs,mem:ag});mud=true;const i=grItem(gid);if(i&&i.n!=g.n)put({...i,n:g.n})}
       else if(ag-g.mem>6e5){const q=await prazo(F.getDocs(F.query(gC(F,gid,'membros'),F.where('s','>',F.Timestamp.fromMillis(g.mt)),F.orderBy('s'),F.limit(50))));g.mem=ag;
         for(const x of q.docs)if(g.m[x.id]){const v=x.data();g.mt=Math.max(g.mt,mil0(v.s)+1);g.m[x.id]=grGente(v);mud=true}}}
-    if(await grPosts(F,g))mud=true;if(!vivo())return;g.em=Date.now();g.erro='';if(GR.st=='desligado')GR.st='';if(mud){grMonta(g);grGrava(g);grPt()}
+    const np=await grPosts(F,g);if(np)mud=true;if(!vivo())return;
+    /* post de quem acabou de entrar: a lista de pessoas está velha, busca de novo já */
+    if(v||!np||Object.values(g.tp).every(p=>g.m[p.u]))break}
+    g.em=Date.now();g.erro='';if(GR.st=='desligado')GR.st='';if(mud){grMonta(g);grGrava(g);grPt()}
   })().catch(async e=>{if(grRec(e)&&await grFora(gid))return;g.em=Date.now();g.erro=GR.st=='desligado'?GRDESL:grErr(e).txt;grPt();if(forca)throw grFalha(g.erro)}).finally(()=>{g.vez=null})}
 /* a lista completa só é lida de novo quando alguém entra, sai ou o nome muda. Quem volta traz de novo os posts antigos */
 async function grPessoas(F,g,docs,pri){const m={};let mt=0;for(const x of docs)if(IDOK.test(x.id)){const v=x.data();m[x.id]=grGente(v);mt=Math.max(mt,mil0(v.s)+1)}
