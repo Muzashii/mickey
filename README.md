@@ -14,6 +14,7 @@ Aplicativo de treino para celular, gamificado como um RPG e com um treinador ran
 - **Cardio:** registro ao vivo ou manual, com distância, ritmo e XP. Enquanto conta, o tempo aparece na aba do menu, e dá para continuar depois de terminar sem querer.
 - **Calculadora de anilhas:** no Cronômetro e no menu dos exercícios com barra.
 - **Jogo:** XP, níveis, ranks de E a S, missões ligadas ao plano da ficha, sequência com proteção, chefe do mês, atributos e títulos. As regras estão em [Regras do jogo](#regras-do-jogo).
+- **Grupos:** até 5 grupos de até 30 amigos, com convite por link, conversa, foto do treino e placar por dias treinados. As regras estão em [Grupos](#grupos).
 - **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo, os nomes do jogo e a voz do app inteiro por 719 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
 - **Atalhos do ícone:** no Android, segurar o ícone do app instalado abre "Treino de hoje" ou "Cronômetro".
 - **Relatório:** resumo de 2, 4, 8 ou 12 semanas, com cópia em texto.
@@ -40,6 +41,29 @@ Tudo sai do histórico, em `jogo()`: corrigir ou apagar um treino refaz a conta.
 - **Pausa:** em Configurações. Congela a sequência e reduz a meta do chefe em até metade.
 - **Títulos:** cada um tem um identificador fixo em `TIT`; nome e descrição mudam com o modo.
 - **Festa:** `festa()` decide o que comemorar. Rank, título e chefe ganham tela cheia; nível mostra o número.
+
+## Grupos
+
+- **Placar:** um dia conta quando a pessoa posta um treino com foto. Dois treinos no mesmo dia contam um. O número sai dos posts, em `grPlacar()`, e nunca é informado por ninguém. Dá para postar até 2 dias depois.
+- **Camada de dados:** o bloco `GR` no `index.html`. As telas só usam as funções dele, e o formato de cada dado está no comentário do começo do bloco.
+- **Busca:** não há aviso em tempo real. Com o grupo aberto, o app busca o que mudou a cada 15 segundos; fora dele, só ao abrir ou voltar para a frente.
+- **Sem internet:** o post entra numa fila no aparelho e vai sozinho depois. O id é escolhido antes, então reenviar não duplica.
+- **Convite:** o link é `?g=CÓDIGO`. Gerar outro convite ou remover alguém troca o código, e o antigo para de valer.
+- **Quem sai:** os posts e fotos da pessoa são apagados do grupo. Se o dono sai, quem entrou primeiro assume. Se estava sozinho, o grupo é apagado. Quem é removido some da tela, mas os posts só são apagados com a conta dele ou com o grupo.
+- **Fotos:** JPEG de até 960 pixels e 200 KB, no próprio Firestore, porque o plano gratuito não inclui o Cloud Storage. Cada pessoa apaga as próprias depois de cerca de 180 dias, e o dia continua no placar.
+
+| No Firestore | Conteúdo |
+|---|---|
+| `convites/{código}` | Grupo, nome e dono. Só abre quem sabe o código |
+| `grupos/{gid}` | `n` nome, `d` dono, `c` código atual, `q` pessoas, `z` quem entrou ou saiu por último |
+| `.../membros/{uid}` | Apelido, miniatura, nível, rank, treinos e quando entrou |
+| `.../rotinas/{uid}` | Fichas da pessoa em JSON |
+| `.../posts/{pid}` | Treino (`k` t) ou mensagem (`k` m). O id do treino é `uid_AAAA-MM-DD`, com `_2` e `_3` para os seguintes |
+| `.../fotos/{pid}` | A foto do treino |
+
+As regras garantem que só membro lê, que ninguém escreve por outra pessoa, que o treino chega com foto e na data certa, que a foto não é trocada e que o grupo não passa de 30 pessoas. Elas não garantem que a foto seja mesmo de um treino, nem o limite de 5 grupos por pessoa, que fica no app.
+
+Uma estimativa para 10 pessoas ativas, cada uma com o grupo aberto 20 minutos por dia: 4 mil leituras (8% da cota diária gratuita), 150 gravações (menos de 1%), 165 MB guardados (16%) e 460 MB de tráfego por mês (5%).
 
 ## Fichas
 
@@ -92,13 +116,13 @@ Treinos e histórico ficam no `localStorage` do navegador. Quando o app roda com
 
 Tudo o que vem de arquivo, da nuvem ou do `localStorage` passa por `confere()` no `index.html`. Um campo novo com formato próprio deve entrar lá; os que ela não conhece passam sem os sinais `<`, `>` e `"`. Registros que não abrem vão para `mt.ruins`, em vez de travar o app.
 
-No app público, a primeira tela é a de entrada: com Google ou com e-mail e senha (Firebase Authentication). Depois do primeiro login o app abre direto, também sem internet. Os treinos são copiados para o Firestore, em `pessoas/{uid}/itens`, e voltam em outro aparelho. Durante um treino, as séries vão para a nuvem juntas, a cada 2 minutos, ao terminar ou ao sair do app. As regras em `firestore.rules` só deixam cada pessoa ler e gravar os próprios dados. A configuração do projeto fica na constante `NUVEM` do `index.html`; com `null`, o app abre sem login.
+No app público, a primeira tela é a de entrada: com Google ou com e-mail e senha (Firebase Authentication). Depois do primeiro login o app abre direto, também sem internet. Os treinos são copiados para o Firestore, em `pessoas/{uid}/itens`, e voltam em outro aparelho. Durante um treino, as séries vão para a nuvem juntas, a cada 2 minutos, ao terminar ou ao sair do app. As regras em `firestore.rules` só deixam cada pessoa ler e gravar os próprios treinos. A configuração do projeto fica na constante `NUVEM` do `index.html`; com `null`, o app abre sem login.
 
 O ranking global fica em `ranking/{uid}` e só recebe quem escolhe participar, com um apelido: nível, XP, número de treinos e XP da semana. Os números são calculados no aparelho. As regras barram semana futura, nível impossível para o XP e nome sem letras, mas não garantem que os números sejam verdadeiros. O filtro de palavrões (`apelidoOk()`) fica no app.
 
 Cada pessoa pode ocultar outra, só no próprio aparelho, ou denunciar. As denúncias ficam em `denuncias/{quem denuncia}_{denunciado}` e só aparecem no console do Firebase. Os motivos são `nome`, `imita` e `pontos`.
 
-Mudanças em `firestore.rules` precisam ser coladas no console do Firebase. O app funciona com as regras antigas, mas sem as denúncias.
+Mudanças em `firestore.rules` precisam ser coladas no console do Firebase. O app funciona com as regras antigas, mas sem as denúncias e sem os grupos.
 
 Para apagar a conta, o app pede o login de novo antes de remover qualquer coisa. A tela Privacidade, na entrada e nas Configurações, diz o que é guardado e como apagar: mantenha-a de acordo com o app.
 
