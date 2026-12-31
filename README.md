@@ -5,10 +5,14 @@ Aplicativo de treino para celular, gamificado como um RPG e com um treinador ran
 ## O que ele faz
 
 - **Treinos:** ficha por dia da semana, exercício por exercício, com carga, repetições por série, conjugados, aquecimento, drop e rest-pause.
+- **Primeiro uso:** a pessoa diz em que dias treina e o app monta de 1 a 6 dias de treino, já nos dias certos. Também dá para criar do zero ou colar a ficha em texto.
+- **Colar ficha:** lê textos como "Supino reto 4x8-12 90s", com títulos de treino e dias da semana. Mostra o que entendeu, aponta as linhas que não entendeu e só grava depois da confirmação.
+- **Cartão do treino:** no fim, "Compartilhar treino" gera uma imagem de 1080 x 1350 no próprio aparelho, sem nome, foto nem e-mail.
 - **Cargas:** últimas cargas de cada exercício, sugestão de progressão, aviso de carga fora do comum e gráfico de evolução.
 - **Descanso:** cronômetro que começa ao marcar a série e avisa com vibração, gongo e a fala do Mickey. A barra mostra a próxima série, e a tela fica acesa durante o treino.
 - **Plano de carga:** em cada exercício, uma faixa diz se é hora de subir, quantas repetições faltam ou se você está abaixo do que já fez. A regra é a progressão dupla: chegue ao topo das repetições em todas as séries, suba um passo de carga e recomece do mínimo. Se o próximo peso for mais de 10% maior, o app pede 2 repetições a mais antes. Quem baixa a carga por dor, lesão ou técnica não é cobrado. A regra fica em `plano()` no `index.html`.
-- **Cardio:** registro ao vivo ou manual, com distância, ritmo e XP.
+- **Cardio:** registro ao vivo ou manual, com distância, ritmo e XP. Enquanto conta, o tempo aparece na aba do menu, e dá para continuar depois de terminar sem querer.
+- **Calculadora de anilhas:** no Cronômetro e no menu dos exercícios com barra.
 - **Jogo:** XP, níveis, ranks de E a S, missões ligadas ao plano da ficha, sequência com proteção, chefe do mês, atributos e títulos. As regras estão em [Regras do jogo](#regras-do-jogo).
 - **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo, os nomes do jogo e a voz do app inteiro por 719 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
 - **Atalhos do ícone:** no Android, segurar o ícone do app instalado abre "Treino de hoje" ou "Cronômetro".
@@ -36,6 +40,12 @@ Tudo sai do histórico, em `jogo()`: corrigir ou apagar um treino refaz a conta.
 - **Pausa:** em Configurações. Congela a sequência e reduz a meta do chefe em até metade.
 - **Títulos:** cada um tem um identificador fixo em `TIT`; nome e descrição mudam com o modo.
 - **Festa:** `festa()` decide o que comemorar. Rank, título e chefe ganham tela cheia; nível mostra o número.
+
+## Fichas
+
+- **Modelo:** `PLANOS` e `EXM` no `index.html`. Cada item, como `sr4`, é um exercício e o número de séries. A partir de 3 dias, peito, costas, ombros, braços e pernas somam 10 séries ou mais por semana. É um critério do projeto, não uma prescrição.
+- **Leitor de texto:** `leFicha()` devolve as fichas e as linhas não entendidas, sem gravar. Uma linha nova que ele deva aceitar entra como caso no teste do leitor.
+- **Conjugado e técnica:** conjugado é um exercício com ` + ` no nome. A técnica sai da observação (drop, rest-pause); `tec` só é gravado quando a escolha da pessoa é diferente dela.
 
 ## Como rodar
 
