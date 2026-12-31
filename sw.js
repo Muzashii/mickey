@@ -35,6 +35,11 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('message',e=>{if(e.data!='procura')return;
   e.waitUntil(procurar().catch(()=>({estado:'erro'})).then(async r=>e.ports[0].postMessage({...r,atual:(await le('atual'))?.v})))});
 
+/* tocar no aviso de fim do descanso traz o app de volta */
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{
+  const j=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).find(c=>c.url.startsWith(self.registration.scope));
+  return j?j.focus():self.clients.openWindow(url('./'))})())});
+
 async function responde(req){
   if(req.mode=='navigate')await promove();
   const u=new URL(req.url),a=await le('atual');
