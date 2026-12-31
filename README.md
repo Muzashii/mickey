@@ -9,7 +9,7 @@ Aplicativo de treino para celular, gamificado como um RPG e com um treinador ran
 - **Descanso:** cronômetro que começa ao marcar a série e avisa com vibração, gongo e a fala do Mickey. A barra mostra a próxima série, e a tela fica acesa durante o treino.
 - **Cardio:** registro ao vivo ou manual, com distância, ritmo e XP.
 - **Jogo:** XP, níveis, ranks de E a S, missões da semana, atributos e títulos.
-- **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo e a voz do app inteiro por 403 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
+- **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo e a voz do app inteiro por 603 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
 - **Relatório:** resumo de 2, 4, 8 ou 12 semanas, com cópia em texto.
 
 ## Como rodar
@@ -36,7 +36,7 @@ Um arquivo novo do app precisa entrar na lista de `.github/publica.sh`.
 |---|---|
 | `index.html` | Aplicativo inteiro: estilos, telas e lógica |
 | `sukuna.mp3` | As 24 falas em um só áudio; o início e a duração de cada uma ficam na constante `VOZ` do `index.html` |
-| `deadpool.mp3` | As 403 falas do modo Deadpool, um MP3 curto depois do outro; a posição de cada uma fica em `VOZD`, e o momento em `FALASD` e `ZOA` |
+| `deadpool.mp3`, `deadpool2.mp3` | As 603 falas do modo Deadpool, um MP3 curto depois do outro; a posição de cada uma fica em `VOZD`, e o momento em `FALASD` e `ZOA` |
 | `sw.js` | Guarda o app no aparelho, para abrir sem internet, e baixa as versões novas |
 | `manifest.webmanifest`, `icone-*.png` | Nome e ícone do app instalado |
 | `firestore.rules` | Regras de acesso do Firestore, coladas no console do Firebase |
