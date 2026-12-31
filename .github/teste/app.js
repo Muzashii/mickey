@@ -73,6 +73,13 @@ async function treino(b, url, dp) {
     }
     confere('todas as abas abrem', true);
 
+    await toca(p.locator('#app [data-a=mis]'));
+    for (const v of ['t', 'u', 'n']) {
+      await toca(p.locator(`#app .seg [data-a=mis][data-v=${v}]`));
+      if (await p.locator('#app .card').count() < 5) throw Error('missões vazias: ' + v);
+    }
+    confere('missões de nível, trilhas e ultra abrem', true);
+
     /* a segunda abertura vem do aparelho: espera o sw.js guardar a versão e corta o servidor */
     await p.waitForFunction(async () => navigator.serviceWorker.controller && !!await (await caches.open('mickey-meta')).match(new URL('atual', location.href).href), null, {timeout: 30000});
     caiu = true;

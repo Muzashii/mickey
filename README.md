@@ -14,6 +14,7 @@ Aplicativo de treino para celular, gamificado como um RPG e com um treinador ran
 - **Cardio:** registro ao vivo ou manual, com distância, ritmo e XP. Enquanto conta, o tempo aparece na aba do menu, e dá para continuar depois de terminar sem querer.
 - **Calculadora de anilhas:** no Cronômetro e no menu dos exercícios com barra.
 - **Jogo:** XP, níveis, ranks de E a S, missões ligadas ao plano da ficha, sequência com proteção, chefe do mês, atributos e títulos. As regras estão em [Regras do jogo](#regras-do-jogo).
+- **Missões:** 36 missões de nível em 12 fases, 8 trilhas de cardio com 5 paradas e 11 ultra missões. As regras estão em [Missões de uma vez só](#missões-de-uma-vez-só).
 - **Grupos:** até 5 grupos de até 30 amigos, com convite por link, conversa, foto do treino e placar por dias treinados. As regras estão em [Grupos](#grupos).
 - **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo, os nomes do jogo e a voz do app inteiro por 719 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
 - **Atalhos do ícone:** no Android, segurar o ícone do app instalado abre "Treino de hoje" ou "Cronômetro".
@@ -33,14 +34,27 @@ Tudo sai do histórico, em `jogo()`: corrigir ou apagar um treino refaz a conta.
 | Recorde | 50 XP, até 2 por dia, com o mínimo de repetições da meta. No conjugado, cada exercício conta |
 | Cardio | 4 XP por minuto, até 60 min por dia e 150 por semana. Recorde de distância a partir de 10 min, no mesmo limite de 2 por dia |
 | Cumpra seu plano | 250 XP; falta de 1 dia rende 125 em planos de 3 dias ou mais. Plano de 1 dia vale 125 |
-| Outras missões da semana | 2 recordes, 75 XP; 60 min de cardio, 75 XP |
+| Outras missões da semana | 2 recordes, 75 XP; 60 min de cardio, 75 XP; desafio da semana, 75 XP |
 | Chefe do mês | 300 XP e medalha com 75% dos treinos do plano, a partir de janeiro de 2027. No mínimo 3 treinos |
 
 - **Plano:** número de dias da semana marcados nas fichas, até 6. Sem dias marcados, 3. Vale o plano do primeiro treino da semana (ou do mês, no chefe), para mudar a ficha não mexer no passado. Um dia conta com 3 séries ou mais.
 - **Sequência:** semanas seguidas com o plano cumprido. A semana que falha é protegida, nesta ordem: pausa; semana leve, com pelo menos metade do plano, uma a cada 4 semanas; Curativo. Semana protegida não soma nem zera. Começa com 1 Curativo, ganha outro a cada 4 semanas cumpridas e guarda até 2. Nas semanas antigas a meta é 3 dias.
 - **Pausa:** em Configurações. Congela a sequência e reduz a meta do chefe em até metade.
-- **Títulos:** cada um tem um identificador fixo em `TIT`; nome e descrição mudam com o modo.
+- **Desafio da semana:** sai de `DESAFIOS`, na ordem, igual para todo mundo. A conta do passado usa a mesma lista: mudar, reordenar ou acrescentar um item muda o XP de semanas antigas.
+- **Títulos:** cada um tem um identificador fixo em `TIT`; nome e descrição mudam com o modo. Os secretos têm uma dica no lugar do nome até serem ganhos. Título não dá XP.
 - **Festa:** `festa()` decide o que comemorar. Rank, título e chefe ganham tela cheia; nível mostra o número.
+
+### Missões de uma vez só
+
+Também saem do histórico, em `extras()`, e nada é gravado. O que a pessoa já tinha feito conta.
+
+| Tipo | Regra | XP |
+|---|---|---|
+| Nível (`FASES`) | 12 fases, do nível 1 ao 70, com 3 missões cada. A fase só paga depois de abrir | 50 a 400 cada |
+| Trilhas (`TRILHAS`) | Corrida, caminhada, bike, tempo total, escada/elíptico/corda, natação, constância e variedade, com 5 paradas | 50 a 250 cada |
+| Ultra (`ULTRAS`) | Metas longas, algumas com várias partes, como as sete esferas | 600 a 1.200 cada |
+
+Esse XP vale para o nível e o XP total. Fica fora do XP da semana, para ninguém subir no ranking por algo feito meses antes. Corrigir ou apagar um registro refaz a conta, e a missão pode deixar de estar cumprida. Nenhuma missão pede treino em dias seguidos nem acima dos tetos diários.
 
 ## Grupos
 

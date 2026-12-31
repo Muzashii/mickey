@@ -144,6 +144,15 @@ nav [aria-current=page]{color:var(--ink);background:var(--card2);box-shadow:inse
 .sis>h1{margin-top:2px}.sis>h1+p{margin-top:6px}.sis>.big{margin-top:14px}.sis>.exs+.big{margin-top:0}.sis>.big+.big{margin-top:10px}.sis.stack>.big,.sis.stack>h1{margin-top:0}
 .prog p{display:flex;justify-content:space-between;gap:8px;font-size:15px}.prog span{color:var(--mut);flex:none}.prog .xb{margin:6px 0 0}
 .msm{padding:0}.msm summary{display:block;padding:12px 16px}.msm .xb{height:8px;margin:8px 0}.msm .lk{font-size:15px;font-weight:700;color:var(--acc)}.msm .ln{display:flex;justify-content:space-between;gap:12px;font-weight:700}.msm .ln .xp{flex:none}.msm>div{padding:0 16px 6px}.msm[open] .lk{display:none}
+/* missões */
+.misc{display:block;width:100%;text-align:left;padding:12px 16px;font-weight:500}.misc .ln{display:flex;justify-content:space-between;gap:12px;font-weight:700}.misc .ln .mut{flex:none}.misc .xb{display:block;height:8px;margin:8px 0}.misc .lk{display:flex;align-items:center;justify-content:space-between;color:var(--acc);font-size:15px;font-weight:700}.misc .ico{width:20px;height:20px}
+.mais summary small{display:block;font-size:15px;font-weight:500;color:var(--mut)}.fec{background:none;box-shadow:none}.fec summary b{color:var(--mut)}
+.tlh h3{font-size:20px;line-height:1.2}.pth{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0;padding:0}.pth li{position:relative;display:grid;justify-items:end;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.pth li::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;background:linear-gradient(90deg,var(--acc) var(--f),var(--bg) 0)}.pth li:first-child::before{border-radius:3px 0 0 3px}
+.pth i{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card2);border:3px solid var(--steel)}.pth span{min-width:30px;text-align:center}.pth .ico{width:18px;height:18px;stroke-width:3.5}.pth .ok i{background:var(--acc);border-color:var(--acc);color:var(--bg)}.pth .aq i{border-color:var(--ink)}.pth .aq{color:var(--ink)}
+.ult1{background:var(--card)}.ult1 .xb{height:8px}.ult1.ok{border-color:var(--ouro)}.dp .ult1.ok{border-color:#000}
+.mis .row>.xp,.mis .row>.mut{flex:none}.esf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px 0;margin-top:14px;font-size:15px;font-weight:700;text-align:center}.esf>span:nth-child(5){grid-column:2/4}.esf>span{grid-column:span 2;display:grid;justify-items:center;line-height:1.2}.esf small{font-size:13px;color:var(--mut)}
+.esf i{display:grid;place-items:center;width:48px;height:48px;margin-bottom:6px;border-radius:50%;font-style:normal;border:2px solid #ffa53a;background:linear-gradient(0deg,#ff8a1f var(--f),var(--bg) 0)}.esf i b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1a0f05;color:#ffcf8a;font-size:15px}.esf .ok i{box-shadow:0 0 14px #ff8a1f}
 /* tela de treino: a série da vez é o único bloco grande; as outras são linhas que também dá para tocar e corrigir */
 .tr{display:flex;flex-direction:column;min-height:calc(100vh - 82px);min-height:calc(100svh - 82px);padding-top:8px}
 .trh{display:flex;align-items:center;gap:4px;min-height:52px}.trh .g{flex:1;font-size:15px;line-height:1.25}.trh .g b{font-size:17px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.trh .g .mut b{display:inline;font-size:15px}.trh .txt{padding-right:0}
@@ -713,7 +722,7 @@ const HEROI=porModo({Pernas:'Rock Lee',Ombros:'Guts','Braços':'Zoro',Peito:'Bak
 const estilo=t=>{const c={};for(const e of t.ex){const g=grupo(e.n);if(g)c[g]=(c[g]||0)+(+e.s||0)}const m=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return m?HEROI[m[0]]:''};
 /* ---------- regras de XP: até 3/1/2027 vale a conta antiga; as semanas a partir de segunda, 4/1/2027, usam a nova ---------- */
 const VIRADA=new Date(2027,0,4).getTime(),nova=t=>t>=VIRADA;
-const JG={dia:300,min:8,conta:3,recs:2,plano:250,parte:125,rec:75,cardio:75,sem:150,chefe:300,padrao:3,cura:2};
+const JG={dia:300,min:8,conta:3,recs:2,plano:250,parte:125,rec:75,cardio:75,sem:150,chefe:300,padrao:3,cura:2,desafio:75};
 /* missões da conta antiga: [descrição, meta, XP, valor, nome] */
 const nomeV=(t,i,a,b)=>Object.defineProperty(t,i,{enumerable:true,get:()=>z(a,b)});
 const SEMANA=[['Treine em 3 dias',3,150,w=>w.d.size,'Rotina do Saitama','Contrato cumprido'],['Treine em 5 dias',5,250,w=>w.d.size,'Obsessão do Zoro','Hora extra sem pagamento'],
@@ -721,12 +730,26 @@ const SEMANA=[['Treine em 3 dias',3,150,w=>w.d.size,'Rotina do Saitama','Contrat
 /* dias de treino por semana marcados na ficha; sem dia marcado, 3 */
 const diasPl=()=>new Set(treinos().flatMap(t=>t.dias||[])).size,planoHoje=()=>Math.min(6,diasPl()||JG.padrao);
 const missao=(id,nome,desc,v,meta,xp,parte=0,fala='')=>({id,nome,desc,f:Math.min(meta,v),meta,xp,ok:v>=meta,ganho:v>=meta?xp:parte,fala});
+/* desafio da semana: um só, igual para todos, na ordem da lista; p = dias do plano, w = a semana.
+   A lista é refeita para o passado também: não mude nem reordene, senão o XP de semanas antigas muda */
+const DESAFIOS=[[['Maratona de shonen','Montagem dos anos 80'],p=>`Faça ${12*p} séries`,p=>12*p,w=>w.st],
+ [['Dois episódios','Sessão dupla'],()=>'Faça 2 cardios de 20 min ou mais',()=>2,w=>w.c20],
+ [['Pernas do Sanji','Pernas de herói, pouso incluso'],()=>'Faça 12 séries de pernas',()=>12,w=>w.gs.Pernas||0],
+ [['Trilha do Pokémon','Fuga a pé'],()=>'Percorra 5 km de cardio',()=>5,w=>w.km],
+ [['Sem filler','Sem cortes'],p=>p>2?'Termine 2 treinos sem pular série':'Termine 1 treino sem pular série',p=>p>2?2:1,w=>w.ch],
+ [['Dois estilos','Dublê versátil'],()=>'Faça 2 tipos de cardio, com 10 min ou mais em cada',()=>2,w=>Object.values(w.tp).filter(m=>m>=10).length],
+ [['Asas da liberdade','Costas para duas katanas'],()=>'Faça 12 séries de costas',()=>12,w=>w.gs.Costas||0],
+ [['Fusão','Crossover'],()=>'Treine e faça 10 min de cardio no mesmo dia',()=>1,w=>[...w.v].some(d=>w.dc.has(d))?1:0],
+ [['Time completo','Elenco inteiro'],()=>'Treine 4 grupos musculares, com 3 séries ou mais em cada',()=>4,w=>Object.values(w.gs).filter(n=>n>=3).length],
+ [['Barriga de borracha','Tanquinho de borracha'],()=>'Faça 6 séries de core',()=>6,w=>w.gs.Core||0]];
+const desafioDe=k=>DESAFIOS[Math.round((k-VIRADA)/6048e5)%DESAFIOS.length];
 /* missões da semana que começa em k; w = o que foi feito nela; ganho = XP já recebido */
 function missoesDe(k,w){if(!nova(k))return SEMANA.map((m,i)=>missao('v'+i,m[4],m[0],m[3](w),m[1],m[2],0,'missao'+i));
-  const p=w.meta,n=w.v.size,parte=p>2&&n==p-1?JG.parte:0,dica=diasPl()?', como no seu plano':'. Marque os dias na ficha para mudar a meta';
+  const D=desafioDe(k),p=w.meta,n=w.v.size,parte=p>2&&n==p-1?JG.parte:0,dica=diasPl()?', como no seu plano':'. Marque os dias na ficha para mudar a meta';
   return[missao('plano',z('Rotina do Saitama','Contrato cumprido'),parte?`Falta 1 dia. Você já recebeu ${parte} XP`:`Treine em ${p} ${p==1?'dia':'dias'}${dica}`,n,p,p>1?JG.plano:JG.parte,parte,{3:'missao0',5:'missao1'}[p]),
     missao('rec',z('Orgulho do Vegeta','Exibido profissional'),'Bata 2 recordes de carga',w.r,2,JG.rec,0,w.r==3?'missao2':''),
-    missao('cardio',z('Voltas em Konoha','Fuga do cobrador'),'Faça 60 min de cardio',Math.floor(w.c),60,JG.cardio,0,'missao3')]}
+    missao('cardio',z('Voltas em Konoha','Fuga do cobrador'),'Faça 60 min de cardio',Math.floor(w.c),60,JG.cardio,0,'missao3'),
+    missao('desafio','Desafio da semana: '+z(...D[0]),D[1](p),D[3](w),D[2](p),JG.desafio)]}
 const semHoje=()=>jogo().sem[seg(Date.now())],missoesHoje=()=>missoesDe(seg(Date.now()),semHoje());
 /* XP das missões desta semana, com a parte já recebida */
 const xpMissoes=()=>missoesHoje().reduce((a,m)=>a+m.ganho,0);
@@ -762,21 +785,26 @@ function ehRecorde(s,e,q){const J=jogo(),b=J.best;
   const antes=s.ex.reduce((a,x)=>a+bate(x==e?sem:x).length,J.dias[dia0(s.ini)]?.rec||0);return antes<JG.recs&&bate(e).some(k=>!tinha.includes(k))}
 /* ---------- a conta inteira, refeita do histórico a cada mudança ---------- */
 function jogo(){const hj=dia0(Date.now());if(GC&&GC.hj==hj)return GC;
-  const best=new Map(),antigo=new Map(),S={},sem={},mes={},ds={},gr={},cheio=new Set(),nvS=()=>({d:new Set(),v:new Set(),r:0,c:0,x:0,pl:0,meta:3});
+  const best=new Map(),antigo=new Map(),S={},sem={},mes={},ds={},gr={},cheio=new Set(),nvS=()=>({d:new Set(),v:new Set(),r:0,c:0,x:0,pl:0,meta:3,st:0,gs:{},ch:0,km:0,c20:0,tp:{},dc:new Set()});
+  /* contagens da vida toda, usadas nas missões e nos títulos */
+  const E={st:0,vt:0,tec:0,manha:0,noite:0,volta:0,ano1:0,sex13:0,m42:0,pi:0,duplo:0,perf:0,boasT:0,tCorr:0,kCam:0,kBike:0,mTorre:0,mAgua:0},pri1=new Map(),dv=new Set(),hib={},tp={};let antes=0;
+  const marco=(t,d=new Date(t))=>{if(!d.getMonth()&&d.getDate()==1)E.ano1=1;if(d.getDay()==5&&d.getDate()==13)E.sex13=1};
   let xp=0,rec=0,maxV=0,maxK=0,n=0,pri=0;
   for(const s of feitas().reverse()){const nv=nova(s.ini),dd=dia0(s.ini),k=seg(s.ini),w=sem[k]??=nvS(),q=ds[dd]??={ser:0,rec:0,n:0},x={ser:xpBruto(s),comp:0,recs:[],mais:[]};let v=0;
     n++;pri||=dd;w.d.add(dd);const M=mes[mk(dd)]??={d:[],pl:0},pl=s.pl>0?Math.min(6,s.pl|0):0;w.pl||=pl;M.pl||=pl;
-    const nc=nCheias(s);if(q.n<JG.conta&&q.n+nc>=JG.conta){w.v.add(dd);M.d.push(dd)}q.n+=nc;
-    for(const e of s.ex){const ok=e.sets.filter(q=>q.ok);if(!ok.length)continue;const c=nk(e.n),t=topo({sets:ok}),g=grupo(e.n);if(g)gr[g]=(gr[g]||0)+ok.length;v+=ok.reduce((a,q)=>a+volQ(e.n,q),0);
+    const nc=nCheias(s);if(q.n<JG.conta&&q.n+nc>=JG.conta){w.v.add(dd);M.d.push(dd);dv.add(dd);(hib[mk(dd)]??={n:0,m:0}).n++}q.n+=nc;
+    if(nc>=JG.conta){const h=new Date(s.ini).getHours();if(h>4&&h<9)E.manha++;if(h>19)E.noite++;if(Math.floor((s.fim-s.ini)/6e4)==42)E.m42=1;if(antes&&dd-antes>=21*864e5)E.volta++;antes=dd;marco(dd)}
+    for(const e of s.ex){const ok=e.sets.filter(q=>q.ok);if(!ok.length)continue;const c=nk(e.n),t=topo({sets:ok}),g=grupo(e.n);if(g){gr[g]=(gr[g]||0)+ok.length;w.gs[g]=(w.gs[g]||0)+ok.length}E.st+=ok.length;w.st+=ok.length;E.tec+=ok.filter(temTec).length;v+=ok.reduce((a,q)=>a+volQ(e.n,q),0);
       if(!nv&&antigo.has(c)&&t>antigo.get(c))x.recs.push({n:e.n,kg:t,a:antigo.get(c)});antigo.set(c,Math.max(t,antigo.get(c)||0));maxK=Math.max(maxK,t);
-      for(const m of maiores(nv?validas(e):e)){if(!(m.kg>0))continue;const a=best.get(m.k);if(nv&&a&&m.kg>a)x.recs.push({n:m.n,kg:m.kg,a});best.set(m.k,Math.max(m.kg,a||0))}}
+      for(const m of maiores(nv?validas(e):e)){if(!(m.kg>0))continue;const a=best.get(m.k);if(nv&&a&&m.kg>a)x.recs.push({n:m.n,kg:m.kg,a});if(!pri1.has(m.k))pri1.set(m.k,m.kg);best.set(m.k,Math.max(m.kg,a||0))}}
     if(nv){x.ser=Math.min(x.ser,JG.dia-q.ser);x.recs.sort((a,b)=>b.kg/b.a-a.kg/a.a);x.mais=x.recs.splice(Math.max(0,JG.recs-q.rec))}
-    if(s.ex.every(e=>e.sets.every(q=>q.ok))&&!cheio.has(dd)&&(!nv||nc>=JG.min)){x.comp=XP.completo;cheio.add(dd)}
-    q.ser+=x.ser;q.rec+=x.recs.length;w.r+=x.recs.length+x.mais.length;rec+=x.recs.length;maxV=Math.max(maxV,v);xp+=x.ser+x.comp+x.recs.length*XP.recorde;S[s.id]=x}
+    if(s.ex.every(e=>e.sets.every(q=>q.ok))&&!cheio.has(dd)&&(!nv||nc>=JG.min)){x.comp=XP.completo;cheio.add(dd);w.ch++}
+    q.ser+=x.ser;q.rec+=x.recs.length;w.r+=x.recs.length+x.mais.length;rec+=x.recs.length;maxV=Math.max(maxV,v);E.vt+=v;xp+=x.ser+x.comp+x.recs.length*XP.recorde;S[s.id]=x}
   /* cardio: 4 XP por minuto, até 60 min por dia; na conta nova, também até 150 min por semana e recorde só a partir de 10 min */
   const R={},usado={},longe={};let cMin=0,cKm=0,cMax=0;
   for(const c of cardios().reverse()){const nv=nova(c.ini),w=sem[seg(c.ini)]??=nvS(),m=c.seg/60,d=dia0(c.ini),q=ds[d]??={ser:0,rec:0,n:0},v=Math.max(0,Math.min(m,XP.teto-(usado[d]||0),nv?JG.sem-w.x:m));
-    usado[d]=(usado[d]||0)+v;w.x+=v;w.c+=m;cMin+=m;cKm+=c.km||0;cMax=Math.max(cMax,c.km||0);
+    usado[d]=(usado[d]||0)+v;w.x+=v;w.c+=m;cMin+=m;cKm+=c.km||0;cMax=Math.max(cMax,c.km||0);w.km+=c.km||0;w.tp[c.tipo]=(w.tp[c.tipo]||0)+m;tp[c.tipo]=(tp[c.tipo]||0)+m;(hib[mk(d)]??={n:0,m:0}).m+=m;if(m>=20)w.c20++;if(m>=10){w.dc.add(d);marco(d)}if(c.km==3.14)E.pi=1;
+    if(c.tipo=='Corrida'||c.tipo=='Esteira')E.tCorr=Math.max(E.tCorr,c.km||0);else if(c.tipo=='Caminhada')E.kCam+=c.km||0;else if(c.tipo=='Bike')E.kBike+=c.km||0;else if(c.tipo=='Natação')E.mAgua+=m;else if(c.tipo!='Outro')E.mTorre+=m;
     const rc=!!(c.km&&longe[c.tipo]&&c.km>longe[c.tipo])&&(!nv||m>=10&&q.rec<JG.recs);if(rc)q.rec++;if(c.km)longe[c.tipo]=Math.max(longe[c.tipo]||0,c.km);
     R[c.id]={xp:Math.round(v*XP.min)+(rc?XP.recorde:0),rc};xp+=R[c.id].xp}
   /* semana a semana: a meta é a do plano que valia no primeiro treino dela, para mudar a ficha não mexer no passado.
@@ -784,8 +812,8 @@ function jogo(){const hj=dia0(Date.now());if(GC&&GC.hj==hj)return GC;
   const at=seg(hj);sem[at]??=nvS();let fila=0,maxF=0,prot=0,cura=1,boas=0,leve=-9,ult=0,i=0;
   for(const d=new Date(Math.min(...Object.keys(sem).map(Number)));+d<=at;d.setDate(d.getDate()+7),i++){const k=+d,w=sem[k],nv=nova(k);
     if(w&&nv)w.meta=w.pl||k<at&&ult||planoHoje();if(w)ult=w.pl||ult;const m=w?w.meta:0,f=!w?0:nv?w.v.size:w.d.size;
-    if(w)for(const q of missoesDe(k,w))xp+=q.ganho;
-    if(w&&f>=m){fila++;maxF=Math.max(maxF,fila);if(++boas%4==0)cura=Math.min(JG.cura,cura+1);continue}
+    if(w){const l=missoesDe(k,w);for(const q of l)xp+=q.ganho;if(nv&&l.every(q=>q.ok))E.perf++;for(const d of w.v)if(w.dc.has(d))E.duplo++}
+    if(w&&f>=m){fila++;E.boasT++;maxF=Math.max(maxF,fila);if(++boas%4==0)cura=Math.min(JG.cura,cura+1);continue}
     if(k==at||!fila)continue;const f7=new Date(k);f7.setDate(f7.getDate()+7);
     if(diasPausa(k,+f7))prot++;else if(f&&f>=m/2&&i-leve>=4){leve=i;prot++}else if(cura){cura--;prot++}else{fila=prot=boas=0;cura=1}}
   /* chefe: cada mês é decidido num dia de treino, com o plano do primeiro treino do mês */
@@ -794,12 +822,63 @@ function jogo(){const hj=dia0(Date.now());if(GC&&GC.hj==hj)return GC;
     const p=m==ma&&!q.pl?planoHoje():pl,g=q.d.findIndex((d,i)=>i+1>=metaMes(m,p,d,pri)),ok=g>=0;if(ok){chefes.push(m);xp+=JG.chefe}
     if(m==ma)chefe={feito:q.d.length,meta:metaMes(m,p,ok?q.d[g]:amanha(),pri),ok}}
   chefe={ativo:ma>=MES1,m:ma,feito:0,meta:0,ok:false,xp:JG.chefe,...chefe,get nome(){return nomeChefe(ma)}};
-  return GC={hj,R,cMin,cKm,cMax,xp,best,antigo,S,sem,dias:ds,gr,rec,maxV,maxK,n,maxF,fila,prot,cura,chefe,chefes,cheio:cheio.size,...nivel(xp)}}
+  const cont=o=>Object.values(o).filter(Boolean).length;
+  Object.assign(E,{cMin,cKm,cMax,maxV,maxK,rec,n,maxF,cheio:cheio.size,exs:best.size,nch:chefes.length,s100:cont([...best.values()].map(k=>k>=100)),evo:cont([...best].map(([k,v])=>v>=pri1.get(k)*1.5&&v>=pri1.get(k)+10)),
+    g20:cont(Object.values(gr).map(n=>n>=20)),tipos:cont(Object.values(tp).map(m=>m>=10)),sc60:cont(Object.values(sem).map(w=>w.c>=60)),hib:Math.max(0,...Object.values(hib).map(h=>Math.min(h.n/8,h.m/240)*100))});
+  for(const g of MUSG)E['g'+g[0]]=gr[g[0]]||0;const X=extras(E,xp);xp+=X.xm;
+  return GC={...E,...X,hj,R,cMin,cKm,cMax,xp,best,antigo,S,sem,dias:ds,gr,rec,maxV,maxK,n,maxF,fila,prot,cura,chefe,chefes,cheio:cheio.size,...nivel(xp)}}
+/* ---------- missões que valem uma vez só: por nível, trilhas de cardio e ultra ----------
+   Cada parte é [campo de jogo(), meta, texto]. Tudo sai do histórico, como o resto do jogo; nada é gravado.
+   O XP conta para o nível e o XP total, mas não para o XP da semana: assim ninguém passa os amigos no ranking por algo feito meses atrás. */
+const FASES=[[1,50,['O exame começa','Entrevista de emprego'],['n',3,'Termine 3 treinos'],['st',40,'Faça 40 séries'],['cMin',10,'Faça 10 min de cardio']],
+ [3,50,['Casco do Mestre Kame','Primeiro contrato'],['cheio',2,'Termine 2 treinos sem pular série'],['exs',10,'Registre carga em 10 exercícios diferentes'],['rec',3,'Bata 3 recordes']],
+ [6,75,['Exame Chunin','Uniforme novo'],['n',10,'Termine 10 treinos'],['cMin',60,'Some 60 min de cardio'],['vt',3e4,'Levante 30 toneladas no total']],
+ [10,75,['Torneio de artes marciais','Briga no corredor'],['g20',4,'Chegue a 20 séries em 4 grupos musculares'],['boasT',4,'Cumpra o plano em 4 semanas'],['rec',10,'Bata 10 recordes']],
+ [15,100,['Templo sagrado','Pouso de super-herói'],['n',40,'Termine 40 treinos'],['cKm',25,'Some 25 km de cardio'],['cheio',15,'Termine 15 treinos sem pular série']],
+ [20,100,['Sociedade das Almas','Sequência aprovada'],['st',1e3,'Faça 1.000 séries'],['vt',3e5,'Levante 300 toneladas no total'],['perf',1,'Cumpra todas as missões de uma semana']],
+ [25,150,['Enies Lobby','Recrutando a X-Force'],['exs',25,'Registre carga em 25 exercícios diferentes'],['cMin',600,'Some 10 horas de cardio'],['nch',1,'Vença 1 chefe do mês']],
+ [30,150,['Sala do Tempo','Viagem no tempo barata'],['n',120,'Termine 120 treinos'],['rec',50,'Bata 50 recordes'],['boasT',30,'Cumpra o plano em 30 semanas']],
+ [40,200,['Guerra de Marineford','Crossover de respeito'],['cKm',100,'Some 100 km de cardio'],['st',3500,'Faça 3.500 séries'],['nch',4,'Vença 4 chefes do mês']],
+ [50,250,['Noite do Eclipse','Corte do diretor'],['n',220,'Termine 220 treinos'],['cMin',2e3,'Some 2.000 min de cardio'],['perf',8,'Cumpra todas as missões em 8 semanas']],
+ [60,300,['Incidente de Shibuya','Multiverso da dor muscular'],['rec',120,'Bata 120 recordes'],['vt',12e5,'Levante 1.200 toneladas no total'],['boasT',75,'Cumpra o plano em 75 semanas']],
+ [70,400,['O topo do mundo','Cena pós-créditos'],['n',350,'Termine 350 treinos'],['cKm',300,'Some 300 km de cardio'],['nch',12,'Vença 12 chefes do mês']]];
+/* trilhas: [campo, unidade, o que conta, nomes, metas, paradas do modo normal, paradas do Deadpool] */
+const TRX=[50,75,100,150,250];
+const TRILHAS=[['tCorr','km','Maior distância em uma corrida ou esteira',['Rumo à Grand Line','Correndo do boleto'],[1,3,5,10,21],['Vila Foosha','Loguetown','Alabasta','Water 7','Laugh Tale'],['Até a esquina','Até o food truck','Até outro bairro','Até outra franquia','Fora do mapa']],
+ ['kCam','km','Distância total em caminhadas',['Caminho da Serpente','Passeio com o Dogpool'],[5,20,50,120,250],['Portão do Enma','Cauda','Barriga','Cabeça','Planeta do Senhor Kaiô'],['Primeiro poste','Praça','Parque','Cidade vizinha','O cachorro pediu Uber']],
+ ['kBike','km','Distância total de bike',['Subida de Hakone','Unicórnio de duas rodas'],[20,75,200,500,1e3],['Planície','Primeira curva','Serra','Rei da montanha','Camisa amarela'],['Rodinhas','Sem as mãos','Empinando','Arco-íris','Galope lendário']],
+ ['cMin','min','Tempo total em qualquer cardio',['Respiração total','Pulmão regenerado'],[60,300,900,2400,6e3],['Água','Trovão','Fera','Chamas','Sol'],['Ofegante','Falante','Tagarela','Monólogo inteiro','Musical completo']],
+ ['mTorre','min','Tempo total em escada, elíptico e corda',['Torre do Mestre Karin','Prédio sem elevador'],[15,60,180,480,1e3],['Base','Nuvens','Casa do Karin','Água sagrada','Templo de Kami-Sama'],['Térreo','Mezanino','Cobertura','Heliponto','Aeronave dos X-Men']],
+ ['mAgua','min','Tempo total de natação',['Ilha dos Homens-Peixe','Piscina do Namor'],[15,60,200,500,1200],['Praia','Recife','Mar aberto','Fundo do mar','Palácio Ryugu'],['Boia de pato','Raso','Fundo','Alto-mar','Atlântida']],
+ ['sc60','semanas','Semanas com 60 min de cardio ou mais',['Juventude do Might Guy','Relação séria com a esteira'],[1,4,10,24,52],['Aquecimento','Pesos nas pernas','Primeiro portão','Quinto portão','Oitavo portão'],['Primeiro encontro','Namoro','Aliança','Casamento','Bodas de suor']],
+ ['tipos','tipos','Tipos de cardio com 10 min ou mais',['Ninja que copia','Dublê para tudo'],[2,3,4,5,6],['Um sharingan','Dois sharingans','Cem técnicas','Quinhentas técnicas','Mil técnicas'],['Figurante','Dublê','Dublê principal','Coreógrafo','Elenco inteiro']]];
+/* ultra: [id, XP, nomes, texto, partes...]; parte = [campo, meta, nome curto] */
+const ULTRAS=[['esferas',1e3,['As sete esferas','As sete chimichangas'],'Junte as sete: 100 séries em cada grupo muscular e 600 min de cardio',...['Pernas','Ombros','Braços','Peito','Costas','Core'].map(g=>['g'+g,100,g]),['cMin',600,'Fôlego']],
+ ['cem',1e3,['Cem, cem e cem','Combo triplo sem fritas'],'100 treinos, 100 km de cardio e 100 recordes',['n',100,'Treinos'],['cKm',100,'Km de cardio'],['rec',100,'Recordes']],
+ ['plus',800,['Plus Ultra','Fator de cura no máximo'],'Aumente em 50% a carga que você usou na primeira vez, em 5 exercícios, com pelo menos 10 kg a mais',['evo',5,'Exercícios']],
+ ['trio',600,['Trindade de aço','Três capangas pesados'],'Use 100 kg ou mais em 3 exercícios',['s100',3,'Exercícios']],
+ ['hib',600,['Corpo de Kengan','Meio tanque, meio foguete'],'No mesmo mês, treine em 8 dias e faça 240 min de cardio',['hib',100,'Melhor mês, em %']],
+ ['perf',800,['Dez semanas perfeitas','Dez semanas sem levar bronca'],'Cumpra todas as missões da semana, desafio incluso, em 10 semanas',['perf',10,'Semanas']],
+ ['chefes',800,['Caçador de chefes','Lista de desafetos'],'Vença 6 chefes do mês',['nch',6,'Chefes']],
+ ['mundo',1e3,['Carregador de montanhas','Mudança da mansão X'],'Levante 1.500 toneladas, somando todos os treinos',['vt',15e5,'Toneladas']],
+ ['rio',1200,['De São Paulo ao Rio','Perdeu o ônibus para o Rio'],'Some 430 km de cardio, a distância pela estrada',['cKm',430,'Km']],
+ ['ano',1200,['Um ano de dojô','Contrato vitalício'],'Cumpra o plano em 52 semanas. Não precisam ser seguidas',['boasT',52,'Semanas']],
+ ['guia',1e3,['Mestre das trilhas','Guia turístico'],'Chegue ao fim de 3 trilhas de cardio',['nTr',3,'Trilhas']]];
+/* o que já foi cumprido: ids f<fase>_<i>, t<trilha>_<i> e u<id>. O XP de uma missão pode subir o nível e abrir a fase seguinte, por isso o laço */
+function extras(E,base){const ms=new Set();let xm=0;E.nTr=E.nUl=E.nFa=0;const da=(id,x)=>{ms.add(id);xm+=x};
+  TRILHAS.forEach((t,i)=>{t[4].forEach((m,j)=>{if((E[t[0]]||0)>=m)da('t'+i+'_'+j,TRX[j])});if((E[t[0]]||0)>=t[4].at(-1))E.nTr++});
+  for(const [id,x,,,...p] of ULTRAS)if(p.every(q=>(E[q[0]]||0)>=q[1])){da('u'+id,x);E.nUl++}
+  let i=0;for(;i<FASES.length&&nivel(base+xm).L>=FASES[i][0];i++){const [,x,,...p]=FASES[i];let n=0;p.forEach((q,j)=>{if((E[q[0]]||0)>=q[1]){da('f'+i+'_'+j,x);n++}});if(n==p.length)E.nFa++}
+  return{ms,xm,nTr:E.nTr,nUl:E.nUl,nFa:E.nFa}}
+/* nome e XP de uma missão pelo id, para os avisos */
+function misInfo(id){if(id[0]=='u'){const u=ULTRAS.find(u=>'u'+u[0]==id);return{nome:'Ultra: '+z(...u[2]),xp:u[1],ultra:z(...u[2])}}const [i,j]=id.slice(1).split('_').map(Number);
+  return id[0]=='f'?{nome:FASES[i][3+j][2],xp:FASES[i][1]}:{nome:z(...TRILHAS[i][3])+': '+z(TRILHAS[i][5],TRILHAS[i][6])[j],xp:TRX[j]}}
+const novasMs=(a,d)=>[...d.ms].filter(m=>!a.ms.has(m));
 /* linhas de "Como ganhar XP" */
 const comoXP=()=>{const v=nova(Date.now()),a=[[v?`Série feita, até ${JG.dia} XP por dia`:'Série feita',XP.serie],['Série de aquecimento',XP.aquec],['Drop ou rest-pause registrado',XP.tec],
   [v?`Treino completo, com ${JG.min} séries ou mais, uma vez por dia`:'Treino completo, uma vez por dia',XP.completo],[v?'Recorde de carga com o mínimo de repetições, até 2 por dia':'Recorde de carga em um exercício',XP.recorde],
   [v?'Minuto de cardio, até 60 por dia e 150 por semana':'Minuto de cardio, até 60 por dia',XP.min],['Maior distância em um tipo de cardio',XP.recorde]];
-  for(const m of missoesHoje())a.push([m.nome+': '+(m.id=='plano'?'cumpra o plano da semana':m.desc[0].toLowerCase()+m.desc.slice(1)),m.xp]);if(v)a.push(['Chefe do mês: faça 75% dos treinos do plano',JG.chefe]);return a};
+  for(const m of missoesHoje())a.push([m.nome+': '+(m.id=='plano'?'cumpra o plano da semana':m.desc[0].toLowerCase()+m.desc.slice(1)),m.xp]);if(v)a.push(['Chefe do mês: faça 75% dos treinos do plano',JG.chefe]);a.push(['Missão de nível, uma vez cada','50 a 400'],['Parada de trilha de cardio, uma vez cada','50 a 250'],['Ultra missão, uma vez cada','600 a 1.200']);return a};
 /* sequência e chefe, no cartão das missões */
 const seqHTML=()=>{const J=jogo(),c=J.chefe,s=n=>n+(n==1?' semana':' semanas'),l=[];if(J.fila)l.push(`Sequência de ${s(J.fila)}`);if(pausado())l.push('Sequência pausada');
   if(J.prot)l.push(s(J.prot)+(J.prot==1?' protegida':' protegidas'));if(J.fila)l.push(J.cura==1?'1 Curativo guardado, para salvar uma semana de folga':J.cura?J.cura+' Curativos guardados, um para cada semana de folga':'Nenhum Curativo guardado, cumpra o plano para ganhar outro');
@@ -820,11 +899,53 @@ const TIT=[['dia1','n',1,'1','Primeiro dia no dojô','Primeiro dia de contrato',
  ['sem12','maxF',12,'12x','Lobo faminto, Garou','Trilogia sem reboot','Cumpra seu plano em 12 semanas seguidas'],
  ['kg150','maxK',150,'150','Restrição Celestial','Esqueleto de adamantium','Use 150 kg em um exercício, força pura como Toji','Use 150 kg em um exercício. Wolverine quer o osso de volta'],
  ['t100','n',100,'100','Oitavo Portão','Cem vidas gastas','Termine 100 treinos'],
- ['t200','n',200,'200','Criatura mais forte da Terra','Imortal por insistência','Termine 200 treinos']].map(([id,c,m,s,a,b,d,e])=>nomeV(nomeV([,,c,m,id,s],0,a,b),1,d,e||d));
+ ['t200','n',200,'200','Criatura mais forte da Terra','Imortal por insistência','Termine 200 treinos'],
+ ['t25','n',25,'25','Estudante da U.A.','Uniforme já fede','Termine 25 treinos'],
+ ['t365','n',365,'365','Rei dos Piratas','Temporada infinita','Termine 365 treinos'],
+ ['cheio25','cheio',25,'25','Disciplina de Levi','Nenhum capanga de pé','Complete 25 treinos sem pular série'],
+ ['cheio100','cheio',100,'100','Soco sério','Filmografia completa','Complete 100 treinos sem pular série'],
+ ['st1000','st',1000,'1k','Mil cortes','Mil piadas e uma katana','Faça 1.000 séries'],
+ ['st5000','st',5000,'5k','Quebra-limites','Metralhadora de séries','Faça 5.000 séries'],
+ ['tec50','tec',50,'DROP','Último Suspiro','Pós-créditos da série','Registre 50 séries com drop ou rest-pause'],
+ ['manha10','manha',10,'5H','Sol de Escanor','Café com chimichanga','Treine 10 vezes entre 5h e 9h'],
+ ['noite10','noite',10,'20H','Caçador noturno','Vigilante de academia','Treine 10 vezes depois das 20h'],
+ ['rec50','rec',50,'50','Instinto Superior','Recordista sem dublê','Bata 50 recordes de carga'],
+ ['rec100','rec',100,'100','Super Saiyajin Blue','Cem marcas na katana','Bata 100 recordes de carga'],
+ ['kg200','maxK',200,'200','Marcha 4','Braço do Cable','Use 200 kg em um exercício'],
+ ['vt100','vt',1e5,'100t','Força de Titã','Porta-malas do Colossus','Levante 100 toneladas no total'],
+ ['vt1000','vt',1e6,'1kt','Titã Colossal','Porta-aviões nas costas','Levante 1.000 toneladas no total'],
+ ['exs30','exs',30,'30','Arsenal do Gilgamesh','Arsenal sem licença','Registre carga em 30 exercícios diferentes'],
+ ['evo1','evo',1,'+50%','Primeira transformação','Upgrade de uniforme','Aumente em 50% a primeira carga de um exercício, com 10 kg a mais'],
+ ['km5','cMax',5,'5','Entrega do Naruto','Entrega sem moto','Faça 5 km em um cardio'],
+ ['km21','cMax',21,'21','Velocidade do Killua','Meia maratona, meia sanidade','Faça 21 km em um cardio'],
+ ['km500','cKm',500,'500','Volta à Grand Line','Milhas acumuladas','Some 500 km de cardio'],
+ ['h10','cMin',600,'10h','Concentração constante','Respirando por aparelhos','Some 10 horas de cardio'],
+ ['h50','cMin',3000,'50h','Respiração do Sol','Coração de titânio','Some 50 horas de cardio'],
+ ['tipos5','tipos',5,'5x','Mestre dos cinco elementos','Dublê versátil','Faça 5 tipos de cardio, com 10 min ou mais em cada'],
+ ['duplo10','duplo',10,'2em1','Fusão perfeita','Filme duplo','Treine e faça cardio no mesmo dia, 10 vezes'],
+ ['tr1','nTr',1,'FIM','Fim da jornada','Chegou e ninguém filmou','Complete uma trilha de cardio'],
+ ['tr8','nTr',8,'8/8','Lenda dos oito caminhos','GPS humano','Complete as 8 trilhas de cardio'],
+ ['sem26','maxF',26,'26x','Vontade de Ferro','Meio ano sem desculpa','Cumpra seu plano em 26 semanas seguidas'],
+ ['sem52','maxF',52,'52x','Voto de um ano','Franquia consolidada','Cumpra seu plano em 52 semanas seguidas'],
+ ['perf1','perf',1,'OK','Semana perfeita','Semana sem reclamação','Cumpra todas as missões de uma semana'],
+ ['ch1','nch',1,'KO','Primeiro chefe vencido','Primeiro alvo riscado','Vença 1 chefe do mês'],
+ ['ch12','nch',12,'12','Matador de reis','Lista de alvos zerada','Vença 12 chefes do mês'],
+ ['fa6','nFa',6,'6','Arco completo','Trilogia dupla','Complete 6 fases das missões de nível'],
+ ['fa12','nFa',12,'FIM','Final do anime','Créditos finais','Complete as 12 fases das missões de nível'],
+ ['ul1','nUl',1,'UL','Além do limite','Orçamento estourado','Complete 1 ultra missão'],
+ ['ul11','nUl',11,'ULTRA','Protagonista','O filme é meu','Complete as 11 ultra missões'],
+ ['ano1','ano1',1,'1/1','Primeiro nascer do sol','Ressaca vencida','Treine ou faça cardio em 1º de janeiro',0,'O ano começa cedo para quem não descansa no feriado.'],
+ ['sex13','sex13',1,'13','Sexta-feira amaldiçoada','Máscara errada, dia certo','Treine ou faça cardio em uma sexta-feira 13',0,'Um dia de azar para uns. Para você, dia de treino.'],
+ ['m42','m42',1,'42','A resposta para tudo','Resposta do roteirista','Termine um treino em 42 minutos',0,'A resposta para a vida, o universo e tudo mais, em minutos de treino.'],
+ ['pi','pi',1,'3,14','Cálculo do Senku','Torta depois do cardio','Registre um cardio de 3,14 km',0,'Um cardio com distância que nunca termina nas casas decimais.'],
+ ['volta1','volta',1,'BIS','Voltou do outro mundo','Ninguém morre nesta franquia','Volte a treinar depois de 3 semanas ou mais parado',0,'Goku fez isso mais de uma vez.','Quem tem fator de cura conhece bem.']]
+ .map(([id,c,m,s,a,b,d,e,h,i])=>{const t=nomeV(nomeV([,,c,m,id,s],0,a,b),1,d,e||d);return h?nomeV(t,6,h,i||h):t});
+/* conquistas por assunto, na lista do Perfil; as secretas têm uma dica em t[6] e ficam por último */
+const GTIT=[['Treino',['n','cheio','st','tec','manha','noite','exs']],['Força',['rec','maxV','maxK','vt','evo']],['Cardio',['cMin','cMax','cKm','tipos','duplo','nTr']],['Constância e chefes',['maxF','perf','nch']],['Missões',['nFa','nUl']]];
 const ganhos=j=>TIT.filter(t=>j[t[2]]>=t[3]),titulos=j=>ganhos(j).map(t=>t[0]),titIds=j=>ganhos(j).map(t=>t[4]);
-/* o que comemorar no fim do treino: tit = manchete, sel = o que a medalha mostra; só rank, título e chefe ganham tela cheia */
+/* o que comemorar no fim do treino: tit = manchete, sel = o que a medalha mostra; só rank, ultra missão, título e chefe ganham tela cheia */
 function festa(g){g=g||{};const L=jogo().L,sobe=g.nv&&L>g.nv,r=rank(L),t=TIT.find(t=>t[4]==g.tid?.[0]),f=(tipo,tit,sel,cheia=true)=>({tipo,tit,sel,cheia});
-  if(sobe&&r!=rank(g.nv))return f('rank',`Rank ${r}: ${rnome(L)}`,r);if(t)return f('titulo','Novo título: '+t[0],t[5]);
+  if(sobe&&r!=rank(g.nv))return f('rank',`Rank ${r}: ${rnome(L)}`,r);const ul=(g.ms||[]).map(misInfo).find(m=>m.ultra);if(ul)return f('ultra','Ultra missão cumprida: '+ul.ultra,'MAX');if(t)return f('titulo','Novo título: '+t[0],t[5]);
   if(g.chefe)return f('chefe',z('Chefe vencido: ','Chefe eliminado: ')+nomeChefe(g.chefe),new Date(iniMes(g.chefe)).toLocaleDateString('pt-BR',{month:'short'}).replace('.','').toUpperCase());
   return sobe?f('nivel',z('Você subiu para o nível '+L,`Nível ${L}, parça!`),String(L),false):f('','','',false)}
 /* ---------- som ---------- */
@@ -1273,9 +1394,27 @@ function grAtalho(){const q=new URLSearchParams(location.search),c=q.get('g');if
   if(N.on)jset('mt.conv',{c:limpaCod(c).slice(0,20),em:Date.now()})}
 function grMostraConv(){const v=jget('mt.conv');if(!v||!N.on||fora()||typeof A.grConvida!='function')return;try{localStorage.removeItem('mt.conv')}catch{}if(Date.now()-v.em<7*864e5&&typeof v.c=='string')A.grConvida(v.c)}
 const status=()=>{const j=jogo();return `<section class="prog"><p><b>Faltam ${mil(j.de-j.at)} XP para o nível ${j.L+1}</b><span>${mil(j.at)} de ${mil(j.de)}</span></p>${barra(j.at,j.de)}</section>`};
+/* ---------- tela Missões: nível, trilhas de cardio e ultra ---------- */
+const misV=(c,v)=>c=='vt'||c=='maxV'?br(Math.floor(v/100)/10)+' t':mil(/^(cMin|mTorre|mAgua|hib)$/.test(c)?Math.floor(v):Math.floor(v*10)/10);
+const misL=(p,xp,J,ab=true)=>{const v=J[p[0]]||0,ok=v>=p[1];return `<div class="mis ${ok&&ab?'ok':''}"><div class="row"><span><b>${ok&&ab?'✓ ':''}${p[2]}</b>${ok?'':`<br><span class="mut">${misV(p[0],v)} de ${misV(p[0],p[1])}</span>`}</span><span class="${ok||!ab?'mut':'xp'}">${ok&&ab?'recebido':'+'+xp+' XP'}</span></div>${barra(v,p[1])}</div>`};
+/* fase aberta mais antiga que ainda tem missão, ou a próxima a abrir */
+const faseHoje=J=>{const i=FASES.findIndex((f,i)=>J.L<f[0]||f.slice(3).some((_,j)=>!J.ms.has('f'+i+'_'+j)));return i};
+const faseN=(J,i)=>FASES[i].slice(3).filter((_,j)=>J.ms.has('f'+i+'_'+j)).length;
+const trilhaHTML=(t,i,J)=>{const v=J[t[0]]||0,k=t[4].filter(m=>v>=m).length,fim=k==t[4].length,un=t[1],par=z(t[5],t[6]);
+  return `<div class="tlh"><h3>${z(...t[3])}</h3><p class="mut">${t[2]}</p><ol class="pth" aria-label="${k} de ${t[4].length} paradas">${t[4].map((m,j)=>`<li class="${j<k?'ok':j==k?'aq':''}" style="--f:${j<k?100:j==k?Math.min(100,Math.max(0,(v-(t[4][j-1]||0))/(m-(t[4][j-1]||0))*100)):0}%"><i>${j<k?ico('ok'):''}</i><span>${mil(m)}</span></li>`).join('')}</ol>
+  ${fim?`<p class="gold">Trilha completa: ${par.at(-1)}</p>`:`<div class="row" style="justify-content:space-between"><span><b>Próxima parada: ${par[k]}</b><br><span class="mut">${misV(t[0],v)} de ${mil(t[4][k])} ${un}</span></span><span class="xp" style="flex:none">+${TRX[k]} XP</span></div>`}</div>`};
+/* a trilha mais perto da próxima parada, entre as já começadas */
+const trilhaHoje=J=>TRILHAS.map((t,i)=>{const v=J[t[0]]||0,m=t[4].find(m=>v<m);return{t,i,r:m?v/m:-1}}).sort((a,b)=>b.r-a.r)[0];
+const trilhaCard=()=>{const J=jogo(),q=trilhaHoje(J);return `<section class="card" style="margin:0 0 16px"><p class="aba">Trilhas de cardio</p>${trilhaHTML(q.t,q.i,J)}<button class="lnk" data-a="mis" data-v="t"><span class="g">Ver as ${TRILHAS.length} trilhas</span>${ico('ir')}</button></section>`};
+const misNova=()=>{const J=jogo();return cfg().vm||!J.n&&!J.cMin?'':`<section class="card alto stack"><div><p class="aba">Novidade</p><h2>Missões de nível, trilhas e ultra missões</h2><p style="margin-top:6px">${J.ms.size?`Seu histórico já cumpriu ${J.ms.size} ${J.ms.size==1?'missão':'missões'} e rendeu ${mil(J.xm)} XP.`:'Cada uma dá XP uma vez.'}</p></div><button class="big" data-a="mis" data-v="n">Ver missões</button></section>`};
+const misCard=()=>{const J=jogo(),i=faseHoje(J),f=FASES[i],n=f?faseN(J,i):0,ab=f&&J.L>=f[0];return `<button class="card misc" data-a="mis" data-v="${f?'n':'u'}">${f?`<span class="ln"><span>${ab?`Fase ${i+1}: ${z(...f[2])}`:`Fase ${i+1} abre no nível ${f[0]}`}</span>${ab?`<span class="mut">${n} de 3</span>`:''}</span>${ab?barra(n,3):''}`:'<span class="ln">Todas as fases completas</span>'}<span class="lk">Missões de nível, trilhas e ultra ${ico('ir')}</span></button>`};
+const ultraHTML=(u,J)=>{const [id,xp,nm,tx,...p]=u,ok=J.ms.has('u'+id),r=p.map(q=>Math.min(1,(J[q[0]]||0)/q[1]));
+  return `<section class="card ult1 ${ok?'ok':''}"><div class="row" style="justify-content:space-between;align-items:flex-start"><h2>${z(...nm)}</h2><span class="${ok?'gold':'xp'}" style="flex:none">${ok?'✓ cumprida':'+'+mil(xp)+' XP'}</span></div><p class="mut" style="margin-top:4px">${tx}</p>
+  ${id=='esferas'?`<div class="esf">${p.map((q,i)=>`<span class="${r[i]==1?'ok':''}"><i style="--f:${r[i]*100}%"><b>${i+1}</b></i>${q[2]}<small>${mil(Math.floor(Math.min(q[1],J[q[0]]||0)))}/${q[1]}</small></span>`).join('')}</div>`
+  :ok?'':p.map((q,i)=>`<div class="mis"><div class="row"><span>${q[2]}</span><b>${misV(q[0],Math.min(q[1],J[q[0]]||0))} de ${misV(q[0],q[1])}</b></div>${barra(r[i],1)}</div>`).join('')}</section>`};
 /* a missão mais perto de sair fica à vista; as outras abrem no toque */
 const listaMis=()=>typeof missoesHoje=='function'?missoesHoje():(w=>SEMANA.map(m=>{const f=Math.min(m[1],m[3](w));return{nome:m[4],desc:m[0],f,meta:m[1],xp:m[2],ok:f>=m[1]}}))(jogo().sem[seg(Date.now())]||{d:new Set(),r:0,c:0});
-const semanais=()=>{const l=listaMis(),a=l.filter(m=>!m.ok).sort((x,y)=>y.f/y.meta-x.f/x.meta)[0],n=x=>br(Math.floor(x)),un=m=>(String(m.desc).match(/dias|recordes|treinos|min(?=\b)/)||[''])[0];if(!l.length)return '';
+const semanais=()=>{const l=listaMis(),a=l.filter(m=>!m.ok).sort((x,y)=>y.f/y.meta-x.f/x.meta)[0],n=x=>br(Math.floor(x)),un=m=>(String(m.desc).match(/dias|recordes|treinos|séries|cardios|grupos|tipos|km|min(?=\b)/)||[''])[0];if(!l.length)return '';
   return `<details class="card msm"><summary>${a?`<span class="ln"><span>${a.nome}: ${n(a.f)} de ${n(a.meta)} ${un(a)}</span><span class="xp">+${a.xp-(a.ganho||0)} XP</span></span>${barra(a.f,a.meta)}`:'<span class="ln">Missões da semana cumpridas</span>'}<span class="lk">${l.length>1?'Ver as '+l.length+' missões da semana':'Ver a missão da semana'}</span></summary><div>${l.map(m=>`<div class="mis ${m.ok?'ok':''}"><div class="row"><span><b>${m.nome}</b><br><span class="mut">${m.desc}${m.ok?'':', '+n(m.f)+' de '+n(m.meta)}</span></span><span class="${m.ok?'mut':'xp'}">${m.ok?'recebido':'+'+(m.xp-(m.ganho||0))+' XP'}</span></div>${barra(m.f,m.meta)}</div>`).join('')}${typeof seqHTML=='function'?seqHTML():''}<button class="txt" style="padding-left:0" data-a="rel">Ver relatório das últimas semanas</button></div></details>`};
 const maxXP=t=>{const s=t.ex.reduce((a,e)=>a+Math.min(e.s,e.w||0)*XP.aquec+Math.max(0,e.s-(e.w||0))*XP.serie,0),n=t.ex.reduce((a,e)=>a+ +e.s,0);return nova(Date.now())?Math.min(s,JG.dia)+(n>=JG.min?XP.completo:0):s+XP.completo};
 /* na tela, as anilhas usam tons mais claros que os gravados na ficha, para não sumirem no cartão */
@@ -1298,7 +1437,13 @@ home(){const l=treinos(),a=ativa(),p=proximo(),h=deHoje(),feito=h&&feitas().find
   else{const sem=!l.some(t=>t.dias?.length);f=balao(h||sem?'dia':'folga',hojeS());
     m=`<p class="aba">${h?hoje:sem?z('Próxima missão','Próximo contrato'):'Dia de descanso, sem perda de XP. Próximo treino'}</p><h1>${esc(p.nome)}</h1><p class="mut">${h?'':frase(p)}${resumoT(p)}</p>${exsHTML(p,6)}<button class="big ${h||sem?'pri':''}" data-a="comecar" data-v="${p.id}">Começar treino</button>`}
   return `<div class="ini"><header class="marca fx">${z(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 12V8M9 8h6"/></svg>`,logo)}<span class="g">${nome()}</span><button class="eu" data-a="tab" data-v="perfil" aria-label="Nível ${J.L}, rank ${rank(J.L)}. Abrir perfil">${emblema(rank(J.L))}Nv ${J.L}</button><button class="ic cfgb" data-a="config" aria-label="Configurações">${GEAR}</button></header>
-  ${l.length||feitas().length?semanaHTML():''}<section class="sis">${m}</section>${a?'':lembraPost()}${f}${typeof leveHTML=='function'?leveHTML():''}${status()}${semanais()}${l.length?lista(l):''}</div>`},
+  ${l.length||feitas().length?semanaHTML():''}<section class="sis">${m}</section>${a?'':lembraPost()}${f}${typeof leveHTML=='function'?leveHTML():''}${status()}${a?'':misNova()}${semanais()}${l.length||J.n||J.cMin?misCard():''}${l.length?lista(l):''}</div>`},
+missoes(){const J=jogo(),t=ui.ms||'n',cab=(a,b,c)=>`<p class="mut" style="margin-bottom:12px"><b style="color:var(--ink)">${a} de ${b}</b> ${c}</p>`,h=faseHoje(J),tot=k=>[...J.ms].filter(m=>m[0]==k).length;
+  return `<div class="row" style="padding:12px 0"><button class="ic" data-a="voltaP" aria-label="Voltar">${ico('volta')}</button><h2 class="g" id="mist" tabindex="-1">Missões</h2><span class="xp">+${mil(J.xm)} XP</span></div>
+  <div class="seg" role="group" aria-label="Tipo de missão">${[['n','Nível'],['t','Trilhas'],['u','Ultra']].map(([k,n])=>`<button data-a="mis" data-v="${k}" aria-pressed="${k==t}">${n}</button>`).join('')}</div>`+
+  (t=='n'?cab(tot('f'),FASES.length*3,'missões cumpridas. Cada fase abre em um nível.')+`<div class="stack">${FASES.map((f,i)=>{const ab=J.L>=f[0],n=faseN(J,i);return `<details class="card mais ${ab?'':'fec'}" ${i==h?'open':''}><summary><span class="g"><b class="${n==3?'gold':''}">${i+1}. ${z(...f[2])}</b><small>${n==3?'Completa':ab?n+' de 3':'Abre no nível '+f[0]}</small></span>${ico('baixo')}</summary>${f.slice(3).map(p=>misL(p,f[1],J,ab)).join('')}${ab?'':'<p class="mut">O que você já fez conta quando a fase abrir.</p>'}</details>`}).join('')}</div>`
+  :t=='t'?cab(tot('t'),TRILHAS.length*5,'paradas alcançadas. Todo cardio registrado conta.')+`<div class="stack">${TRILHAS.map((q,i)=>`<section class="card">${trilhaHTML(q,i,J)}</section>`).join('')}</div>`
+  :cab(tot('u'),ULTRAS.length,'ultra missões cumpridas. São para meses de treino, sem prazo.')+`<div class="stack">${ULTRAS.map(u=>ultraHTML(u,J)).join('')}</div>`)+'<p class="mut" style="margin-top:14px">Esse XP vale para o nível e o XP total, não para o ranking da semana.</p>'},
 sessao(){const s=items[ui.sid];if(!s||s.x||s.fim){ui.v='';return V.home()}const e=s.ex[s.i],h=hist(e.n),um=base(e.n,e.r)[0],pr=par(e.n),px=proxI(s,s.i),ult=px<0,vez=e.sets.findIndex(q=>!q.ok),a=aj(e.n);
   return `<div class="tr"><header class="trh"><button class="ic" data-a="sair" aria-label="Voltar para o início">${ico('volta')}</button><p class="g"><b>${esc(s.nome)}</b><span class="mut"><span id="dura"></span>, <b class="xp">${xpSeries(s)} XP</b></span></p><button class="txt" data-a="fim">Encerrar</button></header>
   <div class="bar" style="--c:${esc(tom(s.cor))}">${s.ex.map((x,i)=>{const k=x.sets.filter(q=>q.ok).length,n=x.sets.length;return `<button data-a="ir" data-v="${i}" class="${i==s.i?'cur ':''}" style="--p:${k/n*100}%;--n:${n}" ${i==s.i?'aria-current="step"':''} aria-label="${esc(x.n)}, ${k} de ${n} séries"></button>`}).join('')}</div>
@@ -1316,11 +1461,11 @@ fim(){const s=items[ui.sid],x=s&&jogo().S[s.id];if(!x){ui.v='';return V.home()}c
   return `<div class="fimt ${F.cheia?'raio':''}"><section class="topo">${emblema(rank(J.L),undefined,undefined,esc(F.sel||J.L))}<h1>${F.tit||(cheio?z('Missão cumprida','Contrato cumprido, com estilo'):'Treino registrado')}</h1><p class="xp1">+${mil(sess+sm)} XP</p></section>${barraFim(s)}
   <div class="tres">${[[Math.max(1,Math.round((s.fim-s.ini)/6e4))+' min','de treino'],[ok,ok==1?'série':'séries'],[mil(Math.round(vol))+' kg','levantados']].map(q=>`<p><b>${q[0]}</b>${q[1]}</p>`).join('')}</div>
   ${x.recs.length?`<section class="card alto rec1"><p class="aba">${x.recs.length>1?'Recordes de hoje':'Recorde de hoje'}</p>${x.recs.map(q=>`<div><span>${esc(q.n)}</span><b>${q.a?br(q.a)+' → ':''}${br(q.kg)} kg</b></div>`).join('')}</section>`:''}
-  ${(g.tit||[]).filter(t=>!String(F.tit).includes(t)).map(t=>`<div class="card"><span class="mut">Novo título</span><h2 class="gold">${t}</h2></div>`).join('')}${balao(kFim(s),s.id)}
+  ${(g.tit||[]).filter(t=>!String(F.tit).includes(t)).map(t=>`<div class="card"><span class="mut">Novo título</span><h2 class="gold">${t}</h2></div>`).join('')}${g.ms?.length?`<section class="card"><h2>${g.ms.length==1?'Missão cumprida':'Missões cumpridas'}</h2>${g.ms.map(misInfo).map(m=>`<div class="hrow"><span>${m.nome}</span><span class="xp">+${mil(m.xp)}</span></div>`).join('')}</section>`:''}${balao(kFim(s),s.id)}
   ${mudouFicha(s)?`<div class="card stack"><h2>Você mudou o treino hoje</h2><p class="mut">Quer que ${esc(s.nome)} fique assim nos próximos?</p><button data-a="usaFicha" data-v="${s.id}">Usar assim nos próximos</button></div>`:''}
   <div class="stack" style="gap:8px">${fimPost(s.id)}<button class="big ${fimPri(s.id)?'':'pri'}" data-a="tab" data-v="treino">Voltar ao início</button>${cheio?'':`<button class="big" data-a="reabrir" data-v="${s.id}">Reabrir treino</button>`}<button class="txt" data-a="compartilhar" data-v="${s.id}">Compartilhar treino</button></div>
   ${sobe.length?`<div class="card"><h2>Prontos para subir a carga</h2><p class="mut">Você bateu a meta em todas as séries. O app sugere a nova carga no próximo treino.</p>${sobe.map(e=>`<p style="margin-top:8px">${esc(e.n)}</p>`).join('')}</div>`:''}
-  <div class="card conta" style="--de:${de}%"><div class="row" style="justify-content:space-between"><b>Nível ${J.L}</b><span class="mut">${mil(J.at)} de ${mil(J.de)} XP</span></div>${barra(J.at,J.de)}${[['Séries feitas',x.ser],['Treino completo',x.comp],[x.recs.length==1?'Recorde de carga':'Recordes de carga',x.recs.length*XP.recorde],[g.chefe?'Missões e chefe do mês':'Missões da semana',sm]].filter(q=>q[1]).map(q=>`<div class="hrow"><span>${q[0]}</span><span class="xp">+${q[1]}</span></div>`).join('')}</div></div>`},
+  <div class="card conta" style="--de:${de}%"><div class="row" style="justify-content:space-between"><b>Nível ${J.L}</b><span class="mut">${mil(J.at)} de ${mil(J.de)} XP</span></div>${barra(J.at,J.de)}${[['Séries feitas',x.ser],['Treino completo',x.comp],[x.recs.length==1?'Recorde de carga':'Recordes de carga',x.recs.length*XP.recorde],[g.chefe?'Missões e chefe do mês':g.ms?.length?'Missões':'Missões da semana',sm]].filter(q=>q[1]).map(q=>`<div class="hrow"><span>${q[0]}</span><span class="xp">+${q[1]}</span></div>`).join('')}</div></div>`},
 cor(){const s=items[ui.cs];if(!s||s.x){ui.hv='';return V.hist()}
   const lin=(e,i,q,j)=>`<div class="row lcor" style="margin-top:8px;align-items:flex-end"><b style="flex:none;width:18px;line-height:48px">${j+1}</b>
   ${[['kg',par(e.n)?'kg A':'kg'],...(par(e.n)?[['kg2','kg B']]:[]),['reps',tempoEx(e.n,e.r)?'seg':'reps']].map(([c,t])=>`<label class="g" style="${q.ok?'':'opacity:.75'}">${t}<input id="co${i}_${j}_${c}" data-i="cor" data-e="${i}" data-j="${j}" data-c="${c}" inputmode="${c=='reps'?'numeric':'decimal'}" autocomplete="off" value="${c=='reps'?esc(q.reps??''):br(q[c])}" aria-label="${esc(e.n)}, série ${j+1}, ${t}"></label>`).join('')}
@@ -1338,14 +1483,14 @@ rel(){const R=relatorio(),{h,v}=R,vazio=!h.n&&!h.cs.length,mx=Math.max(1,...h.se
   <div class="card"><h2>Dias de treino por semana</h2><div class="sem" style="grid-template-columns:repeat(${R.n},minmax(0,1fr));gap:4px">${h.sem.map((w,i)=>`<div class="${i==R.n-1?'on':''}"><b>${w.n}</b><i style="height:${w.n/mx*65}%"></i>${R.n>8&&i%2?'&nbsp;':`<span style="white-space:nowrap">${new Date(w.t).getDate()}/${new Date(w.t).getMonth()+1}</span>`}</div>`).join('')}</div><p class="mut" style="margin-top:8px">Cada barra são 7 dias a partir da data.</p></div>
   ${R.gs.length?`<div class="card"><h2>Séries por grupo</h2>${R.gs.map(g=>`<div class="mis"><div class="row"><span>${g[0]}</span><b>${g[1]}</b></div>${barra(g[1],R.gs[0][1])}</div>`).join('')}<p class="mut">Sem contar aquecimento.</p></div>`:''}
   ${ev('Cargas que subiram',h.sobe,'gold')}${ev('Cargas iguais',h.igual,'')}${ev('Cargas que caíram',h.cai,'')}${h.sobe.length+h.igual.length+h.cai.length?'<p class="mut">Compara a maior carga do primeiro e do último treino do período.</p>':'<p class="mut">A evolução das cargas aparece quando você repetir um exercício dentro do período.</p>'}</div>`)},
-perfil(){if(ui.pv=='cfg')return V.config();if(ui.pv=='priv')return V.privacidade();if(ui.pv=='rank'&&N.on)return V.ranking();
+perfil(){if(ui.pv=='cfg')return V.config();if(ui.pv=='priv')return V.privacidade();if(ui.pv=='mis')return V.missoes();if(ui.pv=='rank'&&N.on)return V.ranking();
   const J=jogo(),c=cfg(),F=feitas(),G=MUSG.map(g=>g[0]).filter(n=>n!='Core'||J.gr.Core).concat('Fôlego'),v=G.map(n=>10+(n=='Fôlego'?Math.floor(J.cMin/30):Math.floor((J.gr[n]||0)/10))),mx=Math.max(...v);
   const P=(i,k)=>{const a=-Math.PI/2+i*2*Math.PI/G.length;return[173+Math.cos(a)*k,99+Math.sin(a)*k]},pol=f=>G.map((_,i)=>P(i,f(i)).map(n=>n.toFixed(1)).join()).join(' '),forte1=v.indexOf(mx);
   const vol=F.reduce((a,s)=>a+s.ex.reduce((b,e)=>b+e.sets.reduce((d,q)=>d+(q.ok?volQ(e.n,q):0),0),0),0),ser=F.reduce((a,s)=>a+s.ex.reduce((b,e)=>b+e.sets.filter(q=>q.ok).length,0),0),hs=(F.reduce((a,s)=>a+s.fim-s.ini,0)/6e4+J.cMin)/60;
-  const pri=Math.min(F.at(-1)?.ini??Infinity,cardios().at(-1)?.ini??Infinity),ga=ganhos(J),tem=new Set(ga),falta=TIT.filter(t=>!tem.has(t)).sort((a,b)=>(J[b[2]]||0)/b[3]-(J[a[2]]||0)/a[3]),px=falta[0],kt=x=>px[2]=='maxV'?Math.floor(x/100)/10:Math.floor(x);
+  const pri=Math.min(F.at(-1)?.ini??Infinity,cardios().at(-1)?.ini??Infinity),ga=ganhos(J),tem=new Set(ga),falta=TIT.filter(t=>!tem.has(t)&&!t[6]).sort((a,b)=>(J[b[2]]||0)/b[3]-(J[a[2]]||0)/a[3]),px=falta[0],kt=x=>px[2]=='maxV'||px[2]=='vt'?Math.floor(x/100)/10:Math.floor(x);
   const rec=new Map();for(const s of F)for(const e of s.ex)for(const m of maiores(e))if(m.kg&&(!rec.has(m.k)||m.kg>=rec.get(m.k)[1]))rec.set(m.k,[m.n,m.kg,s.ini]);
   const top=[...rec.values()].sort((a,b)=>b[1]-a[1]).slice(0,5),rp=RANKS.find(r=>r[1]>J.L),seq=seqHTML(),chefes=medalhas().slice(-4).reverse(),r=rank(J.L);
-  const tit=t=>{const o=tem.has(t),v=Math.min(t[3],J[t[2]]||0);return `<div class="tit ${o?'':'off'}">${o?medalha(t[5]):`<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M60 3l54 31v62l-54 31L6 96V34z" fill="none" stroke="var(--steel)" stroke-width="8"/></svg>`}<span class="g"><b class="${o?'gold':''}">${t[0]}</b><br><span class="mut">${t[1]}</span>${o?'':`<span class="tp">${barra(v,t[3])}<small>${br(Math.floor(v*10)/10)} de ${mil(t[3])}</small></span>`}</span></div>`};
+  const tit=t=>{const o=tem.has(t),sec=!o&&t[6],v=Math.min(t[3],J[t[2]]||0);return `<div class="tit ${o?'':'off'}">${o?medalha(t[5]):`<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M60 3l54 31v62l-54 31L6 96V34z" fill="none" stroke="var(--steel)" stroke-width="8"/></svg>`}<span class="g"><b class="${o?'gold':''}">${sec?'Conquista secreta':t[0]}</b><br><span class="mut">${sec||t[1]}</span>${o||sec?'':`<span class="tp">${barra(v,t[3])}<small>${misV(t[2],v)} de ${misV(t[2],t[3])}</small></span>`}</span></div>`};
   const dob=(t,x,h)=>`<details class="card mais"><summary><h2 class="g">${t}</h2>${x?`<span class="mut">${x}</span>`:''}${ico('baixo')}</summary>${h}</details>`,hr=(a,b,c='')=>`<div class="hrow"><span>${a}</span><span class="${c}">${b}</span></div>`;
   return `<div class="row" style="padding-top:8px"><h2 class="g">Perfil</h2><button class="ic cfgb" style="margin-right:-12px" data-a="config" aria-label="Configurações">${GEAR}</button></div><div class="pfg">
   <section class="pf"><button class="foto" data-a="foto" aria-label="${foto()?'Trocar foto':'Colocar foto'}">${foto()?`<img src="${foto()}" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>`}<span class="fotoe">${emblema(r)}</span></button>
@@ -1355,8 +1500,9 @@ perfil(){if(ui.pv=='cfg')return V.config();if(ui.pv=='priv')return V.privacidade
   <section><div class="cab"><h2>Conquistas</h2><span class="ab" style="font-weight:700;color:var(--acc)">${ga.length} de ${TIT.length}</span></div><div class="meds">${ga.slice(px?-3:-4).map(t=>`<span>${medalha(t[5])}${t[0]}</span>`).join('')}${px?`<span>${anel(kt(Math.min(px[3],J[px[2]]||0)),kt(px[3]))}Próxima: ${FALTAT[px[2]](px[3])}</span>`:''}</div>${chefes.length?`<p class="mut" style="margin:12px 0 8px">Chefes vencidos</p><div class="meds">${chefes.map(m=>`<span>${medalha(new Date(iniMes(m.m)).toLocaleDateString('pt-BR',{month:'short'}).replace('.','').toUpperCase(),z(['#b8a8ff','#e3dcff','#6a4bff','#1d1240','#fff'],['#e4e6ea','#fff','#8b8f99','#38181b','#0b0203']))}<span class="sr">${m.mes}: </span>${m.nome}</span>`).join('')}</div>`:''}</section>
   <section class="card"><h2>Atributos</h2><svg class="radar" viewBox="0 0 346 196" role="img" aria-label="Atributos: ${G.map((n,i)=>n+' '+v[i]).join(', ')}">${[66,44,22].map(k=>`<polygon points="${pol(()=>k)}" fill="none" stroke="var(--steel)" stroke-opacity=".7"/>`).join('')}<polygon points="${pol(i=>v[i]/Math.max(mx,15)*66)}" fill="${z('var(--xp)','var(--gold)')}" fill-opacity=".3" stroke="${z('var(--xp)','var(--gold)')}" stroke-width="3" stroke-linejoin="round"/>${G.map((n,i)=>{const [x,y]=P(i,78);return `<text x="${x.toFixed(1)}" y="${(y+(y<30?-2:y>165?12:5)).toFixed(1)}" text-anchor="${x<168?'end':x>178?'start':'middle'}">${n} <tspan>${v[i]}</tspan></text>`}).join('')}</svg>${mx>10?`<p class="mut">Mais forte em <b style="color:var(--ink)">${G[forte1]}</b>, no caminho de ${HEROI[G[forte1]]}.</p>`:'<p class="mut">Cada treino aumenta os músculos que você usou.</p>'}</section>
   <section class="card"><h2>${J.chefe.ativo?'Chefe do mês e sequência':'Sequência'}</h2>${seq||'<p class="mut">Cumpra seu plano nesta semana para começar uma sequência.</p>'}</section>
+  <button class="lnk" data-a="mis" data-v="n"><svg class="ico our" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg><span class="g">Missões<small>${J.ms.size} de ${FASES.length*3+TRILHAS.length*5+ULTRAS.length} cumpridas: nível, trilhas e ultra</small></span>${ico('ir')}</button>
   ${N.on?`<button class="lnk" data-a="ranking"><svg class="ico our" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v4M8 20h8"/></svg><span class="g">Ranking da semana${c.rk?'':'<small>Compare seu XP com o de outras pessoas</small>'}</span>${ico('ir')}</button>`:''}
-  <div class="stack">${dob('Todas as conquistas',`${ga.length} de ${TIT.length}`,TIT.map(tit).join(''))}
+  <div class="stack">${dob('Todas as conquistas',`${ga.length} de ${TIT.length}`,[...GTIT.map(([n,c])=>[n,TIT.filter(t=>!t[6]&&c.includes(t[2]))]),['Secretas',TIT.filter(t=>t[6])]].map(([n,l])=>`<h3 class="rkh">${n}, ${l.filter(t=>tem.has(t)).length} de ${l.length}</h3>${l.map(tit).join('')}`).join(''))}
   ${dob('Como ganhar XP','',comoXP().map(q=>hr(q[0],'+'+q[1],'xp')).join('')+'<p class="mut" style="margin-top:8px">Dia de descanso não tira XP. Nos atributos, cada 10 séries em um músculo ou 30 min de cardio valem 1 ponto.</p>')}
   ${dob('Ranks',r,RANKS.map(q=>{const on=q[0]==r,ja=J.L>=q[1];return `<div class="rkl ${on?'on':''} ${ja?'':'off'}">${emblema(q[0])}<span><b>${RN[q[0]][0]}</b><span class="mut">${RN[q[0]][1]}</span></span><span class="${on?'xp':'mut'}">${on?'você':'nv '+q[1]}</span></div>`}).join(''))}
   ${top.length?dob('Maiores cargas','',top.map(q=>hr(`${esc(q[0])}<br><span class="mut">${dt(q[2])}</span>`,br(q[1])+' kg','gold')).join('')):''}
@@ -1407,7 +1553,7 @@ cardio(){const f=ui.cd,l=ui.cl,cs=cardios(),J=jogo(),h=seg(Date.now()),sm=cs.fil
   <div><p class="mut" style="margin-bottom:4px">Esforço</p><div class="tip">${['Leve','Moderado','Forte'].map(x=>`<button data-a="esf" data-v="${x}" aria-pressed="${x==f.esf}">${x}</button>`).join('')}</div></div><p id="rit" class="xp">${ritmoForm()}</p><button class="big pri" data-a="cSalva">Salvar</button>${f.cl?'<button class="big" data-a="clC">Continuar contando</button>':''}<button class="txt" data-a="cCanc">Cancelar</button>`;
   else m=`<h2>Novo cardio</h2>${tipos(ui.ct||'Corrida')}<button class="big pri" data-a="clI">Começar agora</button><button class="big" style="background:var(--bg);border:1px solid var(--acc)" data-a="cNovo">Já fiz, só registrar</button><p class="mut">${XP.min} XP por minuto, até ${XP.teto} min por dia.</p>`;
   const W=Array.from({length:8},(_,i)=>{const d=new Date(h);d.setDate(d.getDate()-7*(7-i));const t=d.getTime();return{t,m:Math.round(J.sem[t]?.c||0)}}),mx=Math.max(...W.map(w=>w.m),1),cor=cs.filter(c=>c.tipo=='Corrida'&&c.km>=1),rap=cor.length&&cor.reduce((a,c)=>c.seg/c.km<a.seg/a.km?c:a),lg=cor.length&&cor.reduce((a,c)=>c.km>a.km?c:a);
-  return `<h1 style="padding:22px 0 16px">Cardio</h1>${fimCardio()||`<section class="sis stack">${m}</section>`}<div class="stats"><div><b>${Math.round(mn)} min</b><span class="mut">na semana</span></div><div><b>${br(Math.round(km*100)/100)} km</b><span class="mut">na semana</span></div><div><b>${sm.length}</b><span class="mut">${sm.length==1?'sessão':'sessões'}</span></div></div>`+
+  return `<h1 style="padding:22px 0 16px">Cardio</h1>${fimCardio()||`<section class="sis stack">${m}</section>`}<div class="stats"><div><b>${Math.round(mn)} min</b><span class="mut">na semana</span></div><div><b>${br(Math.round(km*100)/100)} km</b><span class="mut">na semana</span></div><div><b>${sm.length}</b><span class="mut">${sm.length==1?'sessão':'sessões'}</span></div></div>${l||f?'':trilhaCard()}`+
   (cs.length?`<div class="card"><h2>Minutos por semana</h2><div class="sem">${W.map((w,i)=>`<div class="${i==7?'on':''}"><b>${w.m||''}</b><i style="height:${w.m/mx*65}%"></i>${new Date(w.t).getDate()}/${new Date(w.t).getMonth()+1}</div>`).join('')}</div></div>${rap?`<div class="card" style="margin-top:12px"><h2>Melhores na corrida</h2><div class="hrow"><span>Maior distância</span><span class="gold">${br(lg.km)} km</span></div><div class="hrow"><span>Melhor ritmo (1 km ou mais)</span><span class="gold">${ritmo(rap)}</span></div></div>`:''}<div class="sec"><h2>Histórico de cardio</h2></div><div class="stack">${cs.slice(0,ui.lim||30).map(c=>{const x=J.R[c.id];return `<details class="card"><summary><span class="g"><b>${esc(c.tipo)}</b><br><span class="mut">${dtl(c.ini)}</span></span><span style="text-align:right;flex:none"><b>${c.km?br(c.km)+' km':mmss(c.seg)}</b><br><span class="xp">+${x.xp} XP</span></span></summary><div class="hrow"><span>Tempo</span><span>${mmss(c.seg)}</span></div>${c.km?`<div class="hrow"><span>${VEL.includes(c.tipo)?'Velocidade':'Ritmo'}</span><span>${ritmo(c)}</span></div>`:''}${c.esf?`<div class="hrow"><span>Esforço</span><span>${esc(c.esf)}</span></div>`:''}${x.rc?'<p class="gold">Sua maior distância até então</p>':''}<div class="row" style="justify-content:space-between"><button class="txt" data-a="cEdit" data-v="${c.id}">Editar</button><button class="txt" data-a="cApaga" data-v="${c.id}">Apagar</button></div></details>`}).join('')}${cs.length>(ui.lim||30)?'<button data-a="lim">Ver mais antigos</button>':''}</div>`:'')},
 tempo(){const t=ui.som=='timer',ini=!T.run&&T.left==T.dur;const c=cfg();
   const dial=(p,h)=>`<div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--lin2)" stroke-width="12"/><circle id="${p?'arc':''}" cx="100" cy="100" r="80" fill="none" stroke="var(--acc)" stroke-width="12" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 100 100)"/></svg><div class="hub">${h}</div></div>`;
@@ -1552,7 +1698,8 @@ const recsHTML=()=>{const l=recsDe();return `<section class="card"><div class="c
 const medalha=(tx,c=z(['#ffcf5c','#ffe9b0','#b9841c','#1d1240','#fff'],['#ffd23f','#ffe88a','#c98a00','#8e0e15','#0b0203']))=>`<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M60 3l54 31v62l-54 31L6 96V34z" fill="${c[0]}"/><path d="M60 3l54 31-54 31L6 34z" fill="${c[1]}"/><path d="M60 65l54-31v62l-54 31z" fill="${c[2]}"/><path d="M60 18l41 24v46l-41 24-41-24V42z" fill="${c[3]}" stroke="${c[4]}" stroke-width="2"/><text x="60" y="${tx.length>3?74:77}" text-anchor="middle" font-size="${[34,34,34,26][tx.length-1]||22}" font-weight="700" font-family="Chakra Petch,sans-serif" fill="#fff">${tx}</text></svg>`;
 const anel=(v,m)=>{const t=v+'/'+m;return `<svg viewBox="0 0 64 69" aria-hidden="true"><circle cx="32" cy="34" r="27" fill="none" stroke="var(--card)" stroke-width="6"/>${v?`<circle cx="32" cy="34" r="27" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="${v/m*100} 100" transform="rotate(-90 32 34)"/>`:''}<text x="32" y="39.500" text-anchor="middle" font-size="${t.length>5?12.5:16}" font-weight="800" fill="var(--ink)">${t}</text></svg>`};
 /* o que falta para o próximo título, em poucas palavras */
-const FALTAT={n:m=>plTr(m),cMin:()=>'1 cardio',cheio:()=>'1 treino completo',rec:m=>plur(m,'recorde','recordes'),maxF:m=>m+' semanas seguidas',cMax:m=>m+' km em um cardio',maxV:m=>br(m/1e3)+' t em um treino',maxK:m=>m+' kg em um exercício',cKm:m=>m+' km de cardio'};
+const FALTAT={n:m=>plTr(m),cMin:()=>'1 cardio',cheio:()=>'1 treino completo',rec:m=>plur(m,'recorde','recordes'),maxF:m=>m+' semanas seguidas',cMax:m=>m+' km em um cardio',maxV:m=>br(m/1e3)+' t em um treino',maxK:m=>m+' kg em um exercício',cKm:m=>m+' km de cardio',st:m=>mil(m)+' séries',tec:m=>m+' séries com técnica',manha:m=>m+' treinos cedo',noite:m=>m+' treinos à noite',vt:m=>mil(m/1e3)+' t no total',exs:m=>m+' exercícios',evo:()=>'50% a mais de carga',tipos:m=>m+' tipos de cardio',duplo:m=>m+' dias com treino e cardio',
+  nTr:m=>plur(m,'trilha','trilhas'),perf:()=>'1 semana perfeita',nch:m=>plur(m,'chefe vencido','chefes vencidos'),nFa:m=>m+' fases',nUl:m=>plur(m,'ultra missão','ultra missões')};
 /* relatório: janela de n semanas até hoje, comparada com as n anteriores */
 const PER=[2,4,8,12];
 function dados(n,fimD){const ini=new Date(fimD);ini.setDate(ini.getDate()-7*n);const a=ini.getTime(),b=fimD,J=jogo(),dentro=x=>x.ini>=a&&x.ini<b,ss=feitas().filter(dentro).reverse(),cs=cardios().filter(dentro).reverse();
@@ -1788,7 +1935,7 @@ function kDia(t){if(!dp()||Math.random()<.5)return 'dia';const n=nk(t.nome).matc
 /* missões da semana já cumpridas */
 const missoes=()=>missoesHoje().filter(m=>m.ok);
 /* fala da tela final */
-function kFim(s){const g=ui.ganho||{},L=jogo().L,t=festa(g).tipo;if(t=='rank')return !dp()?'rank'+rank(L):s.ini%2?'rank':'rank'+rank(L)+'d';if(dp()&&(t=='titulo'||t=='chefe'))return t;
+function kFim(s){const g=ui.ganho||{},L=jogo().L,t=festa(g).tipo;if(t=='rank')return !dp()?'rank'+rank(L):s.ini%2?'rank':'rank'+rank(L)+'d';if(dp()&&(t=='titulo'||t=='ultra'))return 'titulo';if(dp()&&t=='chefe')return t;
   if(g.nv&&L>g.nv)return 'nivel';if(dp()&&g.fala)return g.fala;const falta=s.ex.flatMap(e=>e.sets).filter(q=>!q.ok).length;return !falta?'cheio':dp()&&falta==3&&s.ini%2?'parcial3':'parcial'}
 /* fala de abertura: o navegador só libera som depois do primeiro toque */
 function kAbre(){const a=ativa(),u=feitas()[0],h=new Date().getHours(),d=deHoje();if(a&&dia0(a.ini)<dia0(Date.now()))return 'aberto';if(u&&!pausado()&&dia0(Date.now())-dia0(u.ini)>=4*864e5)return 'sumiu';const ft=faltou();if(ft&&Math.random()<.6)return ft==1&&Math.random()<.4?'faltouOntem':'faltou';if(h<5)return 'madruga';if(h<8)return 'manha';if(Math.random()<.5){if(d&&feitas().some(s=>s.tid==d.id&&dia0(s.ini)==dia0(Date.now())))return 'feito';if(!d&&treinos().some(t=>t.dias?.length))return 'folga'}return 'abre'}
@@ -2048,7 +2195,7 @@ const SEMPESO=/abdom|prancha|flexao (?!de perna|de joelho|plantar)|flexao$|barra
 const temSerie=s=>s.ex.some(e=>e.sets.some(q=>q.ok));
 /* s.pl guarda o plano que valia neste treino */
 function encerra(s){const a=jogo(),ta=titIds(a),ma=missoes().map(m=>m.id);s.fim=fimT(s);delete s.re;s.pl??=planoHoje();put(s);const d=jogo(),t=ganhos(d).filter(t=>!ta.includes(t[4])),m=missoes().filter(m=>!ma.includes(m.id));
-  ui.ganho={xp:d.xp-a.xp,nv:a.L,tit:t.map(t=>t[0]),tid:t.map(t=>t[4]),mis:m.map(m=>m.id),fala:m.find(m=>m.fala)?.fala||'',chefe:d.chefes.find(c=>!a.chefes.includes(c))||0};if(T.rest)zerar()}
+  ui.ganho={xp:d.xp-a.xp,nv:a.L,tit:t.map(t=>t[0]),tid:t.map(t=>t[4]),mis:m.map(m=>m.id),fala:m.find(m=>m.fala)?.fala||'',ms:novasMs(a,d),chefe:d.chefes.find(c=>!a.chefes.includes(c))||0};if(T.rest)zerar()}
 function descarta(s){s.x=1;put(s);zoa('descarta');if(T.rest)zerar();toast('Treino descartado',()=>{delete s.x;put(s);render()})}
 function terminar(){const s=items[ui.sid],ok=s.ex.flatMap(e=>e.sets).filter(q=>q.ok).length,f=s.ex.flatMap(e=>e.sets).length-ok;const go=()=>{encerra(s);ui.v='fim';render(1);falar(falaFim(s))},desc=()=>{descarta(s);ui.v='';render(1)};
   if(!ok)return pergunta('Nenhuma série marcada','Marque as séries que você fez para elas entrarem no histórico.',[['Voltar ao treino'],['Descartar este treino',desc]]);
@@ -2244,8 +2391,8 @@ cNovo(){ui.cd={tipo:ui.ct||'Corrida',min:'',seg:'',km:'',data:iso(Date.now()),es
 cEdit(v){const c=items[v];ui.cd={id:c.id,tipo:c.tipo,min:String(Math.floor(c.seg/60)),seg:String(c.seg%60).padStart(2,'0'),km:br(c.km),data:iso(c.ini),ini:c.ini,esf:c.esf||''};render(1)},
 cSalva(){const f=ui.cd,g=segForm();if(!g)return toast('Coloque o tempo do cardio.');const hj=iso(Date.now());if(!/^\d{4}-\d\d-\d\d$/.test(f.data)||f.data>hj)return toast('Confira o dia do cardio.');
   const alto=cardioAlto(f,g,num(f.km)||0);if(alto&&f.conf!=alto)return pergunta(alto+' está certo?','É um número bem alto para um cardio.',[['Está certo',()=>{f.conf=alto;A.cSalva()}],['Corrigir',()=>$(g>18e3?'cm':'ck')?.focus()]]);
-  const ini=f.ini&&iso(f.ini)==f.data?f.ini:f.data==hj?Date.now():new Date(f.data+'T12:00').getTime(),a=jogo(),ta=titulos(a),ma=missoes(),id=f.id||uid('r');put({...(items[id]||{}),id,k:'r',tipo:f.tipo,seg:g,km:num(f.km)||null,esf:f.esf,ini});ui.cd=null;ui.cf=f.id?'':id;const d=jogo(),nt=titulos(d).filter(t=>!ta.includes(t));render(1);
-  const mc=missoes().filter(i=>!ma.includes(i)),km=num(f.km)||0,kc=!dp()?'cardio':d.R[id].rc?'cardioLonge':mc.length?'missao'+mc[0]:km>=4.5&&km<=5.5?'cardio5km':'cardio',fc=fala(kc,id);if(!f.id)falar(fc);toast(f.id?'Cardio atualizado':'+'+mil(d.xp-a.xp)+' XP'+(d.L>a.L?'. Você subiu para o nível '+d.L:'')+(nt.length?'. Novo título: '+nt.join(', '):'')+(fc?'. '+fc:''))},
+  const ini=f.ini&&iso(f.ini)==f.data?f.ini:f.data==hj?Date.now():new Date(f.data+'T12:00').getTime(),a=jogo(),ta=titulos(a),ma=missoes().map(m=>m.id),id=f.id||uid('r');put({...(items[id]||{}),id,k:'r',tipo:f.tipo,seg:g,km:num(f.km)||null,esf:f.esf,ini});ui.cd=null;ui.cf=f.id?'':id;const d=jogo(),nt=titulos(d).filter(t=>!ta.includes(t));render(1);
+  const mc=missoes().filter(m=>!ma.includes(m.id)&&m.fala),nm=novasMs(a,d).map(misInfo).map(m=>m.nome),km=num(f.km)||0,kc=!dp()?'cardio':d.R[id].rc?'cardioLonge':mc.length?mc[0].fala:km>=4.5&&km<=5.5?'cardio5km':'cardio',fc=fala(kc,id);if(!f.id)falar(fc);toast(f.id?'Cardio atualizado':'+'+mil(d.xp-a.xp)+' XP'+(d.L>a.L?'. Você subiu para o nível '+d.L:'')+(nm.length?(nm.length==1?'. Missão cumprida: ':'. Missões cumpridas: ')+nm.slice(0,2).join(', ')+(nm.length>2?' e mais '+(nm.length-2):''):'')+(nt.length?'. Novo título: '+nt.slice(0,2).join(', ')+(nt.length>2?' e mais '+(nt.length-2):''):'')+(fc?'. '+fc:''))},
 cApaga(v){const c=items[v];c.x=1;put(c);render();toast('Cardio apagado',()=>{delete c.x;put(c);render()})},
 atualiza(){procuraAt(1)},
 modoL(v){if(L.indo)return;L.modo=v;L.senha='';L.ver=0;L.erro=L.aviso='';render(1);if(v=='esqueci')$('lemail').focus()},verSenha(){L.ver=!L.ver;const c=$('lsenha'),b=document.querySelector('[data-a=verSenha]');c.type=L.ver?'text':'password';b.textContent=L.ver?'Ocultar':'Mostrar';b.setAttribute('aria-pressed',!!L.ver)},
@@ -2311,7 +2458,9 @@ ver(v){const t=items[v],a=ativa(),n=estilo(t);$('dlg').innerHTML=`<div class="st
 config(){const o=ui.tab;deCfg();ui.deT=o=='perfil'?'':o},
 ajDesc(){A.config();const d=$('descanso');d.scrollIntoView();d.focus({preventScroll:true})},
 /* das Configurações, volta para a aba de onde veio */
-voltaP(){const o=ui.pv=='cfg'&&ui.deT;ui.deT='';o?A.tab(o):deVolta()}});
+/* a aba de origem fica em ui.deT, como nas Configurações */
+mis(v){const o=ui.tab,ja=o=='perfil'&&ui.pv=='mis';pararPrevia();ui.ms=v;if(!ja){ui.deT=o=='perfil'?'':o;ui.tab='perfil';ui.pv='mis'}if(!cfg().vm)put({...cfg(),vm:1});render(ja?0:1);if(!ja)$('mist').focus({preventScroll:true})},
+voltaP(){const o=(ui.pv=='cfg'||ui.pv=='mis')&&ui.deT;ui.deT='';o?A.tab(o):deVolta()}});
 /* depois de cada toque ou tecla: anilhas por lado, número escolhido e texto do botão */
 function pintaVez(){const b=document.querySelector('#app .set.vez');if(!b)return;const e=E(),j=+b.dataset.j,q=e.sets[j],n=parseInt(q.reps);if(!q||q.ok)return;$('lado').textContent=porLado(e,q);const t=rotuloM(e,j);
   let tem=false;for(const x of b.querySelectorAll('.reps button')){const on=+x.dataset.v==n;tem||=on;x.setAttribute('aria-pressed',on)}const c=$('rp'+j);if(c!=document.activeElement)c.value=tem?'':q.reps||'';$('mk').textContent=t;b.querySelector('.mk').setAttribute('aria-label',`${e.n}, série ${j+1}: ${t.toLowerCase()}`)}
