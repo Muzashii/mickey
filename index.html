@@ -981,7 +981,7 @@ function iniciar(s,rest='',x={}){if(s<1)return;pararPrevia();T={dur:s,left:s,end
 function pausar(){T.left=Math.max(1,(T.end-Date.now())/1000);T.run=false;saveT();parar();tela()}
 function zerar(){T.run=false;T.left=T.dur;if(T.rest){T.rest='';T.dur=T.left=ui.manual||60}saveT();parar();tela()}
 let ringT0=0;
-function tocar(){ringing=true;T.run=false;saveT();const sx=items[ui.sid],ex=T.rest&&!(T.prox>=0)&&sx&&!sx.fim&&sx.ex[T.de],lt=ex&&ex.sets.length>1&&ex.sets.findIndex(q=>!q.ok)==ex.sets.length-1,fk=!T.rest?'tempo':lt?kUlt(ex):'gongo',fs=lt?sx.id+T.de:T.end;falar(fala(fk,fs),cfg().al=='nada'?.2:cfg().al=='curto'?1.2:.6);if(!src||!ctx||ctx.state!='running'||ctx.currentTime<srcAt-.4)agendar();vibraOn();avisaFim();
+function tocar(){ringing=true;T.run=false;saveT();const sx=items[ui.sid],ex=T.rest&&!(T.prox>=0)&&sx&&!sx.fim&&sx.ex[T.de],lt=ex&&ex.sets.length>1&&ex.sets.findIndex(q=>!q.ok)==ex.sets.length-1,fk=!T.rest?'tempo':lt?kUlt(ex):'gongo',fs=lt&&!dp()?sx.id+T.de:T.end;falar(fala(fk,fs),cfg().al=='nada'?.2:cfg().al=='curto'?1.2:.6);if(!src||!ctx||ctx.state!='running'||ctx.currentTime<srcAt-.4)agendar();vibraOn();avisaFim();
   $('ring').innerHTML=`${emblema('!','#fff','var(--ringt)').replace('emb','plate')}<div><h1>${T.rest?z('Hora da próxima série','Larga o celular. Próxima série!'):z('Tempo esgotado','Acabou a moleza')}</h1><p class="vp">${T.rest?'Volte para: '+esc(T.rest):'Passaram '+mmss(T.dur)}</p><p class="px">${T.rest?proxSerie():'Passaram '+mmss(T.dur)}</p></div>${balao(fk,fs,1)}<button class="big" data-a="calar">Parar</button><button class="txt" data-a="soneca" aria-label="Mais 30 segundos"><i>Mais 30 segundos</i><u>+30 s</u></button>`;ringT0=performance.now();poeFaixa();$('ring').hidden=false;$('ring').classList.contains('faixa')?rota():modal()}
 function calar(){ringing=false;tiraAviso();calaVoz();$('ring').hidden=true;modal();parar();vibraOff();}
 /* o que vem depois do descanso: a próxima série, com carga e repetições */
@@ -1865,9 +1865,30 @@ FALASD.volta=FALASD.sugere.filter(f=>!/meta|última série|conhece os/i.test(f))
 /* no modo Deadpool os ranks não têm nome de anime, então as falas de rank que citam esses nomes não tocam */
 for(const r of 'DCBAS')FALASD['rank'+r+'d']=FALASD['rank'+r].filter(f=>!/Rock Lee|Zoro|Guts|Toji/.test(f));
 FALASD.chefe=FALASD.titulo.filter(f=>!/título/i.test(f));
+/* momentos com poucas falas pegam emprestadas as que também servem ali */
+const empresta=(k,de,...ini)=>FALASD[k].push(...FALASD[de].filter(f=>ini.some(x=>f.startsWith(x))&&!FALASD[k].includes(f)));
+empresta('maisKg','sobeCarga','ISSO','É disso','Olha ele','Mais peso','O Thanos','Caralho, que','Boa!','Aumentou','Agora sim');
+empresta('tempo','gongo','Acabou a mamata','O gongo tocou','Acabou o tempo');
+empresta('feito','folga','Descansa, caralho','Descansa essa bunda');
+empresta('pular','maisSerie','Isso, porra!','Que monstro');
+empresta('pular','serie','Mete outra','Conta outra','Que saúde','Isso, seu animal','Hulk esmaga','Força da porra','Isso! Destrói','Critical hit','Isso, Kratos','Fatality');
+empresta('salvar','serie','Ui! Gostei','Foi lindo','Caralho, que delícia','Bom garoto','Essa entrou','Foi mais limpa','Excelsior','Uma Joia','Foda pra','Knockout');
+empresta('maisExercicio','maisSerie','Pediu mais','Isso, porra!','Que monstro');
+empresta('tiraExercicio','pulaEx','Esse exercício','Fugiu igual');
+empresta('aquec','dia','Aquece direito','Respeita o aquecimento');
+empresta('continua','abre','Voltou, safado','Bem-vindo de volta','Olha quem voltou','Você de novo');
+empresta('soneca','mais15','Mais tempo','Quer café');
+for(const k of ['cardioPausa','timerPausa'])empresta(k,'descanso','Pausa!');
+/* Deadpool não repete: cada momento usa a fala que está há mais tempo sem sair (mt.falas guarda quando foi, pela posição no áudio).
+   Se todas saíram nas últimas 12 h, usa o momento de RESERVA. A mesma cena (sem) mantém a mesma fala, para a tela e a voz baterem */
+const RESERVA={manha:'abre',madruga:'abre',faltouOntem:'faltou',faltou:'abre',sumiu:'abre',diaPeito:'dia',diaOmbros:'dia',diaPernas:'dia',diaCostas:'dia',descanso:'serie',manteve:'serie',drop:'ultima',restpause:'ultima',mais15de2:'mais15',menosReps12:'menosReps',parada3:'parada',conjugado:'proximo',cardioVolta:'cardioIni',cardio5km:'cardio',parcial3:'parcial'};
+const DITAS=Object.assign({v:{},s:{}},jget('mt.falas')),vezF=f=>DITAS.v[VOZD[f]?.[0]]||0,recente=l=>l.every(f=>Date.now()-vezF(f)<432e5);
+function fresca(k,l,sem){const c=k+'|'+sem,a=DITAS.s[c];if(a!=null){const f=Object.keys(VOZD).find(x=>VOZD[x][0]===a);if(f)return f}
+  const q=RESERVA[k];if(q&&recente(l))l=FALASD[q];const m=Math.min(...l.map(vezF)),p=l.filter(f=>vezF(f)==m),f=p[Math.random()*p.length|0],i=VOZD[f]?.[0];
+  if(i!=null){DITAS.v[i]=Date.now();/* número de 0 a 1 é sorteio, não uma cena */if(!(sem<1))DITAS.s[c]=i;const t=Object.keys(DITAS.s);for(const x of t.slice(0,-80))delete DITAS.s[x];jset('mt.falas',DITAS)}return f}
 /* falas de "dois quilos" só quando o botão muda 2 ou 2,5 kg */
 const DOIS=()=>[2,2.5].includes(passo(E().n,'kg'));
-const fala=(k,sem)=>{if(cfg().falas===false)return '';let h=7;for(const c of String(sem))h=(h*31+c.charCodeAt(0))>>>0;let l=vozes().falas[k];if(!l)return '';if(dp()&&k=='gongo'&&T.dur==120)l=[...l,...FALASD.gongo2min];if(dp()&&k=='aberto'){const a=ativa();if(a&&dias(a.ini)=='ontem')l=[...l,...FALASD.abertoOntem]}if(dp()&&ui.v=='sessao'&&S()&&!DOIS()){const s=l.filter(f=>!/dois quilos/i.test(f));if(s.length)l=s}return l[h%l.length]},balao=(k,sem,fixo,dito)=>{const f=cfg().falas!==false&&dito||fala(k,sem);return !f?'':fixo||cfg().voz===false||!vozes().t[f]?`<p class="fala"><b>${quem()}</b>${f}</p>`:`<button class="fala" data-a="diz" data-v="${f}" aria-label="Ouvir ${quem()}: ${f}"><b>${quem()}</b><span>${f}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4zM16 9a4 4 0 0 1 0 6"/></svg></button>`};
+const fala=(k,sem)=>{if(cfg().falas===false)return '';let h=7;for(const c of String(sem))h=(h*31+c.charCodeAt(0))>>>0;let l=vozes().falas[k];if(!l)return '';if(dp()&&k=='gongo'&&T.dur==120)l=[...l,...FALASD.gongo2min];if(dp()&&k=='aberto'){const a=ativa();if(a&&dias(a.ini)=='ontem')l=[...l,...FALASD.abertoOntem]}if(dp()&&ui.v=='sessao'&&S()&&!DOIS()){const s=l.filter(f=>!/dois quilos/i.test(f));if(s.length)l=s}return dp()?fresca(k,l,sem):l[h%l.length]},balao=(k,sem,fixo,dito)=>{const f=cfg().falas!==false&&dito||fala(k,sem);return !f?'':fixo||cfg().voz===false||!vozes().t[f]?`<p class="fala"><b>${quem()}</b>${f}</p>`:`<button class="fala" data-a="diz" data-v="${f}" aria-label="Ouvir ${quem()}: ${f}"><b>${quem()}</b><span>${f}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4zM16 9a4 4 0 0 1 0 6"/></svg></button>`};
 /* voz: um só arquivo de áudio, com [início, duração] em segundos de cada fala */
 const VOZ={"Heh... Vinte dedos meus espalhados pelo mundo... e nenhum deles tão preguiçoso quanto você.":[0.2,7.53],"Na era Heian, feiticeiros morriam pra me ver. Você só precisa... levantar um halter.":[8.03,7.47],"Bem-vindo ao meu Santuário. Aqui a oferenda... é o seu suor.":[15.8,5.44],"Façamos um Voto Vinculante. Você entrega tudo hoje... e eu não rio. Muito.":[21.54,6.313],"Tsc. Até o Mahoraga já teria se adaptado a esse peso. De pé!":[28.153,4.882],"Nem o Infinito me segurou... e você foi parado por um banco?":[33.335,4.439],"A roda já girou, moleque. Adapte-se... ou seja esmagado!":[38.074,4.7],"Usa Técnica Reversa nesse cansaço... e levanta!":[43.074,3.68],"Ha ha ha! O Jogo virou cinzas com mais dignidade do que isso!":[47.054,4.5],"Está sem energia amaldiçoada? Ótimo. Sobrou a carne. Use.":[51.854,4.99],"Expansão de Domínio! Daqui ninguém sai... sem terminar a série!":[57.144,5.326],"Desmantelar o peso. Clivar a preguiça. Agora!":[62.77,4.402],"Acende a chama e abre caminho! Quero ver esse ferro queimar!":[67.472,4.67],"A última. Acerta com força de Kokusen... ou nem encoste na barra!":[72.442,5.33],"Hm? ... Kokusen. Você sentiu a faísca... não sentiu?":[78.072,4.62],"HA HA HA HA! Isso cortou até o meu tédio, moleque!":[82.992,3.76],"Essa carga vale um dedo meu. Só um. Não se empolgue.":[87.052,4.09],"Shinjuku ficou em pedaços. Esse treino também. Aprovado.":[91.442,4.618],"Tudo fatiado... nada de pé. Assim se serve um rei.":[96.36,4.67],"Deixou série inteira no prato? No meu Santuário... isso é ofensa.":[101.33,5.26],"Subiu de nível... Mais um dedo engolido. Que gosto tem o poder?":[106.89,5.16],"Grau Especial? Ainda não. Mas já dá pra sentir o cheiro.":[112.35,4.37],"Descanse, receptáculo. Eu preciso desse corpo... inteiro.":[117.02,4.58],"Corre! Dentro do meu alcance, tudo que respira... é cortado! Ha ha!":[121.9,5.92]};
 /* deadpool.mp3, deadpool2.mp3 e deadpool3.mp3 são 719 MP3 curtos, um depois do outro, contados como um arquivo só: [byte inicial, bytes, segundos]. Só a fala pedida é decodificada, para não ocupar a memória do celular */
@@ -1914,9 +1935,11 @@ async function falar(f,espera=0){const m=vozes(),v=m.t[f];if(!v||cfg().voz===fal
   try{const a=audio();if(m.pac){b=await new OfflineAudioContext(1,1,24000).decodeAudioData(b.slice(v[0],v[0]+v[1]));ini=0;d=v[2]}await a}catch{return}if(p!=pedido)return;calaVoz();mostraDito(f);const n=vsrc=ctx.createBufferSource(),t=ctx.currentTime+(AND?Math.max(espera,.3):espera);n.f=f;n.buffer=b;if(mesa?.context!=ctx)mesa=saidaVoz(ctx);n.connect(mesa);n.onended=()=>{if(vsrc==n){vsrc=null;solta()}};abaixa(t-ctx.currentTime+d+.2);n.start(t,ini,d+.2);
   /* a música do alarme abaixa enquanto ele fala */
   if(ringing&&vol){vol.gain.setTargetAtTime(.25,t,.05);vol.gain.setTargetAtTime(1,t+d+.2,.2)}}
-/* fala de um toque, só no modo Deadpool; o mesmo momento não repete em menos de 15 s */
+/* fala de um toque, só no modo Deadpool; o mesmo momento não repete em menos de 15 s.
+   Se o botão só tem falas que já saíram nas últimas 12 h, fica quieto; as de ligar voz e modo sempre tocam */
+const SEMPRE=/^(voz|liga|desliga|denovo|erro)/;
 const dita={};
-function zoa(k){if(!dp()||!k||!FALASD[k]||Date.now()-(dita[k]||0)<15e3)return;dita[k]=Date.now();falar(fala(k,Math.random()))}
+function zoa(k){if(!dp()||!k||!FALASD[k]||Date.now()-(dita[k]||0)<15e3||!SEMPRE.test(k)&&recente(FALASD[k])&&!RESERVA[k])return;dita[k]=Date.now();falar(fala(k,Math.random()))}
 /* última série: a fala muda se ela tiver drop ou rest-pause */
 const kUlt=e=>{const t=dp()&&tecnica(e)?.t;return t=='drop'?'drop':t=='rest'?'restpause':'ultima'};
 /* ao começar: metade das vezes, a fala do dia de peito, ombro, perna ou costas */
