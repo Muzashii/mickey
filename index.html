@@ -1866,12 +1866,22 @@ FALASD.volta=FALASD.sugere.filter(f=>!/meta|última série|conhece os/i.test(f))
 for(const r of 'DCBAS')FALASD['rank'+r+'d']=FALASD['rank'+r].filter(f=>!/Rock Lee|Zoro|Guts|Toji/.test(f));
 FALASD.chefe=FALASD.titulo.filter(f=>!/título/i.test(f));
 /* momentos com poucas falas pegam emprestadas as que também servem ali */
-FALASD.maisKg.push(...FALASD.sobeCarga.filter(f=>!/^Aceitou|decisão/.test(f)));
-FALASD.tempo.push(...FALASD.gongo.filter(f=>/^Acabou a mamata|^O gongo tocou|^Acabou o tempo/.test(f)));
-FALASD.feito.push(...FALASD.folga.filter(f=>/^Descansa, caralho|^Descansa essa bunda/.test(f)));
+const empresta=(k,de,...ini)=>FALASD[k].push(...FALASD[de].filter(f=>ini.some(x=>f.startsWith(x))&&!FALASD[k].includes(f)));
+empresta('maisKg','sobeCarga','ISSO','É disso','Olha ele','Mais peso','O Thanos','Caralho, que','Boa!','Aumentou','Agora sim');
+empresta('tempo','gongo','Acabou a mamata','O gongo tocou','Acabou o tempo');
+empresta('feito','folga','Descansa, caralho','Descansa essa bunda');
+empresta('pular','maisSerie','Isso, porra!','Que monstro');
+empresta('pular','serie','Mete outra','Conta outra','Que saúde','Isso, seu animal','Hulk esmaga','Força da porra','Isso! Destrói','Critical hit','Isso, Kratos','Fatality');
+empresta('salvar','serie','Ui! Gostei','Foi lindo','Caralho, que delícia','Bom garoto','Essa entrou','Foi mais limpa','Excelsior','Uma Joia','Foda pra','Knockout');
+empresta('maisExercicio','maisSerie','Pediu mais','Isso, porra!','Que monstro');
+empresta('tiraExercicio','pulaEx','Esse exercício','Fugiu igual');
+empresta('aquec','dia','Aquece direito','Respeita o aquecimento');
+empresta('continua','abre','Voltou, safado','Bem-vindo de volta','Olha quem voltou','Você de novo');
+empresta('soneca','mais15','Mais tempo','Quer café');
+for(const k of ['cardioPausa','timerPausa'])empresta(k,'descanso','Pausa!');
 /* Deadpool não repete: cada momento usa a fala que está há mais tempo sem sair (mt.falas guarda quando foi, pela posição no áudio).
    Se todas saíram nas últimas 12 h, usa o momento de RESERVA. A mesma cena (sem) mantém a mesma fala, para a tela e a voz baterem */
-const RESERVA={manha:'abre',madruga:'abre',faltouOntem:'faltou',faltou:'abre',sumiu:'abre',diaPeito:'dia',diaOmbros:'dia',diaPernas:'dia',diaCostas:'dia',descanso:'serie',manteve:'serie',drop:'ultima',restpause:'ultima',mais15de2:'mais15',menosReps12:'menosReps',parada3:'parada',conjugado:'proximo',cardio5km:'cardio',parcial3:'parcial'};
+const RESERVA={manha:'abre',madruga:'abre',faltouOntem:'faltou',faltou:'abre',sumiu:'abre',diaPeito:'dia',diaOmbros:'dia',diaPernas:'dia',diaCostas:'dia',descanso:'serie',manteve:'serie',drop:'ultima',restpause:'ultima',mais15de2:'mais15',menosReps12:'menosReps',parada3:'parada',conjugado:'proximo',cardioVolta:'cardioIni',cardio5km:'cardio',parcial3:'parcial'};
 const DITAS=Object.assign({v:{},s:{}},jget('mt.falas')),vezF=f=>DITAS.v[VOZD[f]?.[0]]||0,recente=l=>l.every(f=>Date.now()-vezF(f)<432e5);
 function fresca(k,l,sem){const c=k+'|'+sem,a=DITAS.s[c];if(a!=null){const f=Object.keys(VOZD).find(x=>VOZD[x][0]===a);if(f)return f}
   const q=RESERVA[k];if(q&&recente(l))l=FALASD[q];const m=Math.min(...l.map(vezF)),p=l.filter(f=>vezF(f)==m),f=p[Math.random()*p.length|0],i=VOZD[f]?.[0];
