@@ -3,9 +3,9 @@
 # Uso: .github/publica.sh <pasta de saída> <versão>
 set -euo pipefail
 saida=$1 versao=$2
-arquivos=(index.html manifest.webmanifest icone-192.png icone-512.png sukuna.mp3)
+arquivos=(index.html manifest.webmanifest icone-halter-192.png icone-halter-512.png icone-halter-recorte-512.png sukuna.mp3)
 # baixados só quando a pessoa liga o modo Deadpool ou o cronômetro flutuante
-extras=(deadpool.mp3 deadpool2.mp3 deadpool3.mp3 flutua-mickey.webm flutua-deadpool.webm)
+extras=(deadpool.mp3 deadpool2.mp3 deadpool3.mp3 deadpool4.mp3 flutua-mickey.webm flutua-deadpool.webm)
 arquivos+=("${extras[@]}")
 mkdir -p "$saida"
 cp "${arquivos[@]}" sw.js "$saida/"

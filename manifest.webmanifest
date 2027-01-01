@@ -11,12 +11,13 @@
   "background_color": "#0b0717",
   "theme_color": "#0b0717",
   "icons": [
-    {"src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icone-halter-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icone-halter-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icone-halter-recorte-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
+  "share_target": {"action": "./", "method": "GET", "params": {"title": "title", "text": "text", "url": "url"}},
   "shortcuts": [
-    {"name": "Treino de hoje", "short_name": "Treino", "url": "./?ir=treino", "icons": [{"src": "icone-192.png", "sizes": "192x192", "type": "image/png"}]},
-    {"name": "Cronômetro", "short_name": "Cronômetro", "url": "./?ir=tempo", "icons": [{"src": "icone-192.png", "sizes": "192x192", "type": "image/png"}]}
+    {"name": "Treino de hoje", "short_name": "Treino", "url": "./?ir=treino", "icons": [{"src": "icone-halter-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Cronômetro", "short_name": "Cronômetro", "url": "./?ir=tempo", "icons": [{"src": "icone-halter-192.png", "sizes": "192x192", "type": "image/png"}]}
   ]
 }
