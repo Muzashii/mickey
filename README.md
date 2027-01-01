@@ -16,6 +16,7 @@ Aplicativo de treino para celular, gamificado como um RPG e com um treinador ran
 - **Jogo:** XP, níveis, ranks de E a S, missões ligadas ao plano da ficha, sequência com proteção, chefe do mês, atributos e títulos. As regras estão em [Regras do jogo](#regras-do-jogo).
 - **Missões:** 36 missões de nível em 12 fases, 8 trilhas de cardio com 5 paradas e 11 ultra missões. As regras estão em [Missões de uma vez só](#missões-de-uma-vez-só).
 - **Grupos:** até 5 grupos de até 30 amigos, com convite por link, conversa, foto do treino e placar por dias treinados. As regras estão em [Grupos](#grupos).
+- **Música do treino:** com o Spotify ligado, a música que está tocando aparece numa linha fina no treino, e o fundo ganha a cor da capa. Ela também vai no post da foto. As regras estão em [Música do treino](#música-do-treino).
 - **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo, os nomes do jogo e a voz do app inteiro por 719 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
 - **Atalhos do ícone:** no Android, segurar o ícone do app instalado abre "Treino de hoje" ou "Cronômetro".
 - **Relatório:** resumo de 2, 4, 8 ou 12 semanas, com cópia em texto.
@@ -78,6 +79,15 @@ Esse XP vale para o nível e o XP total. Fica fora do XP da semana, para ningué
 As regras garantem que só membro lê, que ninguém escreve por outra pessoa, que o treino chega com foto e na data certa, que a foto não é trocada e que o grupo não passa de 30 pessoas. Elas não garantem que a foto seja mesmo de um treino, nem o limite de 5 grupos por pessoa, que fica no app.
 
 Uma estimativa para 10 pessoas ativas, cada uma com o grupo aberto 20 minutos por dia: 4 mil leituras (8% da cota diária gratuita), 150 gravações (menos de 1%), 165 MB guardados (16%) e 460 MB de tráfego por mês (5%).
+
+## Música do treino
+
+- **Ligar a conta:** em Configurações. O login é o PKCE do Spotify, sem servidor e sem chave secreta. O único acesso pedido é `user-read-currently-playing`. O Client ID fica na constante `SPOTIFY` do `index.html`; vazia, a opção de ligar some e o resto funciona.
+- **Limite do Spotify:** no plano pessoal, só entram o dono do app no painel do Spotify, que precisa ter Premium, e mais 5 contas, liberadas uma a uma em User Management. As outras recebem 403, e o app avisa.
+- **Sem ligar a conta:** no Android, com o app instalado, Compartilhar no Spotify mostra o Mickey (`share_target` no manifest). Também dá para colar o link ao postar.
+- **Busca:** só com o treino ou o cardio ao vivo na tela, no fim de cada música ou a cada 30 segundos. Com 429, espera.
+- **Dados:** o acesso fica em `mt.sp` e as músicas dos últimos treinos em `mt.spm`, só no aparelho. O acesso vence 6 meses depois do login, e o app pede para ligar de novo. No post, a música vai em `j.m`, sem mudar `firestore.rules`.
+- **Visual:** o Spotify pede a capa inteira, sem corte, filtro nem nada por cima, o símbolo dele junto e um link para a música. Mantenha isso ao mexer nessas telas.
 
 ## Fichas
 
