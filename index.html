@@ -3,7 +3,7 @@
 <title>Mickey</title>
 <meta name="claude:search" content="Mickey, aplicativo de musculação para celular, em português. A pessoa monta os treinos, escolhe o treino do dia, passa exercício por exercício anotando carga e repetições, e vê o histórico das últimas cargas. Também registra cardio, com tempo, distância e ritmo, e monta um relatório das últimas semanas. Tem cronômetro de descanso que vibra forte até a pessoa parar, com som opcional, e um treinador ranzinza que fala em voz alta. Cada treino dá XP: a pessoa sobe de nível e de rank, cumpre missões e ganha títulos, como num RPG. Visual escuro de painel de jogo, violeta e ciano. Diário de treino, workout log, rest timer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><meta name="theme-color" content="#0a0714">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-halter-192.png"><meta name="theme-color" content="#0a0714">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:wght@600;700&family=Saira+Semi+Condensed:wght@400;500;600;700;800&display=swap">
 <style>
 /* cores: --card2 cartão, --card cartão em destaque e botão neutro, --red ação principal (a única cor cheia), --gold e --ouro só recorde e rank */
@@ -1035,7 +1035,7 @@ if(cfg().flut&&FLOK())flUrl().catch(()=>{});
 /* aviso do Android no fim do descanso, só com o app fora da tela; tocar nele traz o app de volta */
 const reg=()=>navigator.serviceWorker?.getRegistration();
 async function avisaFim(){if(!cfg().flut||!document.hidden||!('Notification' in window)||Notification.permission!='granted')return;
-  try{await (await reg())?.showNotification(T.rest?z('Hora da próxima série','Larga o celular. Próxima série!'):z('Tempo esgotado','Acabou a moleza'),{body:(T.rest?'Volte para: '+T.rest+'. ':'')+'Toque para abrir o app.',tag:'descanso',renotify:true,requireInteraction:true,vibrate:[900,100,900,100,900],icon:'icone-192.png'});if(!ringing)tiraAviso()}catch{}}
+  try{await (await reg())?.showNotification(T.rest?z('Hora da próxima série','Larga o celular. Próxima série!'):z('Tempo esgotado','Acabou a moleza'),{body:(T.rest?'Volte para: '+T.rest+'. ':'')+'Toque para abrir o app.',tag:'descanso',renotify:true,requireInteraction:true,vibrate:[900,100,900,100,900],icon:'icone-halter-192.png'});if(!ringing)tiraAviso()}catch{}}
 async function tiraAviso(){try{for(const n of await (await reg())?.getNotifications({tag:'descanso'})||[])n.close()}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;tick();if(vt)vibraOn();tela();if(T.run&&ctx)agendar()});
 document.addEventListener('pointerdown',()=>{if((T.run||ringing)&&!src)agendar()},true);

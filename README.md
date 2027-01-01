@@ -120,7 +120,7 @@ Um arquivo novo do app precisa entrar na lista de `.github/publica.sh`: em `arqu
 | `sukuna.mp3` | As 24 falas em um só áudio; o início e a duração de cada uma ficam na constante `VOZ` do `index.html` |
 | `deadpool.mp3`, `deadpool2.mp3`, `deadpool3.mp3`, `deadpool4.mp3` | As 874 falas do modo Deadpool, um MP3 curto depois do outro; a posição de cada uma fica em `VOZD`, e o momento em `FALASD` e `ZOA` |
 | `sw.js` | Guarda o app no aparelho, para abrir sem internet, e baixa as versões novas |
-| `manifest.webmanifest`, `icone-*.png` | Nome e ícone do app instalado |
+| `manifest.webmanifest`, `icone-*.png` | Nome e ícone do app instalado. Ao trocar o ícone, mude o nome dos arquivos: o Chrome só percebe a troca pelo endereço. O `recorte` tem margem para o Android cortar em círculo |
 | `firestore.rules` | Regras de acesso do Firestore, coladas no console do Firebase |
 | `.github/` | Teste e publicação no GitHub Pages |
 
