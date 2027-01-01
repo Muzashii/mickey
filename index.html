@@ -297,10 +297,20 @@ body:has(.po) nav{display:none}body:has(.po) #app{padding-bottom:0}.pfo{display:
 .gve{margin:0;padding-left:20px;font-size:15px;line-height:1.45}#dlg .erro:empty{display:none}#dlg button[data-g]:not(.pri,.txt){background:var(--card)}
 .pfg .gav.gr{width:92px;height:92px;font-size:34px;position:relative;overflow:visible}.gav.gr>img{border-radius:50%}.gav.gr .emb{position:absolute;right:-18px;bottom:-14px;width:56px}.dia1>.tre>summary{padding:4px 0}
 .gmb{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border-top:1px solid var(--line)}.gmb .g{overflow-wrap:anywhere;line-height:1.25}.gmb small{display:block;color:var(--mut);font-size:15px;font-weight:500}
-@media(max-width:299px){nav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);height:96px}nav button{min-height:48px}.gcab{flex-wrap:wrap}.gnm{flex:1 0 100%}.pod .gav,.pod .p1 .gav{width:40px;height:40px}.pod .b b{font-size:28px}.gls button{grid-template-columns:26px minmax(0,1fr) auto}.gls .gav{display:none}
+/* música do Spotify: luz no fundo com a cor da capa e uma linha fina acima do menu. A capa fica inteira, sem corte nem filtro, como o Spotify pede */
+@property --luz{syntax:'<color>';inherits:true;initial-value:#0000}
+#luz{position:absolute;inset:0 0 auto;height:520px;z-index:-1;pointer-events:none;opacity:0;--luz:#0000;background:radial-gradient(130% 500px at 50% -90px,var(--luz),transparent);transition:opacity 1.5s,--luz 2s}.toca #luz{opacity:1}
+#som{position:fixed;left:0;right:0;bottom:68px;z-index:4;width:100%;max-width:560px;margin:auto;height:48px;padding:0 16px;border-radius:0;display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;font-weight:500;color:var(--mut);background:linear-gradient(transparent,var(--bg) 45%)}#som:active{transform:none}
+.cpa{width:32px;height:32px;flex:none;object-fit:contain;border-radius:4px}.spi{width:21px;height:21px;flex:none;fill:#fff}#som b{color:var(--ink);font-weight:700}#som .g,.mus .g b,.mus .g small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px;flex:none}.eq i{width:3px;height:100%;background:var(--acc);transform-origin:bottom;transform:scaleY(.35);animation:eq 1.1s ease-in-out infinite alternate}.eq i:nth-child(2){animation-duration:.8s}.eq i:nth-child(3){animation-duration:1.4s}@keyframes eq{to{transform:scaleY(1)}}
+.toca #rest{bottom:120px}.toca #app{padding-bottom:236px}
+.mus{display:flex;align-items:center;gap:12px;min-height:56px;color:var(--ink);text-decoration:none}.mus .cpa{width:48px;height:48px}.mus .g{flex:1!important}.mus .g b,.mus .g small{display:block}.mus small{color:var(--mut);font-size:15px;font-weight:500}.gpc .mus{margin-top:8px;border-top:1px solid var(--line)}
+.capa{display:block;width:min(100%,240px);margin:auto;border-radius:4px}a.big{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:var(--c1);text-decoration:none;font-weight:800}
+@media(max-width:299px){#som{bottom:96px}.toca #rest{bottom:148px}nav{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);height:96px}nav button{min-height:48px}.gcab{flex-wrap:wrap}.gnm{flex:1 0 100%}.pod .gav,.pod .p1 .gav{width:40px;height:40px}.pod .b b{font-size:28px}.gls button{grid-template-columns:26px minmax(0,1fr) auto}.gls .gav{display:none}
  .gcp{bottom:96px}.gdn{bottom:172px}#rest{bottom:104px}.cod{font-size:28px}.gmb{flex-wrap:wrap}.gms>.grs{grid-column:1/-1}.gnm h1{font-size:20px}}
 details summary{cursor:pointer;min-height:48px;list-style:none;display:flex;gap:14px;align-items:center}summary::-webkit-details-marker{display:none}
 </style>
+<div id="luz" aria-hidden="true"></div>
 <main id="app" tabindex="-1"></main>
 <div id="rest" hidden><div><b id="rt"></b><span id="rl"></span><button data-a="mais" data-v="15">+15 s</button><button data-a="pular">Pular</button><button id="rprox" data-a="irProx" hidden></button></div></div>
 <nav aria-label="Seções">
@@ -310,6 +320,7 @@ details summary{cursor:pointer;min-height:48px;list-style:none;display:flex;gap:
 <button data-a="tab" data-v="grupo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18.500 14.500c2 .8 3 2.800 3.200 5.500"/></svg>Grupo<span class="gnv" id="navg" hidden></span></button>
 <button data-a="tab" data-v="hist"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l4-5 4 3 5-8"/></svg>Evolução</button>
 <button data-a="tab" data-v="perfil"><svg viewBox="0 0 24 24"><path d="M12 3l8 5v8l-8 5-8-5V8zM8 13l4-3 4 3"/></svg>Perfil</button></nav>
+<button id="som" data-a="som" hidden></button>
 <div id="toast" role="status" hidden></div>
 <p id="anun" class="sr" role="status"></p>
 <div id="ring" class="over" role="alertdialog" aria-label="Tempo esgotado" hidden></div>
@@ -449,7 +460,7 @@ function soltaRk(id){const c=items.cfg;if(c?.rk&&c.rkU!=id){c.rk=false;delete c.
 /* tira tudo o que é da pessoa deste aparelho */
 function limpaAparelho(){if(ringing)A.calar();if(T.run)A.zera();calaVoz();items={};GC=null;ui=Object.assign({},UI0);T={dur:60,end:0,left:60,run:false,rest:''};C={run:false,t0:0,acc:0};
   N.e={uid:'',visto:0,env:{},dentro:0};clearTimeout(N.tm);N.tm=0;clearTimeout(N.rt);Object.assign(RK,{l:null,t:{},oc:{}});meu=null;meuNome='';
-  jset('mt.items',items);saveUI();saveT();salvaN();for(const k of ['mt.ruins','mt.oculta'])try{localStorage.removeItem(k)}catch{}idb('readwrite',q=>q.delete('m')).catch(()=>{});grLimpa(1)}
+  jset('mt.items',items);saveUI();saveT();salvaN();spEsquece();for(const k of ['mt.ruins','mt.oculta'])try{localStorage.removeItem(k)}catch{}idb('readwrite',q=>q.delete('m')).catch(()=>{});grLimpa(1)}
 /* apagar a conta: o login é confirmado antes de qualquer coisa sumir, porque o Firebase recusa apagar com login antigo */
 function pedeSenha(erro){return new Promise(k=>{$('dlg').innerHTML=`<div class="stack"><h2>Confirme sua senha</h2><p>Falta só isso para apagar a conta ${esc(N.user?.email||'')}.</p>
   <label>Senha<input id="csenha" type="password" autocomplete="current-password" aria-describedby="cmsg" ${erro?'aria-invalid="true"':''}></label><p id="cmsg" role="alert" class="erro">${esc(erro||'')}</p>
@@ -1136,7 +1147,7 @@ function pedeAp(v,erro,f){$('dlg').innerHTML=`<div class="stack"><h2>Seu apelido
    Servidor: convites/{código} e grupos/{gid} com membros, rotinas, posts e fotos; os campos estão em firestore.rules.
    GR.g[gid] = {id, n, dono, cod, m: {uid: {n, f, l, r, q, e}}, p: posts vivos de quem está no grupo, novo, em, erro}
    post = {id, k: 't'|'m', u, s: quando chegou (ms), tx, r: {uid: emoji}} e, no treino, {dia, ti, g: 1 se da galeria,
-     j: {i: id do treino, tipo: '' ou tipo do cardio, min, ser, km, kg, rec: [{n, kg}], ex: [{n, s, r, kg}]}}; sem "Mostrar minhas cargas", não há kg
+     j: {m: música {i, n, a, c}, i: id do treino, tipo: '' ou tipo do cardio, min, ser, km, kg, rec: [{n, kg}], ex: [{n, s, r, kg}]}}; sem "Mostrar minhas cargas", não há kg
    ficha da rotina = {nome, cor, dias, ex: [{n, s, r, d, kg, kg2}]}
    Tudo o que vem de outra pessoa passa por grPost, grGente ou grFichas. O texto continua texto: a tela usa esc(). */
 const GR={volta:1,st:'',erro:'',g:{},ab:'',tm:0,fila:[],vista:new Set(),pronto:null,envio:null,url:new Map(),pt:0,rt:{}};
@@ -1161,7 +1172,7 @@ const comKg=(o,x)=>{for(const k of ['kg','kg2'])if(nuG(x[k],2e3))o[k]=nuG(x[k],2
 const emojiOk=v=>typeof v=='string'&&v.length<=8&&/^\p{Extended_Pictographic}[\p{Extended_Pictographic}\p{Emoji_Modifier}\ufe0f\u200d]*$/u.test(v);
 const grJ=t=>{try{return typeof t=='string'?JSON.parse(t):null}catch{return null}};
 function grResumo(t){const o=grJ(t),v=o&&typeof o=='object'&&!Array.isArray(o)?o:{};
-  const r={i:typeof v.i=='string'&&IDOK.test(v.i)?v.i:'',tipo:tx1(v.tipo,40),min:nuG(v.min,1440),ser:nuG(v.ser,500),km:nuG(v.km,1e3)};if(nuG(v.kg,1e6))r.kg=nuG(v.kg,1e6);
+  const r={i:typeof v.i=='string'&&IDOK.test(v.i)?v.i:'',tipo:tx1(v.tipo,40),min:nuG(v.min,1440),ser:nuG(v.ser,500),km:nuG(v.km,1e3)};if(nuG(v.kg,1e6))r.kg=nuG(v.kg,1e6);const m=musOk(v.m);if(m)r.m=m;
   r.rec=lisG(v.rec,20,x=>comKg({n:tx1(x.n,120)},x));r.ex=lisG(v.ex,40,x=>comKg({n:tx1(x.n,120),s:nuG(x.s,99),r:repG(x.r)},x));return r}
 /* devolve null no que não serve e {x: 1} no que foi apagado; m = última mudança no servidor */
 function grPost(id,d){if(!IDOK.test(id)||!d||typeof d.u!='string'||!IDOK.test(d.u)||!['t','m'].includes(d.k))return null;
@@ -1322,19 +1333,19 @@ async function grComprime(blob){const u=URL.createObjectURL(blob),i=new Image();
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const b=await new Promise(k=>c.toBlob(k,'image/jpeg',q));if(!b)break;ult=b;if(b.size<=92160)break}
   if(!ult||ult.size>204800||ult.size<=1000)throw grFalha('Não consegui preparar essa foto. Tente outra.');return new Uint8Array(await ult.arrayBuffer())}
 /* resumo do treino (k 's') ou cardio (k 'r') que vai no post */
-function grJunta(s,pc){if(s.k=='r')return{i:s.id,tipo:s.tipo||'Cardio',min:Math.round((+s.seg||0)/60),km:+s.km||0,ser:0,rec:[],ex:[]};
+function grJunta(s,pc,mu){const m=musOk(mu);if(s.k=='r')return{i:s.id,tipo:s.tipo||'Cardio',min:Math.round((+s.seg||0)/60),km:+s.km||0,ser:0,rec:[],ex:[],...(m?{m}:{})};
   const f=s.ex.map(e=>({e,q:e.sets.filter(q=>q.ok)})).filter(x=>x.q.length),x=jogo().S[s.id],r={i:s.id,tipo:'',min:Math.max(1,Math.round((s.fim-s.ini)/6e4)),ser:f.reduce((a,x)=>a+x.q.length,0),km:0,
     rec:(x?.recs||[]).slice(0,10).map(q=>pc?{n:q.n,kg:q.kg}:{n:q.n}),ex:f.slice(0,30).map(({e,q})=>{const o={n:e.n.slice(0,100),s:q.length,r:String(q.at(-1).reps??'').slice(0,12)},m=Math.max(0,...q.map(z=>+z.kg||0)),m2=Math.max(0,...q.map(z=>+z.kg2||0));
       if(pc&&m)o.kg=m;if(pc&&m2)o.kg2=m2;return o})};
-  if(pc)r.kg=Math.round(f.reduce((a,x)=>a+x.q.reduce((b,q)=>b+volQ(x.e.n,q),0),0));while(JSON.stringify(r).length>8e3)r.ex.pop();return r}
+  if(m)r.m=m;if(pc)r.kg=Math.round(f.reduce((a,x)=>a+x.q.reduce((b,q)=>b+volQ(x.e.n,q),0),0));while(JSON.stringify(r).length>8e3)r.ex.pop();return r}
 /* 1º treino do dia: uid_dia; os seguintes, _2 e _3. Um id apagado não volta */
 const grVagaDia=(g,u,dia,fora=[])=>{const b=u+'_'+dia;return [b,b+'_2',b+'_3'].find(p=>!GR.g[g]?.tp[p]&&!fora.includes(p)&&!GR.fila.some(q=>q.g==g&&q.p==p))};
 /* o que já foi postado deste treino: a tela pode esconder o botão */
 const grJaPostou=(gid,sid)=>!!GR.g[gid]?.p.some(p=>p.k=='t'&&p.u==grEu()&&p.j.i==sid)||GR.fila.some(q=>q.g==gid&&q.sid==sid),grNoPrazo=s=>nDias(dia0(s.ini),dia0(Date.now()))<=2;
-async function grTreino(gids,s,{blob,galeria,tx}={}){const it=items[s?.id],u=grEu();if(!it||it.x||it.k!='r'&&!(it.k=='s'&&it.fim))throw grFalha('Termine o treino antes de postar.');if(!blob)throw grFalha('Tire ou escolha uma foto do treino.');
+async function grTreino(gids,s,{blob,galeria,tx,mu}={}){const it=items[s?.id],u=grEu();if(!it||it.x||it.k!='r'&&!(it.k=='s'&&it.fim))throw grFalha('Termine o treino antes de postar.');if(!blob)throw grFalha('Tire ou escolha uma foto do treino.');
   if(!grNoPrazo(it))throw grFalha('Dá para postar o treino até 2 dias depois. Esse já passou.');if(it.k=='s'&&!it.ex.some(e=>e.sets.some(q=>q.ok)))throw grFalha('Esse treino não tem nenhuma série feita.');
   await grCarrega();gids=[...new Set(gids)].filter(grItem);if(!gids.length)throw grFalha('Escolha um grupo.');const novos=gids.filter(g=>!grJaPostou(g,it.id)),dia=iso(it.ini);if(!novos.length)throw grFalha('Esse treino já está no grupo.');
-  const b=await grComprime(blob),t=semCtl(tx,GRX.msg).trim(),l=[];for(const g of novos){const p=grVagaDia(g,u,dia);if(p)l.push({id:idGr(),k:'t',g,p,u,sid:it.id,dia,ti:tx1(it.nome||it.tipo,80)||'Treino',tx:t,gal:galeria?1:0,j:JSON.stringify(grJunta(it,grItem(g).pc)),b,em:Date.now()})}
+  const b=await grComprime(blob),t=semCtl(tx,GRX.msg).trim(),l=[];for(const g of novos){const p=grVagaDia(g,u,dia);if(p)l.push({id:idGr(),k:'t',g,p,u,sid:it.id,dia,ti:tx1(it.nome||it.tipo,80)||'Treino',tx:t,gal:galeria?1:0,j:JSON.stringify(grJunta(it,grItem(g).pc,mu)),b,em:Date.now()})}
   if(!l.length)throw grFalha('Você já postou 3 treinos nesse dia.');return grPoeFila(l)}
 /* envia um por vez; devolve Map(id da fila → true ou Error). Sem internet, o post espera a próxima chance */
 function grEnvia(){return GR.envio=(GR.envio||Promise.resolve()).catch(()=>{}).then(async()=>{const res=new Map();if(!GR.fila.length||!navigator.onLine)return res;let F;try{F=await grFB()}catch{return res}const u=N.user.uid;
@@ -1376,7 +1387,7 @@ function grPlacar(gid,per='m'){const g=GR.g[gid];if(!g)return[];const h=new Date
 /* semanas seguidas, de segunda a domingo, com 3 dias ou mais; a atual só soma quando chega a 3 e não quebra a conta */
 function grSeq(gid,u){const c={};for(const d of grDias(gid,u)){const k=iso(seg(diaT(d)));c[k]=(c[k]||0)+1}const d=new Date(seg(Date.now()));let n=0;if(c[iso(d)]>=3)n++;for(;;){d.setDate(d.getDate()-7);if(!(c[iso(d)]>=3))return n;n++}}
 /* ---------- grupos: link de convite ?g=CÓDIGO; quem ainda não entrou na conta vê o convite logo depois do login ---------- */
-const grPriv=b=>b('Nos grupos, só se você entrar em um',['As pessoas do grupo veem seu apelido, nível, rank, número de treinos, suas fichas de treino e o que você postar: foto, dia, duração, séries, exercícios, mensagens e reações. Quem entrar depois também vê o que já foi postado.',
+const grPriv=b=>b('Nos grupos, só se você entrar em um',['As pessoas do grupo veem seu apelido, nível, rank, número de treinos, suas fichas de treino e o que você postar: foto, dia, duração, séries, exercícios, música, mensagens e reações. Quem entrar depois também vê o que já foi postado.',
   'As cargas e sua foto de perfil aparecem só se você deixar ligado. Seu e-mail nunca aparece. Quem tem o convite vê o nome do grupo.','A foto do treino é reduzida no seu aparelho, e os dados de local e de câmera são retirados. Ela é apagada do servidor cerca de 180 dias depois. O dia continua no placar.',
   'As regras do servidor só deixam ler quem está no grupo. Quem administra o app consegue ver pelo painel do Firebase. Outra pessoa pode guardar uma captura da tela.','Se o dono remover você, seus posts somem da tela do grupo e ficam guardados até você apagar a conta ou o grupo acabar.']);
 function grAtalho(){const q=new URLSearchParams(location.search),c=q.get('g');if(c==null)return;q.delete('g');const r=q.toString();try{history.replaceState(history.state,'',location.pathname+(r?'?'+r:''))}catch{}
@@ -1501,6 +1512,7 @@ config(){const v=cfg().voz!==false,f=cfg().falas!==false,bt=(a,t)=>`<button styl
   <section class="card stack"><h2>Aparência e voz</h2><label class="sw"><input type="checkbox" id="dp" data-i="dp" ${dp()?'checked':''}><span>Modo Deadpool<small>Cores, logo e falas do Deadpool no app inteiro</small></span></label><label class="sw"><input type="checkbox" id="falas" data-i="falas" ${f?'checked':''}>Mostrar frases durante o treino</label>${f?`<label class="sw"><input type="checkbox" id="voz" data-i="voz" ${v?'checked':''}>Ouvir as frases em voz alta</label>${v?(dp()?`<p class="mut" id="vzx" role="status">${vozTxt()}</p>`:'')+bt('testaF','Testar a voz'):''}`:''}</section>
   ${pausaHTML()}
   ${ajDescanso()}
+  ${spCfg(bt)}
   ${N.on?`<section class="card stack"><h2>Conta</h2>${contaHTML()}</section>`:''}
   <section class="card stack"><h2>Cópia dos treinos</h2><p class="mut">${window.claude?'Para levar treinos e histórico a outro aparelho ou link, copie aqui e traga lá.':N.on?'Seus treinos já ficam salvos na conta. A cópia é só uma garantia a mais.':'Tudo fica guardado neste aparelho. Salve uma cópia de vez em quando, para não perder nada se trocar de celular.'}</p><div class="two">${window.claude?bt('copiaDados','Copiar')+bt('trazDados','Trazer'):bt('salvaArq','Salvar cópia')+bt('trazCopia','Trazer cópia')}</div></section>
   ${AT.on?`<section class="card stack"><h2>Atualização</h2><p class="mut" id="atx" role="status">${esc(AT.txt)}</p>${bt('atualiza','Procurar atualização')}</section>`:''}
@@ -1508,11 +1520,11 @@ config(){const v=cfg().voz!==false,f=cfg().falas!==false,bt=(a,t)=>`<button styl
 privacidade(){const b=(t,l)=>`<section class="card"><h2 style="margin-bottom:8px">${t}</h2>${l.map(x=>`<p style="margin-top:8px">${x}</p>`).join('')}</section>`;
   return `<div class="row" style="padding:12px 0"><button class="ic" data-a="voltaPriv" aria-label="Voltar">${ico('volta')}</button><h2 class="g">Privacidade</h2></div><div class="stack">
   <p>O app guarda só o que precisa para mostrar seus treinos. Não tem anúncios nem ferramentas que acompanham o que você faz.</p>
-  ${b('Neste aparelho',['Treinos, cargas, repetições, cardio, anotações, ajustes, nome de jogador e foto. Se você marcar dor ou lesão num exercício, isso também fica no registro.','Uma música escolhida para o alarme fica só aqui.','Servem para mostrar seu histórico, sugerir cargas e calcular seu nível, mesmo sem internet.'])}
+  ${b('Neste aparelho',['Treinos, cargas, repetições, cardio, anotações, ajustes, nome de jogador e foto. Se você marcar dor ou lesão num exercício, isso também fica no registro.','Uma música escolhida para o alarme fica só aqui.','Se você ligar o Spotify, o acesso e as músicas dos últimos treinos ficam só aqui. O app só consegue ver o que está tocando, e só durante o treino. Desligar apaga tudo isso.','Servem para mostrar seu histórico, sugerir cargas e calcular seu nível, mesmo sem internet.'])}
   ${N.on?b('Na sua conta',['O login é feito pelo Firebase, do Google. Ele guarda seu e-mail e, se você entrar com o Google, o nome e a foto dessa conta. A senha fica com o Firebase, e o app não a guarda.','Seus treinos, ajustes, nome de jogador e foto são copiados para o banco de dados do Firebase, para voltarem em outro celular. As regras do servidor só deixam a sua conta ler e mudar esses dados. Quem administra o app consegue vê-los pelo painel do Firebase.'])
   +grPriv(b)
   +b('No ranking, só se você participar',['Outras pessoas com conta veem seu apelido, nível, XP, número de treinos e XP da semana. Foto, e-mail, cargas e exercícios não aparecem.','Se você denunciar alguém, guardamos o código da sua conta, o da pessoa, o nome dela no ranking e o motivo. Só quem administra o app lê.']):''}
-  ${b('Quem mais recebe algo',['O app fica no GitHub Pages, e as letras e o login vêm de servidores do Google. Como em qualquer site, esses serviços recebem o endereço de internet do seu aparelho.'])}
+  ${b('Quem mais recebe algo',['O app fica no GitHub Pages, e as letras e o login vêm de servidores do Google. Como em qualquer site, esses serviços recebem o endereço de internet do seu aparelho.','O Spotify recebe o mesmo quando você liga a sua conta, escolhe uma música ou abre um post que tem uma.'])}
   ${b('Como apagar',[...(N.on?['Tudo: em Perfil, Configurações, Apagar minha conta. Somem o login, os treinos na nuvem, seu lugar no ranking e, nos grupos, seu perfil, seus posts e suas fotos. Você escolhe se os treinos deste aparelho somem também. Denúncias enviadas continuam guardadas.','Só o ranking: na tela do ranking, Sair do ranking.','Só um grupo: Sair do grupo. Seus posts e fotos somem dele. Um post sozinho também pode ser apagado.','Só este aparelho: Sair da conta e apagar deste aparelho.']:['Limpe os dados deste site no navegador.']),'Para levar seus dados, use Salvar cópia nas Configurações.'])}
   ${b('Dúvidas e pedidos',['Escreva na página do projeto. Ela é pública, então não coloque dados pessoais lá.','<a class="lk" href="https://github.com/Muzashii/mickey/issues" target="_blank" rel="noopener noreferrer">Abrir a página de contato no GitHub</a>'])}
   </div>`},
@@ -2045,8 +2057,8 @@ function grafico(){const g=$('graf');if(!g)return;const D=evDados(ui.hv=='exer'?
   if(n<2)h+=t(0,'middle',br(v[0])+un);else{if(W>=170)h+=t(0,'start',br(v[0]));h+=t(n-1,'end',br(v[n-1])+un)}
   h+=n<2?`<text class="d" x="${W/2}" y="154" text-anchor="middle">${dt(d0)}</text>`:(W>=170?`<text class="d" x="0" y="154">${dt(d0)}</text>`:'')+`<text class="d" x="${W}" y="154" text-anchor="end">${dt(p[n-1].d)}</text>`;
   g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=h}
-function render(topoTela){document.documentElement.classList.toggle('dp',dp());document.title=nome();document.body.classList.toggle('fora',fora());if(fora()){const a=document.activeElement?.id;$('app').innerHTML=entradaHTML();tela();rota();if(topoTela)scrollTo(0,0);else if(a&&$(a)&&$('app').contains($(a)))$(a).focus({preventScroll:true});return}const f=document.activeElement,y=scrollY,sel=f&&f!=$('app')&&$('app').contains(f)?f.id?'#'+f.id:f.dataset.a?`[data-a="${f.dataset.a}"]`+['v','j','c'].map(k=>f.dataset[k]!=null?`[data-${k}="${f.dataset[k]}"]`:'').join(''):'':'';const n=poVe()?'postar':ui.tab=='grupo'?'grupo':ui.tab=='treino'?(ui.v||'home'):ui.tab=='hist'?(ui.hv||'hist'):ui.tab=='perfil'?'perfil':ui.tab=='cardio'?'cardio':'tempo';$('app').innerHTML=(V[n]||V.home)();document.querySelectorAll('nav button').forEach(b=>b.dataset.v==ui.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  $('exs').innerHTML=[...new Set([...treinos().flatMap(t=>t.ex.map(e=>e.n)),...COMUNS])].map(n=>`<option value="${esc(n)}">`).join('');grafico();saveUI();tick();tela();rota();if(topoTela){scrollTo(0,0);if($('dlg').hidden&&$('ring').hidden)$('app').focus({preventScroll:true})}else{scrollTo(0,y);if(sel)$('app').querySelector(sel)?.focus({preventScroll:true})}tgTela(topoTela)}
+function render(topoTela){document.documentElement.classList.toggle('dp',dp());document.title=nome();document.body.classList.toggle('fora',fora());if(fora()){const a=document.activeElement?.id;$('app').innerHTML=entradaHTML();tela();rota();spOlha();if(topoTela)scrollTo(0,0);else if(a&&$(a)&&$('app').contains($(a)))$(a).focus({preventScroll:true});return}const f=document.activeElement,y=scrollY,sel=f&&f!=$('app')&&$('app').contains(f)?f.id?'#'+f.id:f.dataset.a?`[data-a="${f.dataset.a}"]`+['v','j','c'].map(k=>f.dataset[k]!=null?`[data-${k}="${f.dataset[k]}"]`:'').join(''):'':'';const n=poVe()?'postar':ui.tab=='grupo'?'grupo':ui.tab=='treino'?(ui.v||'home'):ui.tab=='hist'?(ui.hv||'hist'):ui.tab=='perfil'?'perfil':ui.tab=='cardio'?'cardio':'tempo';$('app').innerHTML=(V[n]||V.home)();document.querySelectorAll('nav button').forEach(b=>b.dataset.v==ui.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('exs').innerHTML=[...new Set([...treinos().flatMap(t=>t.ex.map(e=>e.n)),...COMUNS])].map(n=>`<option value="${esc(n)}">`).join('');grafico();saveUI();tick();tela();rota();spOlha();if(topoTela){scrollTo(0,0);if($('dlg').hidden&&$('ring').hidden)$('app').focus({preventScroll:true})}else{scrollTo(0,y);if(sel)$('app').querySelector(sel)?.focus({preventScroll:true})}tgTela(topoTela)}
 addEventListener('resize',grafico);
 let tq;function toast(m,desf,bt='Desfazer'){const t=$('toast');t.classList.remove('rec');t.innerHTML=`<span>${esc(m)}</span>${desf?`<button>${bt}</button>`:'<span></span>'}`;t.hidden=false;if(desf)t.querySelector('button').onclick=()=>{t.hidden=true;desf();if(bt=='Desfazer')zoa('desfazer')};clearTimeout(tq);tq=setTimeout(()=>t.hidden=true,desf?7000:3000)}
 /* botão voltar do Android: uma entrada no histórico para cada camada aberta, e voltar fecha a de cima */
@@ -2058,7 +2070,7 @@ addEventListener('popstate',()=>{if(pulo){clearTimeout(pulo);pulo=0}else fechaCa
 if(!window.claude){try{history.scrollRestoration='manual'}catch{}addEventListener('pagehide',()=>{try{sessionStorage.setItem('mt.y',scrollY)}catch{}})}
 let dAnt=null;
 /* com alarme ou diálogo aberto, o resto da tela fica inativo */
-function modal(){rota();const a=!$('ring').hidden&&!$('ring').classList.contains('faixa'),d=!$('dlg').hidden;for(const i of ['app','rest','toast'])$(i).inert=a||d;document.querySelector('nav').inert=a||d;$('dlg').inert=a;(a?$('ring'):d?$('dlg'):null)?.querySelector('button').focus()}
+function modal(){rota();const a=!$('ring').hidden&&!$('ring').classList.contains('faixa'),d=!$('dlg').hidden;for(const i of ['app','rest','som','toast'])$(i).inert=a||d;document.querySelector('nav').inert=a||d;$('dlg').inert=a;(a?$('ring'):d?$('dlg'):null)?.querySelector('button').focus()}
 function fechaDlg(){$('dlg').hidden=true;modal();if(dAnt?.isConnected)dAnt.focus({preventScroll:true})}
 function abreDlg(f){dAnt=document.activeElement;const d=$('dlg');d.hidden=false;d.setAttribute('aria-label',d.querySelector('h2').textContent);d.onclick=e=>{const o=e.target.closest('[data-o]');if(!o&&e.target!=d)return;const v=o?o.dataset.o:null;fechaDlg();f(v)};d.onkeydown=e=>{const b=[...d.querySelectorAll('button,input,textarea')];if(e.key=='Escape'){e.stopPropagation();fechaDlg()}else if(e.key=='Tab'){const i=b.indexOf(document.activeElement);if(e.shiftKey?i<=0:i==b.length-1){e.preventDefault();b[e.shiftKey?b.length-1:0].focus()}}};modal()}
 function pergunta(tit,txt,ops){$('dlg').innerHTML=`<div class="stack"><h2>${esc(tit)}</h2><p>${esc(txt)}</p>${ops.map((o,i)=>`<button class="big ${i?'':'pri'}" data-o="${i}">${esc(o[0])}</button>`).join('')}</div>`;abreDlg(o=>{if(o!=null)ops[o][1]?.()})}
@@ -2697,6 +2709,7 @@ function tgRes(q){let j=q.j;try{if(typeof j=='string')j=JSON.parse(j)}catch{j=0}
   const n=(...k)=>{for(const x of k)if(typeof j[x]=='number'&&isFinite(j[x])&&j[x]>0)return Math.min(j[x],1e7);return 0},l=j.ex??j.exs??j.exercicios;
   const rc=j.rec??j.recs??j.recordes,ex=(Array.isArray(l)?l:[]).slice(0,60).filter(e=>e&&typeof e=='object');
   return{min:n('min'),ser:n('ser','series','ns'),kg:n('kg','vol'),km:n('km'),rec:Array.isArray(rc)?rc.length:Math.min(+rc||0,99),ex}}
+const grJ2=j=>{try{return(typeof j=='string'?JSON.parse(j):j)||{}}catch{return{}}};
 /* carga e séries de um exercício do amigo, no que vier: número, texto ou lista de séries */
 const tgExL=e=>{const n=x=>(typeof x=='number'&&isFinite(x)||typeof x=='string')&&String(x).trim()?String(typeof x=='number'?br(x):x).slice(0,60):'',S=Array.isArray(e.sets)?e.sets:0,s=n(S?S.length:e.s),r=n(e.r??e.reps);
   const kg=n(e.kg??(S&&Math.max(0,...S.map(q=>+q?.kg||0))||'')),k2=n(e.kg2);return[s&&r?s+' × '+r:s?s+(s=='1'?' série':' séries'):r,kg&&kg!='0'?kg+(k2&&k2!='0'?' + '+k2:'')+' kg':''].filter(Boolean).map(tgT)};
@@ -2765,7 +2778,7 @@ function tgPost(gid,q,pend){const p=tgPid(q),m=tgM(gid,q.u),eu=q.u==tgEu(),n=tgT
   const r=tgRes(q),sub=tgSub(r),d=tgData(q.dia),ou=d&&tgS(q)&&iso(tgS(q))!=q.dia?', treino de '+dias(d):'',ti=tgT(String(q.ti||'Treino').slice(0,80)),u=tgUrl(gid,p),seg=/_\d$/.test(p);
   return `<article class="gp card" aria-label="${ti}, treino de ${eu?'você':n}, ${est}"><header class="gph"><button class="gpq" ${m?`data-a="grPerfil" data-v="${esc(q.u)}"`:'disabled'}>${tgAv(m)}<span class="g"><b>${eu?'Você':n}</b><small>${est}${ou}</small></span></button>${lx}</header>
   <button class="gft" data-a="grVe" data-v="${esc(p)}" aria-label="Foto do treino de ${eu?'você':n}. Abrir em tela cheia"><img ${u?`src="${esc(u)}"`:''} data-f="${esc(p)}" alt=""><span>Carregando a foto…</span>${q.g?'<i class="chip" style="font-style:normal">da galeria</i>':''}</button>
-  <div class="gpc"><h3>${ti}</h3>${sub?`<p class="gpr">${sub}</p>`:''}${tx}${seg?'<p class="mut">Mais um treino no mesmo dia. O dia conta uma vez.</p>':''}${r.ex.length?`<details data-k="${esc(p)}"><summary>Ver exercícios${ico('baixo')}</summary>${tgExs(r.ex)}</details>`:''}</div>${pend?'':tgReac(gid,
+  <div class="gpc"><h3>${ti}</h3>${sub?`<p class="gpr">${sub}</p>`:''}${tx}${musL(musOk(grJ2(q.j).m))}${seg?'<p class="mut">Mais um treino no mesmo dia. O dia conta uma vez.</p>':''}${r.ex.length?`<details data-k="${esc(p)}"><summary>Ver exercícios${ico('baixo')}</summary>${tgExs(r.ex)}</details>`:''}</div>${pend?'':tgReac(gid,
   q,0,pode&&!eu)}</article>`}
 const tgVivos=gid=>(tgG(gid)?.p||[]).filter(q=>q&&!q.x&&(q.k=='t'||q.k=='m'));
 /* lista de [chave, html]; o que não mudou não é redesenhado */
@@ -2894,7 +2907,7 @@ function tgForm(cod,n){const c=cfg(),ap=[c.rkn,c.nick].find(x=>x&&apelidoOk(x))|
 function tgVai(gid,s='p'){if(gid)ui.gid=gid;ui.gs=s;ui.gv='';ui.po=null;ui.tab='treino';A.tab('grupo')}
 /* ---------- postar ---------- */
 /* o que ficou guardado do post passa por aqui ao abrir: a foto fica no idb, o resto na tela guardada */
-function arrumaPo(p){if(!p||typeof p.s!='string'||!Array.isArray(p.gs))return null;return{s:p.s,gs:p.gs.filter(g=>typeof g=='string').slice(0,5),tx:String(p.tx||'').slice(0,500),gal:p.gal?1:0,foto:p.foto?1:0,cam:p.cam?1:0,ab:p.ab?1:0}}
+function arrumaPo(p){if(!p||typeof p.s!='string'||!Array.isArray(p.gs))return null;return{s:p.s,gs:p.gs.filter(g=>typeof g=='string').slice(0,5),tx:String(p.tx||'').slice(0,500),gal:p.gal?1:0,foto:p.foto?1:0,cam:p.cam?1:0,ab:p.ab?1:0,mu:p.mu===null?null:musOk(p.mu)||undefined}}
 function tgPrep(id,gal){const s=tgItem(id);if(!s)return 0;if(!tgVale(s)){toast('Só dá para postar até 2 dias depois do treino.');return 0}
   if(ui.po?.s!=id){const f=tgFalta(s).map(g=>g.id);ui.po={s:id,gs:f.includes(ui.gid)||f.length<2?[...f]:f,tx:'',gal:0,foto:0,cam:0,ab:0};if(!f.length)ui.po.gs=tgL().map(g=>g.id)}ui.po.cam=1;TG.cam=1;saveUI();return 1}
 /* a câmera é outro app: se o Android fechar esta página, ui.po diz em que ponto a pessoa estava */
@@ -2921,10 +2934,10 @@ V.postar=()=>{const p=ui.po,s=p&&tgItem(p.s);if(!s||!tgL().length){tgLimpaPo();r
   const bt=(pri)=>`<button class="${pri?'big pri':''} cam" data-a="grTira" data-v="${esc(p.s)}" ${at}>${tgI('cam')}${pr?'Tirar outra':'Tirar foto'}</button><button class="${pri?'big':''}" data-a="grGal" data-v="${esc(p.s)}" ${at}>${pr?'Da galeria':'Escolher da galeria'}</button>`;
   return `<div class="po stack"><div class="row" style="padding-top:12px"><button class="ic" data-a="grPoSai" aria-label="Voltar sem postar">${ico('volta')}</button><div class="g"><h1 style="font-size:20px">Postar ${esc(tgNome(s))}</h1><p class="mut">${maiu(dias(s.ini))}, ${x}</p></div></div>
   ${perd?'<p class="gav2" role="alert">A foto não chegou: o celular fechou o app enquanto a câmera estava aberta. Seu treino está salvo. Tire de novo ou escolha da galeria.</p>':''}${TG.erro?`<p class="erro" role="alert">${tgT(TG.erro)}</p>`:''}
-  ${pr?`<img class="pfo" src="${esc(TG.url)}" alt="Foto que vai para o grupo"><div class="two">${bt()}</div><label>Legenda<textarea id="potx" rows="2" maxlength="500" placeholder="Opcional" ${at}>${esc(p.tx)}</textarea></label>`
+  ${pr?`<img class="pfo" src="${esc(TG.url)}" alt="Foto que vai para o grupo"><div class="two">${bt()}</div><label>Legenda<textarea id="potx" rows="2" maxlength="500" placeholder="Opcional" ${at}>${esc(p.tx)}</textarea></label>${musPo(p,s,at)}`
    :TG.lendo||p.foto?'<div class="pvz" role="status">Preparando a foto…</div>':`<div class="pvz">${tgI('cam')}<p>${z('A foto prova que você foi. Vale você, o aparelho ou o espelho.','A foto é a prova do crime. Vale você, o ferro ou o espelho.')}</p></div>${bt(1)}`}
   ${L.length>1?`<fieldset style="border:0;margin:0;padding:0"><legend class="mut">Postar em</legend>${L.map(g=>{const ja=tgJa(s,g.id);
-  return `<label class="sw"><input type="checkbox" data-i="pog" id="pog_${esc(g.id)}" data-v="${esc(g.id)}" ${gs.includes(g.id)?'checked':''} ${at}><span>${tgT(g.n)}${ja?'<small>Já postado aqui</small>':''}</span></label>`}).join('')}</fieldset>`:pr?`<p class="mut">Quem está em ${tgT(L[0].n)} vai ver a foto, o tempo, as séries e os exercícios.</p>`:''}
+  return `<label class="sw"><input type="checkbox" data-i="pog" id="pog_${esc(g.id)}" data-v="${esc(g.id)}" ${gs.includes(g.id)?'checked':''} ${at}><span>${tgT(g.n)}${ja?'<small>Já postado aqui</small>':''}</span></label>`}).join('')}</fieldset>`:pr?`<p class="mut">Quem está em ${tgT(L[0].n)} vai ver a foto, o tempo, as séries${musDe(p,s)?', os exercícios e a música':' e os exercícios'}.</p>`:''}
   ${pr?`<div class="pop"><button class="big pri" id="pobt" data-a="grPosta" ${at}>${TG.posta?'Postando…':'Postar'}</button></div>`:''}</div>`};
 /* ---------- grupo: ações ---------- */
 const tabG=A.tab,fotoG=A.foto;
@@ -2975,7 +2988,7 @@ grEsc(){const l=tgDaPara();if(!l.length)return pergunta('Nenhum treino para post
 grPoSai(){if(TG.posta)return toast('A foto ainda está sendo enviada.');const s=tgItem(ui.po?.s);tgLimpaPo();render(1);if(s&&!s.gp?.length)toast('Seu treino está salvo. Dá para postar até 2 dias depois.')},
 async grPosta(){const p=ui.po,s=p&&tgItem(p.s);if(!s||!TG.blob||TG.posta)return;const L=tgL(),gs=p.gs.filter(g=>L.some(q=>q.id==g));if(!gs.length)return toast('Escolha pelo menos um grupo.');
   if(!tgVale(s))return toast('Só dá para postar até 2 dias depois do treino.');TG.posta=1;TG.erro='';render();
-  try{await grTreino(gs,s,{blob:TG.blob,galeria:!!p.gal,tx:p.tx.trim()});const a=items[p.s];if(a){a.gp=[...new Set([...(a.gp||[]),...gs])];put(a)}TG.posta=0;tgLimpaPo();if(ui.v=='fim')ui.v='';tgVai(gs.includes(ui.gid)?ui.gid:gs[0],'c');const off=tgPend().length&&!navigator.onLine;
+  try{await grTreino(gs,s,{blob:TG.blob,galeria:!!p.gal,tx:p.tx.trim(),mu:musDe(p,s)});const a=items[p.s];if(a){a.gp=[...new Set([...(a.gp||[]),...gs])];put(a)}TG.posta=0;tgLimpaPo();if(ui.v=='fim')ui.v='';tgVai(gs.includes(ui.gid)?ui.gid:gs[0],'c');const off=tgPend().length&&!navigator.onLine;
     toast(off?'Sem internet. A foto vai sozinha quando a conexão voltar.':z('Treino postado','Postado. Agora ninguém pode duvidar.'));zoa('grFoto')}
   catch(e){TG.posta=0;TG.erro=tgErro(e,'A foto não foi enviada. Confira a internet e tente de novo.');if(ui.po){render();document.querySelector('.po .erro')?.scrollIntoView({block:'center'})}else toast(TG.erro)}},
 /* ajustes */
@@ -3000,8 +3013,88 @@ async function tgConvite(c){if(!tgOk())throw tgFalha('Os grupos não estão disp
 async function tgCop(u){try{await navigator.clipboard.writeText(u);toast('Link copiado')}catch{throw tgFalha('Não consegui copiar. Passe o código para seus amigos.')}}
 async function tgBusca(){try{await grBusca(ui.gid,1)}catch(e){toast(tgErro(e))}grPinta()}
 addEventListener('online',()=>grPinta());addEventListener('offline',()=>grPinta());
+/* ---------- música do treino (Spotify) ----------
+   Com a conta ligada, o app lê só a música que está tocando, com a tela do treino aberta. Login sem servidor (PKCE): não existe chave secreta aqui.
+   O plano pessoal do Spotify aceita o dono do app e mais 5 contas, liberadas uma a uma no painel. Os outros mandam a música pelo botão Compartilhar do Spotify ou pelo link.
+   SPOTIFY vazio = sem a opção de ligar a conta. música = {i: id, n: nome, a: artistas, c: capa}
+   mt.sp = {rt, at, ex: fim do at}; mt.spm = {início do treino: [músicas ouvidas]}. Nada disso vai para a nuvem. */
+const SPOTIFY='15128d11e5b9442f81b028c3fecc8f31';
+const SPI='<svg class="spi" viewBox="0 0 24 24" role="img" aria-label="Spotify"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>',spUrl=m=>'https://open.spotify.com/track/'+m.i,SPR=()=>new URL('./',location.href).href;
+/* função, e não const: arrumaUi a usa antes de o script chegar aqui. Vale também para o que vem dos outros */
+function musOk(m){if(!m||typeof m!='object'||!/^[A-Za-z0-9]{22}$/.test(m.i))return null;const t=v=>typeof v=='string'?v.replace(/[\u0000-\u001f\u007f\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069<>"]/g,'').trim().slice(0,120):'';
+  return{i:m.i,n:t(m.n)||'Música no Spotify',a:t(m.a),c:/^https:\/\/(i\.scdn\.co|image-cdn-[a-z]{2}\.spotifycdn\.com)\/image\/[\da-f]{40,64}$/.test(m.c)?m.c:''}}
+const capa=(m,k='cpa')=>m.c?`<img class="${k}" src="${esc(m.c)}" alt="" referrerpolicy="no-referrer">`:'',musTx=m=>`<span class="g"><b>${esc(m.n)}</b><small>${esc(m.a)||'Spotify'}</small></span>`;
+/* linha da música num post: toca e abre no Spotify */
+const musL=m=>m?`<a class="mus" href="${spUrl(m)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(m.n)}${m.a?', de '+esc(m.a):''}. Abrir no Spotify">${capa(m)}${musTx(m)}${SPI}</a>`:'';
+/* músicas ouvidas, por treino; só as dos últimos 3 dias, que é até quando dá para postar */
+const musLista=ini=>{const l=jget('mt.spm')?.[ini];return Array.isArray(l)?l.map(musOk).filter(Boolean):[]};
+function musGuarda(ini,m){const o=jget('mt.spm')||{},l=musLista(ini).filter(x=>x.i!=m.i);l.push(m);o[ini]=l.slice(-30);for(const k in o)if(+k<Date.now()-4*864e5)delete o[k];jset('mt.spm',o)}
+/* a do post: a escolhida, ou a última ouvida; null = a pessoa tirou */
+const musDe=(p,s)=>p.mu===null?null:p.mu||musLista(s.ini).at(-1)||null;
+const musPo=(p,s,at)=>{const m=musDe(p,s);return m?`<div><p class="mut">Música do treino</p><div class="mus">${capa(m)}${musTx(m)}${SPI}<button class="txt" data-a="musTroca" ${at}>Trocar</button></div></div>`:`<button class="txt" data-a="musTroca" ${at}>Adicionar música do Spotify</button>`};
+/* link do Spotify, no meio de um texto ou sozinho */
+const musLink=t=>String(t||'').match(/open\.spotify\.com\/(?:intl-[\w-]+\/)?track\/([A-Za-z0-9]{22})/)?.[1]||'';
+async function musBusca(i){let d={};try{const q=await prazo(fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+i)),8e3);if(q.ok)d=await q.json()}catch{}return musOk({i,n:d?.title,a:'',c:d?.thumbnail_url})}
+/* treino que recebe a música: o que está aberto, o cardio ao vivo ou o último que ainda dá para postar */
+const musAlvo=()=>ativa()||ui.cl||tgDaPara()[0];
+/* o Android abre o app com ?text=… quando alguém compartilha do Spotify (share_target no manifest) */
+function musChega(){const q=new URLSearchParams(location.search);if(!['title','text','url'].some(k=>q.has(k)))return;const t=['url','text','title'].map(k=>q.get(k)).join(' '),i=musLink(t),a=musAlvo();try{history.replaceState(history.state,'',location.pathname)}catch{}
+  setTimeout(async()=>{if(!i)return toast('Só dá para guardar uma música do Spotify.');if(!a)return toast('Comece um treino para guardar a música nele.');const m=await musBusca(i);musGuarda(a.ini,m);if(ui.po&&tgItem(ui.po.s)?.ini==a.ini){ui.po.mu=m;saveUI()}render();toast('Música guardada no treino')})}
+/* ---------- Spotify: conta ---------- */
+const SP={m:null,tm:0,vez:null,tk:null,cor:{},nao:0,em:0,cal:0},spTem=()=>!!SPOTIFY&&!window.claude&&!!jget('mt.sp')?.rt;
+const spB64=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),spFalha=(c,ms)=>Object.assign(Error('spotify '+c),{c,ms});
+async function spLiga(){const v=spB64(crypto.getRandomValues(new Uint8Array(48))),st=spB64(crypto.getRandomValues(new Uint8Array(16))),h=spB64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))));
+  jset('mt.spv',{v,st,em:Date.now()});saveUI();location.assign('https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:SPOTIFY,response_type:'code',redirect_uri:SPR(),state:st,scope:'user-read-currently-playing',code_challenge_method:'S256',code_challenge:h}))}
+async function spToken(x){let q,d={};try{q=await prazo(fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams({client_id:SPOTIFY,...x})}))}catch{throw spFalha('rede')}
+  try{d=await q.json()}catch{}if(!q.ok)throw spFalha(d.error=='invalid_grant'?'velho':'rede');if(!d.access_token||!(d.refresh_token||x.refresh_token))throw spFalha('rede');
+  return{rt:d.refresh_token||x.refresh_token,at:d.access_token,ex:Date.now()+(+d.expires_in||3600)*1e3-6e4}}
+/* volta do login: ?code=…&state=…; o state confere que o pedido saiu daqui */
+function spVolta(){const q=new URLSearchParams(location.search),st=q.get('state'),p=jget('mt.spv');if(!st||!(q.has('code')||q.has('error')))return false;try{history.replaceState(history.state,'',location.pathname);localStorage.removeItem('mt.spv')}catch{}
+  if(!SPOTIFY||p?.st!=st||!(Date.now()-p.em<36e5))return true;
+  setTimeout(async()=>{if(q.has('error'))return toast('O Spotify não foi ligado.');try{jset('mt.sp',await spToken({grant_type:'authorization_code',code:q.get('code'),redirect_uri:SPR(),code_verifier:p.v}));SP.nao=0;const r=await spPede();SP.m=r.m;render();toast('Spotify ligado')}
+    catch(e){if(e.c=='nao')SP.nao=1;else if(!spTem())return toast('O Spotify não respondeu. Tente ligar de novo.');render();toast(SP.nao?'Esta conta do Spotify ainda não foi liberada.':'Spotify ligado')}});return true}
+function spEsquece(){clearTimeout(SP.tm);SP.m=null;SP.nao=0;for(const k of ['mt.sp','mt.spm','mt.spv'])try{localStorage.removeItem(k)}catch{}somPinta()}
+/* um pedido de renovação por vez. Outra aba pode ter renovado antes: por isso lê de novo do aparelho */
+const spAt=forca=>SP.tk??=(async()=>{const s=jget('mt.sp');if(!s?.rt)throw spFalha('velho');if(!forca&&s.at&&s.ex>Date.now())return s.at;
+  try{const n=await spToken({grant_type:'refresh_token',refresh_token:s.rt});if(jget('mt.sp')?.rt!=s.rt)throw spFalha('rede');jset('mt.sp',n);return n.at}
+  catch(e){const a=jget('mt.sp');if(e.c!='velho'||a?.rt!=s.rt)throw a?.rt&&a.rt!=s.rt?spFalha('rede'):e;localStorage.removeItem('mt.sp');throw e}})().finally(()=>SP.tk=null);
+/* devolve {m: música ou null, ms: quando perguntar de novo} */
+async function spPede(dnv){const at=await spAt(dnv);let q;try{q=await prazo(fetch('https://api.spotify.com/v1/me/player/currently-playing',{headers:{Authorization:'Bearer '+at}}))}catch{throw spFalha('rede')}
+  if(q.status==401&&!dnv)return spPede(1);if(q.status==204)return{m:null,ms:45e3};let d={};try{d=await q.json()}catch{}
+  if(q.status==403)throw spFalha('nao');if(q.status==429)throw spFalha('calma',d?.error?.reason=='QUOTA_EXCEEDED'||d?.reason=='QUOTA_EXCEEDED'?18e5:Math.max(60,+q.headers.get('Retry-After')||0)*1e3);if(!q.ok)throw spFalha('rede');
+  const t=d?.item,im=t?.album?.images,m=d?.is_playing&&t?.type=='track'?musOk({i:t.id,n:t.name,a:t.artists?.map(a=>a.name).join(', '),c:Array.isArray(im)?(im.find(x=>x.width==300)||im[0])?.url:''}):null;
+  return{m,ms:m?Math.max(5e3,Math.min(3e4,(t.duration_ms-d.progress_ms||3e4)+1500)):45e3}}
+/* só pergunta com a tela do treino ou do cardio ao vivo na frente */
+const spOnde=()=>fora()?0:ui.tab=='treino'&&ui.v=='sessao'&&S()&&!S().fim?S().ini:ui.tab=='cardio'&&ui.cl?ui.cl.ini:0;
+function spOlha(){if(!spTem()||SP.nao||document.hidden||!spOnde()){clearTimeout(SP.tm);SP.tm=0;return somPinta()}somPinta();if(!SP.tm&&!SP.vez)spEm(Math.max(0,SP.em-Date.now()))}
+function spEm(ms){clearTimeout(SP.tm);SP.em=Date.now()+ms;SP.tm=setTimeout(()=>{SP.tm=0;spVe()},ms)}
+function spVe(){const ini=spOnde();if(SP.vez||!ini||document.hidden||!spTem())return;let ms=6e4;
+  SP.vez=spPede().then(r=>{if(!spTem())return;SP.m=r.m;ms=r.ms;if(r.m&&musLista(ini).at(-1)?.i!=r.m.i)musGuarda(ini,r.m)}).catch(e=>{SP.m=null;if(e.ms){ms=e.ms;SP.cal=Date.now()+ms}if(e.c=='nao'){SP.nao=1;toast('Esta conta do Spotify ainda não foi liberada.')}else if(e.c=='velho')toast('O Spotify pediu para você entrar de novo.',spLiga,'Ligar')})
+    .finally(()=>{SP.vez=null;SP.em=Date.now()+ms;spOlha()})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)SP.em=SP.cal;spOlha()});
+/* ---------- Spotify: a linha e a luz ---------- */
+let somAnt='';
+function somPinta(){const m=spTem()&&spOnde()?SP.m:null,b=$('som'),k=m?m.i:'';document.body.classList.toggle('toca',!!m);b.hidden=!m;if(k==somAnt)return;somAnt=k;if(!m)return;
+  b.setAttribute('aria-label',`Tocando ${m.n}, de ${m.a}. Ver a música`);b.innerHTML=capa(m)+`<span class="g"><b>${esc(m.n)}</b> ${esc(m.a)}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${SPI}`;
+  luzDe(m).then(c=>{if(somAnt==m.i)$('luz').style.setProperty('--luz',c)})}
+/* cor mais viva da capa, escurecida até o texto por cima continuar legível. Sem capa ou sem permissão para ler, a cor do app */
+async function luzDe(m){if(SP.cor[m.i])return SP.cor[m.i];let c='';try{if(!m.c)throw 0;const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';i.src=m.c;await i.decode();const k=document.createElement('canvas');k.width=k.height=24;const x=k.getContext('2d');x.drawImage(i,0,0,24,24);c=luzCor(x.getImageData(0,0,24,24).data)}catch{}return SP.cor[m.i]=c||'#0000'}
+function luzCor(d){const g={};for(let i=0;i<d.length;i+=4){const p=[d[i],d[i+1],d[i+2]],a=Math.max(...p),b=Math.min(...p),s=a?(a-b)/a:0,k=p.map(v=>v>>5).join(),o=g[k]??={w:0,p:[0,0,0],n:0};o.w+=.05+s*a/255;o.n++;p.forEach((v,j)=>o.p[j]+=v)}
+  const o=Object.values(g).sort((a,b)=>b.w-a.w)[0];let p=o.p.map(v=>v/o.n);const lum=q=>q.reduce((t,v,j)=>t+(v/255)**2.2*[.2126,.7152,.0722][j],0),l=lum(p);if(l>.045)p=p.map(v=>v*(.045/l)**(1/2.2));return`rgb(${p.map(Math.round).join(' ')})`}
+/* ---------- Spotify: configurações e ações ---------- */
+const spCfg=bt=>{if(window.claude)return'';const t=spTem();return `<section class="card stack" id="spot" tabindex="-1"><h2 class="row" style="gap:8px">${SPI}Música do treino</h2>
+  ${SPOTIFY?`<p class="mut" role="status">${SP.nao&&t?'Esta conta do Spotify ainda não foi liberada. O Spotify só aceita 5 contas convidadas no Mickey: peça a quem administra o app.':t?'Spotify ligado. A música que estiver tocando aparece no treino, e você pode colocar no post da foto.':'Ligue o Spotify para ver no treino a música que está tocando. O app não controla a sua música nem vê as suas playlists.'}</p>${t?(SP.nao?bt('spDnv','Tentar de novo'):'')+bt('spSai','Desligar o Spotify'):bt('spEntra','Ligar o Spotify')}`:''}
+  <p class="mut">${SPOTIFY?'Sem ligar a conta, também dá: no':'No'} Spotify, toque em Compartilhar e escolha o Mickey. A música fica guardada no treino, para ir junto com a foto.</p></section>`};
+Object.assign(A,{
+spEntra(){spLiga().catch(()=>toast('Não consegui abrir o Spotify. Tente de novo.'))},spDnv(){SP.nao=0;SP.em=0;spPede().then(()=>toast('Conta liberada')).catch(e=>{if(e.c=='nao')SP.nao=1;toast(SP.nao?'Ainda não foi liberada.':'O Spotify não respondeu. Tente de novo.')}).finally(()=>render())},
+spSai(){pergunta('Desligar o Spotify?','O acesso e as músicas guardadas somem deste aparelho. O que já foi postado continua no grupo.',[['Desligar',()=>{spEsquece();render();toast('Spotify desligado')}],['Cancelar']])},
+som(){const m=SP.m;if(!m)return;$('dlg').innerHTML=`<div class="stack dlx" style="text-align:center">${capa(m,'capa')}<div><h2>${esc(m.n)}</h2><p class="mut">${esc(m.a)}</p></div><a class="big" style="background:#191414;color:#fff" href="${spUrl(m)}" target="_blank" rel="noopener noreferrer">${SPI}Abrir no Spotify</a><button class="txt" data-o="x">Fechar</button></div>`;abreDlg(()=>{})},
+musTroca(){const p=ui.po,s=p&&tgItem(p.s);if(!s)return;const l=musLista(s.ini).reverse(),a=musDe(p,s),poe=m=>{if(ui.po!=p)return;p.mu=m;saveUI();render()};
+  tgDlg(`<h2>Música do treino</h2>${l.length?`<div class="exl" style="max-height:40vh">${l.map(m=>`<button data-o="${m.i}" class="mus ${a?.i==m.i?'aqui':''}">${capa(m)}${musTx(m)}</button>`).join('')}</div>`:''}<label>Link da música no Spotify<input id="mlk" autocomplete="off" spellcheck="false" maxlength="400" placeholder="Compartilhar, Copiar link" aria-describedby="ger"></label><p class="erro" id="ger" role="alert"></p><button class="big pri" data-g="ok" data-w="Procurando…">Usar este link</button>${a?'<button data-g="tira">Postar sem música</button>':''}<button class="txt" data-o="x">Cancelar</button>`,
+  {ok:async()=>{const i=musLink($('mlk').value);if(!i)throw tgFalha('Cole o link de uma música do Spotify.','mlk');const m=await musBusca(i);musGuarda(s.ini,m);fechaDlg();poe(m)},tira:()=>{fechaDlg();poe(null)}});
+  $('dlg').querySelectorAll('.exl [data-o]').forEach(b=>b.addEventListener('click',()=>poe(l.find(m=>m.i==b.dataset.o))))}});
 /* atalhos do ícone (manifest): ?ir=treino ou ?ir=tempo. Um treino em andamento ou uma ficha sendo editada continuam como estavam */
-function atalho(){grAtalho();const v=new URLSearchParams(location.search).get('ir');if(!v)return;try{history.replaceState(history.state,'',location.pathname)}catch{}
+function atalho(){if(spVolta())return;grAtalho();musChega();const v=new URLSearchParams(location.search).get('ir');if(!v)return;try{history.replaceState(history.state,'',location.pathname)}catch{}
   if(v=='tempo')ui.tab='tempo';else if(v=='treino'){ui.tab='treino';const a=ativa();if(!['edit','cola'].includes(ui.v)){ui.v=a?'sessao':'';if(a)ui.sid=a.id}}}
 /* tela guardada que não abre: volta para o início em vez de ficar em branco, e o erro continua aparecendo no console */
 function abre1(){try{render()}catch(e){setTimeout(()=>{throw e});ui=Object.assign({},UI0);render()}}
