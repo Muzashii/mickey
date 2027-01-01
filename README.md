@@ -16,7 +16,7 @@ Aplicativo de treino para celular, gamificado como um RPG e com um treinador ran
 - **Jogo:** XP, níveis, ranks de E a S, missões ligadas ao plano da ficha, sequência com proteção, chefe do mês, atributos e títulos. As regras estão em [Regras do jogo](#regras-do-jogo).
 - **Missões:** 36 missões de nível em 12 fases, 8 trilhas de cardio com 5 paradas e 11 ultra missões. As regras estão em [Missões de uma vez só](#missões-de-uma-vez-só).
 - **Grupos:** até 5 grupos de até 30 amigos, com convite por link, conversa, foto do treino e placar por dias treinados. As regras estão em [Grupos](#grupos).
-- **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo, os nomes do jogo e a voz do app inteiro por 719 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
+- **Modo Deadpool:** em Perfil, Configurações. Troca as cores, a logo, os nomes do jogo e a voz do app inteiro por 874 falas do Deadpool, uma para cada momento. As falas têm palavrão. Os dados e as regras não mudam.
 - **Atalhos do ícone:** no Android, segurar o ícone do app instalado abre "Treino de hoje" ou "Cronômetro".
 - **Relatório:** resumo de 2, 4, 8 ou 12 semanas, com cópia em texto.
 
@@ -118,7 +118,7 @@ Um arquivo novo do app precisa entrar na lista de `.github/publica.sh`: em `arqu
 |---|---|
 | `index.html` | Aplicativo inteiro: estilos, telas e lógica |
 | `sukuna.mp3` | As 24 falas em um só áudio; o início e a duração de cada uma ficam na constante `VOZ` do `index.html` |
-| `deadpool.mp3`, `deadpool2.mp3`, `deadpool3.mp3` | As 719 falas do modo Deadpool, um MP3 curto depois do outro; a posição de cada uma fica em `VOZD`, e o momento em `FALASD` e `ZOA` |
+| `deadpool.mp3`, `deadpool2.mp3`, `deadpool3.mp3`, `deadpool4.mp3` | As 874 falas do modo Deadpool, um MP3 curto depois do outro; a posição de cada uma fica em `VOZD`, e o momento em `FALASD` e `ZOA` |
 | `sw.js` | Guarda o app no aparelho, para abrir sem internet, e baixa as versões novas |
 | `manifest.webmanifest`, `icone-*.png` | Nome e ícone do app instalado |
 | `firestore.rules` | Regras de acesso do Firestore, coladas no console do Firebase |
