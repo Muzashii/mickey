@@ -153,38 +153,38 @@ nav [aria-current=page]{color:var(--ink);background:var(--card2);box-shadow:inse
 .ult1{background:var(--card)}.ult1 .xb{height:8px}.ult1.ok{border-color:var(--ouro)}.dp .ult1.ok{border-color:#000}
 .mis .row>.xp,.mis .row>.mut{flex:none}.esf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px 0;margin-top:14px;font-size:15px;font-weight:700;text-align:center}.esf>span:nth-child(5){grid-column:2/4}.esf>span{grid-column:span 2;display:grid;justify-items:center;line-height:1.2}.esf small{font-size:13px;color:var(--mut)}
 .esf i{display:grid;place-items:center;width:48px;height:48px;margin-bottom:6px;border-radius:50%;font-style:normal;border:2px solid #ffa53a;background:linear-gradient(0deg,#ff8a1f var(--f),var(--bg) 0)}.esf i b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1a0f05;color:#ffcf8a;font-size:15px}.esf .ok i{box-shadow:0 0 14px #ff8a1f}
-/* tela de treino: a série da vez é o único bloco grande; as outras são linhas que também dá para tocar e corrigir */
+/* tela de treino: uma tabela, com todas as séries iguais e a da vez em destaque */
 .tr{display:flex;flex-direction:column;min-height:calc(100vh - 82px);min-height:calc(100svh - 82px);padding-top:8px}
 .trh{display:flex;align-items:center;gap:4px;min-height:52px}.trh .g{flex:1;font-size:15px;line-height:1.25}.trh .g b{font-size:17px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.trh .g .mut b{display:inline;font-size:15px}.trh .txt{padding-right:0}
 .exh{display:flex;align-items:center;gap:8px}.exh h1{flex:1}.exh h1.lg{font-size:28px}.edt{flex:none;padding:8px 14px}
-.vt{display:flex;align-items:center;gap:4px;padding:0;background:none;color:var(--mut);text-align:left;font-size:15px;font-weight:500;min-height:44px;width:100%;margin:-4px 0 0}.vt .ico{width:18px;height:18px;stroke-width:2.5}
-.tr .ult{margin:-6px 0 10px;font-size:15px;color:var(--mut)}.tr .ult b{color:var(--ink)}
+.vt{display:block;padding:0;background:none;color:var(--mut);text-align:left;font-size:15px;font-weight:500;min-height:44px;width:100%;margin:-4px 0 0}.vt>span{display:flex;align-items:center;gap:4px}.vt b{color:var(--ink)}.vt .ico{width:18px;height:18px;stroke-width:2.5}
+.tr .ult{margin:2px 0 10px;font-size:15px;color:var(--mut)}.tr .ult b{color:var(--ink)}
 .tr .sug{display:flex;align-items:center;gap:10px;min-height:60px;padding:5px 5px 5px 14px;line-height:1.25}.tr .sug span{flex:1}.tr .sug small{display:block;font-size:15px}
 .tr .sug button{width:auto;flex:none;margin:0;padding:8px 14px}.tr .sug.fim{border-color:var(--line);background:none}.tr .sug .cz,.tr .pq button{background:var(--card);color:var(--ink);font-weight:700}.tr .sug.desce{flex-wrap:wrap;border-color:var(--acc);background:none}.tr .desce>span{min-width:55%}
 .tr .pq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;width:100%;padding:0 7px 5px 0}.tr .pq small{flex:1 0 100%}.tr .pq button{flex:1;padding:8px 6px;min-height:48px}#faixaC,#faixaC+.card{overflow-anchor:none}
 .srs{padding:4px 12px}.srs .fala{margin:8px 0}
-.set.lin{display:flex;align-items:center;gap:0 6px;min-height:46px;padding:0 0 0 4px;color:var(--mut)}.set>b{flex:none;width:18px;color:var(--mut)}
-.set.lin .vs{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-weight:500}.set.done .vs{color:var(--ink);font-weight:700}.set.done .vs small{font-weight:500;color:var(--mut)}.vs small{font-size:15px;margin-left:4px}
-/* parecem texto, mas são campos: o tracejado mostra que dá para tocar */
-.vs input{width:4ch;min-width:44px;min-height:46px;border:0;padding:0 3px;text-align:right;font-weight:inherit;border-radius:var(--c1);background:repeating-linear-gradient(90deg,var(--steel) 0 3px,#0000 3px 6px) 50% calc(100% - 9px)/calc(100% - 6px) 1px no-repeat!important}.vs input[data-i=reps]{text-align:left}
-@supports (field-sizing:content){.vs input{field-sizing:content;width:auto;max-width:90px}}
-.chk{display:grid;place-items:center;flex:none;width:48px;height:46px;min-height:0;padding:0;background:none;color:var(--ok)}.chk .ico{width:26px;height:26px;stroke-width:3}.chk i{width:22px;height:22px;border-radius:50%;border:2px solid var(--bor)}
-.set.vez{margin:4px -4px;padding:10px 12px 12px;border-radius:6px;background:var(--card);box-shadow:inset 0 0 0 2px var(--acc)}
-.vzt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin-bottom:6px;font-size:15px}.vzt span{color:var(--mut)}
+.cabs,.set{display:grid;grid-template-columns:30px minmax(0,1fr) 58px 54px;gap:0 6px;align-items:center}
+.cabs{padding:8px 0 2px;font-size:14px;font-weight:600;color:var(--mut);text-align:center}.cabs span:first-child{text-align:left}
+.sep{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--mut)}.sep:not(.cabs+.sep){border-top:1px solid var(--line);padding-top:8px}
+.set{padding:5px 0}.set>b{text-align:center;color:var(--mut);font-size:18px}.set>input,.set .chk,.set .kg{border:1px solid var(--bor);border-radius:var(--c1);background:var(--bg)}
+.set>input{width:100%;min-height:52px;height:100%;margin:0;padding:0;text-align:center;font-size:20px;font-weight:700}
+.chk{display:grid;place-items:center;flex:none;width:48px;height:46px;min-height:0;padding:0;background:none;color:var(--ok)}.chk .ico{width:26px;height:26px;stroke-width:3}.chk i{width:22px;height:22px;border-radius:50%;border:2px solid var(--bor)}.set .chk{width:100%;height:100%;min-height:52px}
+.set.vez{margin:5px -8px;padding:8px;border-radius:6px;background:var(--card);box-shadow:inset 0 0 0 2px var(--acc)}.vez>b{color:var(--ink)!important}
+.vez>input,.vez .kg input{font-size:25px!important;font-weight:800!important}.set.vez .chk{background:var(--red);border-color:#0000;color:#fff}.vez .kg button{color:var(--acc)!important}
+.set.done .chk{background:var(--ok);border-color:var(--ok);color:#062617}
+#lado{grid-column:2/-1;font-size:14px;color:var(--mut)}#lado:not(:empty){padding-top:5px}
 .kg{position:relative;display:flex;align-items:center;border-radius:var(--c1);background:var(--bg)}.kg+.kg{margin-top:6px}.kg button{display:grid;place-items:center;flex:none;width:64px;height:64px;padding:0;background:none!important;color:var(--acc);font-size:34px;line-height:1}
 .kg label{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;font-size:17px;font-weight:600;cursor:text}.kg input{width:5ch;min-height:64px;margin:0;padding:0;border:0;background:none!important;text-align:center;font-size:34px;font-weight:800}
-@supports (field-sizing:content){.kg input{field-sizing:content;width:auto;min-width:1.5ch;max-width:6ch}}
-.kg i{position:absolute;left:8px;top:4px;font-size:13px;line-height:1.1;font-style:normal;font-weight:700;color:var(--mut)}.kg i b{color:var(--acc)}
-.reps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0 10px}.reps button,.reps input{height:48px;min-height:48px;padding:0;font-size:20px;font-weight:800;text-align:center;background:var(--bg)}
-.reps input{border:1px dashed var(--bor)}.reps input::placeholder{font-size:13px;font-weight:700}.reps [aria-pressed=true],.reps input:not(:placeholder-shown){background:var(--ink)!important;color:var(--bg)}
-.mk{display:flex;align-items:center;justify-content:center;gap:10px}.mk .ico{width:26px;height:26px;stroke-width:3}
+.set .kg button{width:44px;height:50px;min-height:0;font-size:26px;color:var(--mut)}.set .kg input{flex:1;width:100%;min-width:0;min-height:50px;font-size:20px;font-weight:700}
+.kg i{flex:none;padding-left:8px;font-size:14px;font-style:normal;font-weight:700;color:var(--acc)}.kg i+button{width:34px!important}
 .pes{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:4px}.pes .txt{padding:8px 4px;font-size:15px}
 .pe{margin-top:auto;padding-top:14px}.pe button{min-height:56px;font-size:17px;font-weight:700}.pe button:disabled{background:var(--card2);color:var(--mut)}.pe .big{min-height:60px;font-size:20px;font-weight:800}.pe.two .big:only-child{grid-column:1/-1}
 /* com o "Próximo" na barra do descanso, o da tela volta a ser neutro */
 body:has(#rest:not([hidden]) #rprox:not([hidden])) .pe .pri:not([data-a=fim]){background:var(--card);border:0;box-shadow:none}
-@media(max-width:389px){.srs{padding:4px 10px}.reps{gap:4px}.set.vez{padding:10px 10px 12px}.tr .sug button{padding:8px 10px}}
+@media(max-width:389px){.srs{padding:4px 10px}.cabs,.set{grid-template-columns:28px minmax(0,1fr) 50px 50px;gap:0 4px}.set .kg button{width:38px}.tr .sug button{padding:8px 10px}}
+@media(max-width:339px){.set .kg button{width:30px}.vez>input,.vez .kg input{font-size:21px!important}}
 /* tela estreita ou letra a 200%: tudo quebra em linhas, a carga continua inteira */
-@media(max-width:299px){h1,.exh h1.lg{font-size:28px}.exh,.tr .sug,.trh{flex-wrap:wrap}.reps{grid-template-columns:repeat(3,minmax(0,1fr))}.kg{flex-wrap:wrap}.kg label{order:-1;flex:1 0 100%}.kg button{flex:1 0 40%;height:48px}.kg input{min-height:52px}.kg i{order:-2;position:static;flex:1 0 100%;padding:6px 8px 0}.mk{padding:8px}#rest span{flex:1 0 50%}.tri{grid-template-columns:1fr}.exs li{flex-wrap:wrap}.exs b{max-width:none}.marca>.g,nav button,.sma{font-size:0}.sma i{zoom:.6}
+@media(max-width:299px){h1,.exh h1.lg{font-size:28px}.exh,.tr .sug,.trh{flex-wrap:wrap}.cabs{display:none}.set{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:4px}.set .kgs{grid-column:2/4}.set>input{grid-column:2}#calc .kg{flex-wrap:wrap}#rest span{flex:1 0 50%}.tri{grid-template-columns:1fr}.exs li{flex-wrap:wrap}.exs b{max-width:none}.marca>.g,nav button,.sma{font-size:0}.sma i{zoom:.6}
 .tip{grid-template-columns:repeat(2,minmax(0,1fr))}.seg{flex-wrap:wrap}.seg button{flex:1 0 40%;padding:4px;font-size:15px}.hrow{flex-wrap:wrap}.hrow span,.ult span{white-space:normal!important}.tip button{font-size:13px}.pick{font-size:34px}.pick input{width:64px;height:56px;font-size:34px}.time{font-size:34px}.stats{grid-template-columns:1fr}.row:has(>.item){flex-wrap:wrap}}
 /* fim do treino */
 .fimt h1{text-wrap:balance}
@@ -554,12 +554,6 @@ const barraAuto=n=>{const k=nk(n);if(SEMBARRA.test(k))return 0;if(/barra (w|ez|h
   return /\bbarra\b/.test(k)||COMBARRA.test(k)?20:0};
 /* quem anota só um lado já vê na tela o peso de cada lado */
 const barraDe=n=>{const p=parte(n);return lado(n,'kg')==2?0:+ajMan(p,'bar',barraAuto(p))||0};
-/* cinco números para tocar. A janela não anda enquanto o número escolhido estiver nela, para o botão não sair do dedo */
-const janela=new WeakMap();
-function repsBotoes(e,j){const q=e.sets[j],a=alvo(e.r,j),v=parseInt(q.reps)||a||10,p=tempoEx(e.n,e.r)?5:1,l=janela.get(q);
-  if(l&&l.includes(v))return l;
-  const c=chao(e.r,j),k=p==5||!a?2:v>=a?3:v<=c?1:2,i=Math.min(k,Math.ceil(v/p)-1),o=[0,1,2,3,4].map(x=>v+(x-i)*p);
-  janela.set(q,o);return o}
 const temTec=q=>(q.dr||[]).some(d=>parseInt(d.reps))||(q.rp||[]).some(x=>parseInt(x));
 /* volume de uma série em kg, com drops, rest-pause e halteres dos dois lados */
 /* ajuda e segundos não são quilos levantados */
@@ -1048,21 +1042,16 @@ document.addEventListener('pointerdown',()=>{if((T.run||ringing)&&!src)agendar()
 
 /* ---------- telas ---------- */
 const nomeC=(e,c)=>(par(e.n)||[e.n])[c=='kg2'?1:0]||e.n;
-/* carga da série da vez: − número + numa linha só; l = A ou B no conjugado */
-const campoKg=(e,q,j,c,l)=>{const p=passo(e.n,c),d=esc(nomeC(e,c))+', série '+(j+1);
-  return `<div class="kg"><button data-a="kg" data-c="${c}" data-j="${j}" data-v="${-p}" aria-label="${d}: menos ${br(p)} kg">−</button>${l?`<i><b>${l}</b> ${esc(nomeC(e,c))}</i>`:''}<label><input id="${c}_${j}" data-i="kg" data-c="${c}" data-j="${j}" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${br(q[c])}" placeholder="–" aria-label="${d}, carga em kg"><span aria-hidden="true">kg</span></label><button data-a="kg" data-c="${c}" data-j="${j}" data-v="${p}" aria-label="${d}: mais ${br(p)} kg">+</button></div>`};
-/* as outras séries: uma linha, com os números editáveis no lugar */
-const linhaS=(e,q,j)=>{const pr=par(e.n),s='série '+(j+1),kg=c=>`<input id="${c}_${j}" data-i="kg" data-c="${c}" data-j="${j}" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${br(q[c])}" placeholder="–" aria-label="${esc(nomeC(e,c))}, ${s}, carga em kg">`;
-  return `<div class="set lin ${q.ok?'done':''}"><b>${j+1}</b><span class="vs">${kg('kg')}${pr?'<span>+</span>'+kg('kg2'):''}<span>kg ×</span><input id="rp${j}" data-i="reps" data-j="${j}" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${esc(q.reps??'')}" placeholder="–" aria-label="${esc(e.n)}, ${s}, repetições">${j<(e.w||0)?'<small>aquecimento</small>':''}</span><button class="chk" data-a="ok" data-j="${j}" aria-pressed="${!!q.ok}" aria-label="${esc(e.n)}, ${s} feita">${q.ok?ico('ok'):'<i></i>'}</button></div>`};
-const repsDe=(e,j)=>{if(typeof repsBotoes=='function')return repsBotoes(e,j);const v=parseInt(e.sets[j].reps)||alvo(e.r,j)||10,a=Math.max(1,v-3);return [0,1,2,3,4].map(x=>a+x)};
+/* carga: − número +; l = A ou B no conjugado */
+const campoKg=(e,q,j,c,l)=>{const p=passo(e.n,c),d=esc(nomeC(e,c))+', série '+(j+1),b=(v,s,t)=>`<button data-a="kg" data-c="${c}" data-j="${j}" data-v="${v}" aria-label="${d}: ${t} ${br(p)} kg">${s}</button>`;
+  return `<div class="kg">${l?`<i>${l}</i>`:''}${b(-p,'−','menos')}<input id="${c}_${j}" data-i="kg" data-c="${c}" data-j="${j}" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${br(q[c])}" placeholder="kg" aria-label="${d}, carga em kg">${b(p,'+','mais')}</div>`};
 /* "30 s" e "30 segundos" na ficha: a série é por tempo */
 const unR=(e,n)=>unid(e)=='segundos'?(n==1?'segundo':'segundos'):n==1?'repetição':'repetições';
-const rotuloM=(e,j)=>{const n=parseInt(e.sets[j].reps);return n?`Marcar ${n} ${unR(e,n)}`:'Marcar série'};
 const porLado=(e,q)=>{if(par(e.n))return '';if(aj(e.n).lado)return 'Carga de cada lado';if(typeof anilhas!='function'||typeof barraDe!='function')return '';const b=barraDe(e.n),l=b&&q.kg!=null?anilhas(q.kg,b):null;return !Array.isArray(l)?'':l.length?'Por lado: '+l.map(br).join(' + '):'Só a barra'};
-const blocoVez=(e,q,j)=>{const pr=par(e.n),l=repsDe(e,j),n=parseInt(q.reps),s=esc(e.n)+', série '+(j+1);
-  return `<div class="set vez" data-j="${j}"><p class="vzt"><b>Série ${j+1} de ${e.sets.length}${j<(e.w||0)?', aquecimento':''}</b><span id="lado">${porLado(e,q)}</span></p>${campoKg(e,q,j,'kg',pr&&'A')}${pr?campoKg(e,q,j,'kg2','B'):''}
-  <div class="reps" role="group" aria-label="${s}, ${unR(e,2)}">${l.map(v=>`<button data-a="rep" data-j="${j}" data-v="${v}" aria-pressed="${v==n}" aria-label="${v} ${unR(e,v)}">${v}</button>`).join('')}<input id="rp${j}" data-i="reps" data-j="${j}" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${l.includes(n)?'':esc(q.reps??'')}" placeholder="Outro" aria-label="${s}, outro número de ${unR(e,2)}"></div>
-  <button class="big pri mk" data-a="ok" data-j="${j}" aria-pressed="false" aria-label="${s}: ${rotuloM(e,j).toLowerCase()}">${ico('ok')}<span id="mk">${rotuloM(e,j)}</span></button></div>`};
+/* toda série é a mesma linha: número, carga, repetições e o botão de feita. A da vez só ganha destaque */
+const linhaS=(e,q,j,vez)=>{const pr=par(e.n),s=esc(e.n)+', série '+(j+1);
+  return `<div class="set ${q.ok?'done':vez?'vez':''}" data-j="${j}"><b>${j+1}</b><div class="kgs">${campoKg(e,q,j,'kg',pr&&'A')}${pr?campoKg(e,q,j,'kg2','B'):''}</div><input id="rp${j}" data-i="reps" data-j="${j}" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${esc(q.reps??'')}" placeholder="–" aria-label="${s}, ${unR(e,2)}"><button class="chk" data-a="ok" data-j="${j}" aria-pressed="${!!q.ok}" aria-label="${s} feita">${q.ok||vez?ico('ok'):''}</button>${vez?`<small id="lado">${porLado(e,q)}</small>`:''}</div>`};
+const cabS=e=>`<div class="cabs" aria-hidden="true"><span>Série</span><span>Carga (kg)</span><span>${unid(e)=='segundos'?'Seg.':'Reps'}</span><span>Feita</span></div>`;
 /* "8-12" vira "8 a 12 repetições" */
 const metaTxt=e=>{const r=String(e.r||'').trim();return !r?'repetições livres':/^[\d\s/-]+$/.test(r)?esc(r.replace(/(\d)\s*-\s*(\d)/g,'$1 a $2'))+' '+unR(e,r=='1'?1:2):esc(r)};
 const ultTxt=(e,u)=>{const t=u.todos.slice(e.w||0).filter(q=>q.ok),k=new Set(t.map(serie));return t.length>1&&k.size==1&&!t.some(extra)?serie(t[0])+' em todas':juntas(u.sets).join(', ')};
@@ -1448,10 +1437,10 @@ sessao(){const s=items[ui.sid];if(!s||s.x||s.fim){ui.v='';return V.home()}const 
   return `<div class="tr"><header class="trh"><button class="ic" data-a="sair" aria-label="Voltar para o início">${ico('volta')}</button><p class="g"><b>${esc(s.nome)}</b><span class="mut"><span id="dura"></span>, <b class="xp">${xpSeries(s)} XP</b></span></p><button class="txt" data-a="fim">Encerrar</button></header>
   <div class="bar" style="--c:${esc(tom(s.cor))}">${s.ex.map((x,i)=>{const k=x.sets.filter(q=>q.ok).length,n=x.sets.length;return `<button data-a="ir" data-v="${i}" class="${i==s.i?'cur ':''}" style="--p:${k/n*100}%;--n:${n}" ${i==s.i?'aria-current="step"':''} aria-label="${esc(x.n)}, ${k} de ${n} séries"></button>`}).join('')}</div>
   <div class="exh"><h1 class="${pr||e.n.length>22?'lg':''}">${pr?`<span class="ab">A</span> ${esc(pr[0])}<br><span class="ab">B</span> ${esc(pr[1])}`:esc(e.n)}</h1><button class="edt" data-a="menuE" aria-label="Editar este exercício">Editar</button></div>
-  <button class="vt" data-a="verTodos" aria-label="Exercício ${s.i+1} de ${s.ex.length}, ${metaTxt(e)}, ${e.d?'descanso '+mmss(e.d):'sem descanso'}. Ver todos"><span>${s.i+1} de ${s.ex.length}, ${metaTxt(e)}, ${e.d?'descanso '+mmss(e.d):'sem descanso'}</span>${ico('baixo')}</button>
+  <button class="vt" data-a="verTodos" aria-label="Exercício ${s.i+1} de ${s.ex.length}, ${metaTxt(e)}, ${e.d?'descanso '+mmss(e.d):'sem descanso'}. Ver todos"><span><b>Exercício ${s.i+1} de ${s.ex.length}</b>${ico('baixo')}</span><span>${metaTxt(e)}, ${e.d?'descanso '+mmss(e.d):'sem descanso'}</span></button>
   ${e.orig?`<p class="mut" style="margin-bottom:10px">No lugar de ${esc(e.orig.n)}, hoje.</p>`:''}${a.nota?`<p class="obs" style="font-weight:500;white-space:pre-wrap">${esc(a.nota)}</p>`:''}${e.o?`<p class="obs">${esc(e.o)}</p>`:''}${um?`<p class="ult"><b>Última vez, ${dt(um.d)}:</b> ${ultTxt(e,um)}</p>`:''}<div id="faixaC">${faixa(e)}</div>
-  <div class="card srs">${e.sets.map((q,j)=>`${j==vez&&j==e.sets.length-1&&j>0?balao(kUlt(e),s.id+s.i,0,disse.k==s.id+s.i&&disse.f):''}${j==vez?blocoVez(e,q,j):linhaS(e,q,j)}${campoTec(e,q,j)}`).join('')}
-  <div class="pes"><button class="txt" data-a="maisS">+ Série</button>${e.sets.length>1?'<button class="txt" data-a="menosS">− Série</button>':''}<button class="txt" data-a="dor">Senti dor</button></div></div>
+  <div class="card srs">${cabS(e)}${e.sets.map((q,j)=>`${j==vez&&j==e.sets.length-1&&j>0?balao(kUlt(e),s.id+s.i,0,disse.k==s.id+s.i&&disse.f):''}${e.w&&(j==0||j==e.w)?`<p class="sep">${j?'Séries de trabalho':'Aquecimento'}</p>`:''}${linhaS(e,q,j,j==vez)}${campoTec(e,q,j)}`).join('')}
+  <div class="pes"><button class="txt" data-a="maisS">Adicionar série</button>${e.sets.length>1?'<button class="txt" data-a="menosS">Tirar série</button>':''}</div></div>
   <div class="two pe">${vez<0&&ult?'<button class="big pri" data-a="fim">Concluir treino</button>':`<button data-a="ir" data-v="${s.i-1}" ${s.i?'':'disabled'}>Anterior</button>${ult?`<button data-a="fim">Encerrar</button>`:`<button class="${vez<0?'pri':''}" data-a="ir" data-v="${px}">Próximo</button>`}`}</div></div>
   ${ult?'':`<p class="mut" style="margin-top:10px">Depois: ${esc(s.ex[px].n)}</p>`}
   <div class="card" style="margin-top:14px"><h2>Últimas cargas</h2>${h.length?h.slice(0,4).map(x=>`<div class="hrow"><span>${dt(x.d)}</span><span>${juntas(x.sets).join('<br>')}</span></div>`).join(''):'<p class="mut">Primeira vez neste exercício. As cargas de hoje aparecem aqui no próximo treino.</p>'}</div>`},
@@ -2239,7 +2228,7 @@ function setReps(j,v){const e=E(),q=e.sets;q.forEach((x,i)=>x.gr??=i&&x.reps==q[
 /* carga maior que todas as anteriores, com o mínimo de repetições; olha os dois exercícios do conjugado */
 function recorde(e,q,j){if(reps(q)<chao(e.r,j))return null;const outras=melhores({...e,sets:e.sets.filter(z=>z!=q)});
   return melhores({...e,sets:[q]}).find(x=>{const m=maxP(x.n);return m>0&&x.kg>m&&!(outras.find(z=>z.k==x.k)?.kg>m)})||null}
-function poeCarga(e,p,d){e.sets.forEach((q,j)=>{if(j<(e.w||0)||q.ok)return;p.cs.forEach((c,i)=>{const v=antes(p,j,c);if(v)q[c]=Math.round((v+(d?.[i]||0))*100)/100});if(d)q.reps=String(chao(e.r,j)||q.reps||'');janela.delete(q)});const y=scrollY;put(S());render();scrollTo(0,y)}
+function poeCarga(e,p,d){e.sets.forEach((q,j)=>{if(j<(e.w||0)||q.ok)return;p.cs.forEach((c,i)=>{const v=antes(p,j,c);if(v)q[c]=Math.round((v+(d?.[i]||0))*100)/100});if(d)q.reps=String(chao(e.r,j)||q.reps||'');});const y=scrollY;put(S());render();scrollTo(0,y)}
 /* ---------- semana leve: só a pedido ou quando o rendimento cai em dois exercícios ----------
    cfg.leve = dia em que começou; vale 7 dias. Os exercícios feitos assim ficam com men 'leve' e não contam como queda */
 const fimLeve=()=>new Date(cfg().leve||0).setDate(new Date(cfg().leve||0).getDate()+7),leveOn=()=>!!cfg().leve&&Date.now()>=cfg().leve&&Date.now()<fimLeve();
@@ -2299,8 +2288,6 @@ dor(){A.porque('dor');$('faixaC')?.scrollIntoView({block:'center'});toast('Anota
 pausaC(){A.sobeC()},ajudaC(){A.sobeC()},
 interC(){const e=E(),p=pl(e),n=e.n,a=aj(n).passo??null;if(!p?.inter)return;poeCarga(e,p,[p.inter-p.top[0]]);mudaAj(n,{passo:Math.round(passo(n,'kg')*50)/100});render();
   toast('Os botões − e + agora mudam '+br(passo(n,'kg'))+' kg aqui.',()=>{mudaAj(n,{passo:a});poeCarga(E(),p)})},
-/* toque num dos cinco números */
-rep(v,j){setReps(j,intTxt(v));const y=scrollY;render();scrollTo(0,y)},
 sobra(v){const e=E();if(v=='nao'){const c=cfg();c.rir=false;put(c);render();return toast('Não pergunto mais. Dá para ligar de novo em Editar, Ajustes.',()=>{c.rir=true;put(c);render()})}
   e.rr=+v;put(S());pintaFaixa();toast('Anotado: '+(+v?RR.find(q=>q[0]==v)[1]+' de sobra':'foi no limite'),()=>{delete e.rr;put(S());render()})},
 leveN(){cheio(E());put(S());render()},
@@ -2451,7 +2438,6 @@ $('mus').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
 /* ---------- tela de treino e Início: ações e pintura sem redesenhar ---------- */
 const deCfg=A.config,deVolta=A.voltaP;
 Object.assign(A,{
-rep(v,j){setReps(j,String(v))},
 /* tocar numa ficha mostra o treino; começar é outro toque */
 ver(v){const t=items[v],a=ativa(),n=estilo(t);$('dlg').innerHTML=`<div class="stack dlx"><div><h2>${esc(t.nome)}</h2><p class="mut">${frase(t)}${resumoT(t)}</p>${n?`<p class="mut">Estilo ${n}</p>`:''}</div>${exsHTML(t)}<button class="big pri" data-o="${a?.tid==v?'volta':'vai'}">${a?.tid==v?'Continuar treino':'Começar'}</button><button class="big" data-o="ed">Editar</button><button class="txt" data-o="x">Fechar</button></div>`;
   abreDlg(o=>{if(o=='vai')A.comecar(v);else if(o=='volta')A.voltarS(a.id);else if(o=='ed')A.editar(v)})},
@@ -2462,8 +2448,7 @@ ajDesc(){A.config();const d=$('descanso');d.scrollIntoView();d.focus({preventScr
 mis(v){const o=ui.tab,ja=o=='perfil'&&ui.pv=='mis';pararPrevia();ui.ms=v;if(!ja){ui.deT=o=='perfil'?'':o;ui.tab='perfil';ui.pv='mis'}if(!cfg().vm)put({...cfg(),vm:1});render(ja?0:1);if(!ja)$('mist').focus({preventScroll:true})},
 voltaP(){const o=(ui.pv=='cfg'||ui.pv=='mis')&&ui.deT;ui.deT='';o?A.tab(o):deVolta()}});
 /* depois de cada toque ou tecla: anilhas por lado, número escolhido e texto do botão */
-function pintaVez(){const b=document.querySelector('#app .set.vez');if(!b)return;const e=E(),j=+b.dataset.j,q=e.sets[j],n=parseInt(q.reps);if(!q||q.ok)return;$('lado').textContent=porLado(e,q);const t=rotuloM(e,j);
-  let tem=false;for(const x of b.querySelectorAll('.reps button')){const on=+x.dataset.v==n;tem||=on;x.setAttribute('aria-pressed',on)}const c=$('rp'+j);if(c!=document.activeElement)c.value=tem?'':q.reps||'';$('mk').textContent=t;b.querySelector('.mk').setAttribute('aria-label',`${e.n}, série ${j+1}: ${t.toLowerCase()}`)}
+function pintaVez(){const b=$('lado');if(!b)return;const e=E(),q=e.sets[+b.parentNode.dataset.j];if(q)b.textContent=porLado(e,q)}
 document.addEventListener('click',pintaVez);document.addEventListener('input',pintaVez);
 /* ---------- editar ficha: conjugado e técnica sem escrever ---------- */
 const NOMEG=30,limpaN=n=>String(n).replace(/^\s*\+\s+|\s+\+\s*$/g,'').trim();
