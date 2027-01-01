@@ -3075,8 +3075,8 @@ addEventListener('online',()=>grPinta());addEventListener('offline',()=>grPinta(
    Com a conta ligada, o app lê só a música que está tocando, com a tela do treino aberta. Login sem servidor (PKCE): não existe chave secreta aqui.
    O plano pessoal do Spotify aceita o dono do app e mais 5 contas, liberadas uma a uma no painel. Os outros mandam a música pelo botão Compartilhar do Spotify ou pelo link.
    SPOTIFY vazio = sem a opção de ligar a conta. música = {i: id, n: nome, a: artistas, c: capa}
-   mt.sp = {rt, at, ex: fim do at}; mt.spm = {início do treino: [músicas ouvidas]}. Nada disso vai para a nuvem. */
-const SPOTIFY='15128d11e5b9442f81b028c3fecc8f31';
+   mt.sp = {c: Client ID que deu o acesso (trocar o Client ID pede para ligar de novo), rt, at, ex: fim do at}; mt.spm = {início do treino: [músicas ouvidas]}. Nada disso vai para a nuvem. */
+const SPOTIFY='d1fc6e88f1fa4d549305beeed269bcf2';
 const SPI='<svg class="spi" viewBox="0 0 24 24" role="img" aria-label="Spotify"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>',spUrl=m=>'https://open.spotify.com/track/'+m.i,SPR=()=>new URL('./',location.href).href;
 /* função, e não const: arrumaUi a usa antes de o script chegar aqui. Vale também para o que vem dos outros */
 function musOk(m){if(!m||typeof m!='object'||!/^[A-Za-z0-9]{22}$/.test(m.i))return null;const t=v=>typeof v=='string'?v.replace(/[\u0000-\u001f\u007f\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069<>"]/g,'').trim().slice(0,120):'';
@@ -3099,13 +3099,13 @@ const musAlvo=()=>ativa()||ui.cl||tgDaPara()[0];
 function musChega(){const q=new URLSearchParams(location.search);if(!['title','text','url'].some(k=>q.has(k)))return;const t=['url','text','title'].map(k=>q.get(k)).join(' '),i=musLink(t),a=musAlvo();try{history.replaceState(history.state,'',location.pathname)}catch{}
   setTimeout(async()=>{if(!i)return toast('Só dá para guardar uma música do Spotify.');if(!a)return toast('Comece um treino para guardar a música nele.');const m=await musBusca(i);musGuarda(a.ini,m);if(ui.po&&tgItem(ui.po.s)?.ini==a.ini){ui.po.mu=m;saveUI()}render();toast('Música guardada no treino')})}
 /* ---------- Spotify: conta ---------- */
-const SP={m:null,tm:0,vez:null,tk:null,cor:{},nao:0,em:0,cal:0},spTem=()=>!!SPOTIFY&&!window.claude&&!!jget('mt.sp')?.rt;
+const SP={m:null,tm:0,vez:null,tk:null,cor:{},nao:0,em:0,cal:0},spTem=()=>!!SPOTIFY&&!window.claude&&(s=>!!s?.rt&&s.c==SPOTIFY)(jget('mt.sp'));
 const spB64=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),spFalha=(c,ms)=>Object.assign(Error('spotify '+c),{c,ms});
 async function spLiga(){const v=spB64(crypto.getRandomValues(new Uint8Array(48))),st=spB64(crypto.getRandomValues(new Uint8Array(16))),h=spB64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))));
   jset('mt.spv',{v,st,em:Date.now()});saveUI();location.assign('https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:SPOTIFY,response_type:'code',redirect_uri:SPR(),state:st,scope:'user-read-currently-playing',code_challenge_method:'S256',code_challenge:h}))}
 async function spToken(x){let q,d={};try{q=await prazo(fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams({client_id:SPOTIFY,...x})}))}catch{throw spFalha('rede')}
   try{d=await q.json()}catch{}if(!q.ok)throw spFalha(d.error=='invalid_grant'?'velho':'rede');if(!d.access_token||!(d.refresh_token||x.refresh_token))throw spFalha('rede');
-  return{rt:d.refresh_token||x.refresh_token,at:d.access_token,ex:Date.now()+(+d.expires_in||3600)*1e3-6e4}}
+  return{c:SPOTIFY,rt:d.refresh_token||x.refresh_token,at:d.access_token,ex:Date.now()+(+d.expires_in||3600)*1e3-6e4}}
 /* volta do login: ?code=…&state=…; o state confere que o pedido saiu daqui */
 function spVolta(){const q=new URLSearchParams(location.search),st=q.get('state'),p=jget('mt.spv');if(!st||!(q.has('code')||q.has('error')))return false;try{history.replaceState(history.state,'',location.pathname);localStorage.removeItem('mt.spv')}catch{}
   if(!SPOTIFY||p?.st!=st||!(Date.now()-p.em<36e5))return true;
