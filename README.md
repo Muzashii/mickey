@@ -4,13 +4,13 @@ Aplicativo de treino para celular, gamificado como um RPG e com um treinador ran
 
 ## O que ele faz
 
-- **Treinos:** ficha por dia da semana, exercício por exercício, com carga, repetições por série, conjugados, aquecimento, drop e rest-pause.
+- **Treinos:** ficha por dia da semana, exercício por exercício, com carga, repetições por série, conjugados, drop e rest-pause. O número de séries de aquecimento é escolhido em cada exercício.
 - **Primeiro uso:** a pessoa diz em que dias treina e o app monta de 1 a 6 dias de treino, já nos dias certos. Também dá para criar do zero ou colar a ficha em texto.
 - **Colar ficha:** lê textos como "Supino reto 4x8-12 90s", com títulos de treino e dias da semana. Mostra o que entendeu, aponta as linhas que não entendeu e só grava depois da confirmação.
 - **Cartão do treino:** no fim, "Compartilhar treino" gera uma imagem de 1080 x 1350 no próprio aparelho, sem nome, foto nem e-mail.
 - **Cargas:** últimas cargas de cada exercício, sugestão de progressão, aviso de carga fora do comum e gráfico de evolução.
-- **Descanso:** cronômetro que começa ao marcar a série e avisa com vibração, gongo e a fala do Mickey. A barra mostra a próxima série, e a tela fica acesa durante o treino.
-- **Plano de carga:** em cada exercício, uma faixa diz se é hora de subir, quantas repetições faltam ou se você está abaixo do que já fez. A regra é a progressão dupla: chegue ao topo das repetições em todas as séries, suba um passo de carga e recomece do mínimo. Se o próximo peso for mais de 10% maior, o app pede 2 repetições a mais antes. Quem baixa a carga por dor, lesão ou técnica não é cobrado. A regra fica em `plano()` no `index.html`.
+- **Descanso:** cronômetro que começa ao marcar a série e avisa com vibração, gongo e a fala do Mickey. A barra fica presa ao menu e mostra a próxima série; com todas as séries feitas, vira o botão Concluir treino, e a tela fica acesa durante o treino.
+- **Plano de carga:** em cada exercício, uma faixa diz se é hora de subir, quantas repetições faltam ou se você está abaixo do que já fez. A regra é a progressão dupla: chegue ao topo das repetições em todas as séries, suba um passo de carga e recomece do mínimo. Se o próximo peso for mais de 10% maior, o app pede 2 repetições a mais antes. Se a meta de repetições aumenta ou a pessoa volta depois de muitos dias, a carga já vem reduzida na tabela. Quem baixa a carga por dor, lesão ou técnica não é cobrado, e série com dor não vale recorde. A regra fica em `plano()` no `index.html`.
 - **Cardio:** registro ao vivo ou manual, com distância, ritmo e XP. Enquanto conta, o tempo aparece na aba do menu, e dá para continuar depois de terminar sem querer.
 - **Calculadora de anilhas:** no Cronômetro e no menu dos exercícios com barra.
 - **Jogo:** XP, níveis, ranks de E a S, missões ligadas ao plano da ficha, sequência com proteção, chefe do mês, atributos e títulos. As regras estão em [Regras do jogo](#regras-do-jogo).
@@ -107,7 +107,7 @@ Depois acesse `http://localhost:8000`.
 
 ## Atualização automática
 
-A cada push na `main`, o workflow `publica.yml` monta o app, abre num navegador sem internet, faz um treino curto nos dois modos e só publica no GitHub Pages se tudo passar. O mesmo teste roda nos pull requests, sem publicar. Para rodar no computador:
+A cada push na `main`, o workflow `publica.yml` monta o app, abre num navegador sem internet, faz um treino curto nos dois modos e só publica no GitHub Pages se tudo passar. São três etapas: `monta`, `testa` e `publica`; o pacote testado é o mesmo que vai ao ar. As actions ficam presas ao commit, e o Dependabot abre um pull request por mês com as versões novas. O mesmo teste roda nos pull requests, sem publicar. Para rodar no computador:
 
 ```bash
 .github/publica.sh _site teste
@@ -140,7 +140,7 @@ Treinos e histórico ficam no `localStorage` do navegador. Quando o app roda com
 
 Tudo o que vem de arquivo, da nuvem ou do `localStorage` passa por `confere()` no `index.html`. Um campo novo com formato próprio deve entrar lá; os que ela não conhece passam sem os sinais `<`, `>` e `"`. Registros que não abrem vão para `mt.ruins`, em vez de travar o app.
 
-No app público, a primeira tela é a de entrada: com Google ou com e-mail e senha (Firebase Authentication). Depois do primeiro login o app abre direto, também sem internet. Os treinos são copiados para o Firestore, em `pessoas/{uid}/itens`, e voltam em outro aparelho. Durante um treino, as séries vão para a nuvem juntas, a cada 2 minutos, ao terminar ou ao sair do app. As regras em `firestore.rules` só deixam cada pessoa ler e gravar os próprios treinos. A configuração do projeto fica na constante `NUVEM` do `index.html`; com `null`, o app abre sem login.
+No app público, a primeira tela é a de entrada: com Google ou com e-mail e senha (Firebase Authentication). Depois do primeiro login o app abre direto, também sem internet. Os treinos são copiados para o Firestore, em `pessoas/{uid}/itens`, e voltam em outro aparelho. Se a primeira busca num aparelho novo falhar, o app avisa e oferece tentar de novo, em vez de abrir vazio. Durante um treino, as séries vão para a nuvem juntas, a cada 2 minutos, ao terminar ou ao sair do app. As regras em `firestore.rules` só deixam cada pessoa ler e gravar os próprios treinos. A configuração do projeto fica na constante `NUVEM` do `index.html`; com `null`, o app abre sem login.
 
 O ranking global fica em `ranking/{uid}` e só recebe quem escolhe participar, com um apelido: nível, XP, número de treinos e XP da semana. Os números são calculados no aparelho. As regras barram semana futura, nível impossível para o XP e nome sem letras, mas não garantem que os números sejam verdadeiros. O filtro de palavrões (`apelidoOk()`) fica no app.
 

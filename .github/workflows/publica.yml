@@ -7,24 +7,40 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# As actions ficam presas ao commit, e não à etiqueta, que pode mudar. O Dependabot avisa das versões novas.
 jobs:
-  # monta o app, abre num navegador e faz um treino curto; se falhar, nada é publicado
+  # monta o pacote sem instalar nada de fora: o que é testado e publicado é exatamente este arquivo
+  monta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: .github/publica.sh _site "$GITHUB_SHA"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+  # abre o pacote num navegador e faz um treino curto; se falhar, nada é publicado
   testa:
+    needs: monta
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - run: .github/publica.sh _site "$GITHUB_SHA"
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: github-pages
+          path: pacote
+      - run: mkdir _site && tar -xf pacote/artifact.tar -C _site
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
-      - run: npm ci
+      - run: npm ci --ignore-scripts
         working-directory: .github/teste
       - run: npx playwright install --with-deps chromium
         working-directory: .github/teste
       - run: node .github/teste/app.js _site
-      - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
   publica:
     needs: testa
     if: github.event_name != 'pull_request'
@@ -40,4 +56,4 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - id: pages
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
