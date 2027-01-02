@@ -3,7 +3,7 @@
    Os passos usam data-a e os dados guardados, não o visual, para uma tela nova não quebrar o teste à toa. */
 const {chromium} = require('playwright'), fs = require('fs'), http = require('http'), path = require('path');
 const pasta = path.resolve(process.argv[2] || '_site');
-const TIPO = {html: 'text/html', js: 'text/javascript', mp3: 'audio/mpeg', png: 'image/png', webm: 'video/webm', webmanifest: 'application/manifest+json'};
+const TIPO = {html: 'text/html', css: 'text/css', woff2: 'font/woff2', js: 'text/javascript', mp3: 'audio/mpeg', png: 'image/png', webm: 'video/webm', webmanifest: 'application/manifest+json'};
 let caiu = false;
 const servidor = http.createServer((q, r) => {
   if (caiu) return q.socket.destroy();
@@ -19,6 +19,8 @@ async function treino(b, url, dp) {
   const p = await c.newPage(), erros = [];
   p.setDefaultTimeout(8000);
   p.on('pageerror', e => erros.push(e.message));
+  /* endereço novo que ficou de fora da lista de permissões do index.html */
+  p.on('console', m => /Content Security Policy/.test(m.text()) && erros.push(m.text()));
   /* aparelho que já entrou uma vez, com uma ficha para hoje */
   await c.addInitScript(dp => {
     if (localStorage.robo) return;
@@ -34,7 +36,7 @@ async function treino(b, url, dp) {
   const toca = l => l.first().click();
   try {
     await p.goto(url);
-    await p.waitForFunction(() => document.querySelector('#app').textContent.trim().length > 50);
+    await p.waitForFunction(() => !document.querySelector('.chega') && document.querySelector('#app').textContent.trim().length > 50);
     confere('abre com conteúdo', (await p.textContent('#app')).includes('Treino do robô'));
 
     /* tocar em começar pode abrir o treino direto ou uma prévia com outro botão de começar */

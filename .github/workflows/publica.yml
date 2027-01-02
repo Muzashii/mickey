@@ -38,9 +38,11 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
         working-directory: .github/teste
+      - run: node .github/teste/revisa.js
       - run: npx playwright install --with-deps chromium
         working-directory: .github/teste
       - run: node .github/teste/app.js _site
+      - run: node .github/teste/funcoes.js _site
   publica:
     needs: testa
     if: github.event_name != 'pull_request'
