@@ -1,5 +1,5 @@
 /* ---------- lembretes na agenda do celular ---------- um arquivo .ics com os dias das fichas; quem avisa é a agenda, mesmo com o app fechado */
-const BYD=['SU','MO','TU','WE','TH','FR','SA'],icsT=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\s+/g,' ').slice(0,50);
+const BYD=['SU','MO','TU','WE','TH','FR','SA'],icsT=s=>String(s).replace(/\s+/g,' ').slice(0,50).replace(/[\\;,]/g,'\\$&');
 function textoIcs(hora,aviso){const p=n=>String(n).padStart(2,'0'),[h,m]=hora.split(':').map(Number),f=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`,ag=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
   const ev=treinos().filter(t=>t.dias?.length).flatMap(t=>{const d=new Date();d.setHours(h,m,0,0);while(!t.dias.includes(d.getDay())||+d<Date.now())d.setDate(d.getDate()+1);
     return ['BEGIN:VEVENT','UID:'+t.id+'@mickey','DTSTAMP:'+ag,'DTSTART:'+f(d),'DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+t.dias.map(w=>BYD[w]).join(','),'SUMMARY:Treino: '+icsT(t.nome),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hora do treino','TRIGGER:-PT'+aviso+'M','END:VALARM','END:VEVENT']});

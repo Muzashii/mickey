@@ -31,6 +31,31 @@ const FB = {
     writeBatch=()=>({set(){},delete(){},update(){},commit:async()=>{}}),Timestamp={fromMillis:x=>x,now:()=>0};`,
 };
 const testes = {
+  'em outro dia o app abre no treino; no mesmo dia, onde parou': async (p, url) => {
+    const abre = async d => { await p.evaluate(d => { A.tab('hist'); const u = JSON.parse(localStorage['mt.ui']); u.dia -= d * 864e5; localStorage['mt.ui'] = JSON.stringify(u); }, d); await p.goto(url); await p.waitForFunction(() => !document.querySelector('.chega')); return p.evaluate(() => ui.tab); };
+    igual([await abre(0), await abre(1)], ['hist', 'treino']);
+  },
+  'mesmo treino em dois aparelhos: nenhuma série feita se perde': async p => {
+    const r = await p.evaluate(async () => {
+      const S = (kg, ok) => ({kg, reps: '10', ok}), base = {id: 'sX', k: 's', tid: 'tP', nome: 'Pernas', cor: '#e0a800', ini: Date.now() - 6e5, fim: 0, i: 0};
+      const aqui = {...base, u: 2000, ex: [{n: 'Agachamento livre', r: '10', d: 60, sets: [S(80, true), S(80, false), S(80, false)]}, {n: 'Mesa flexora', r: '10', d: 60, sets: [S(30, true)]}]};
+      const la = {...base, i: 1, u: 3000, ex: [{n: 'Agachamento livre', r: '10', d: 60, sets: [S(85, false), S(85, true), S(85, false)]}, {n: 'Mesa flexora', r: '10', d: 60, sets: [S(30, false), S(35, true)]}]};
+      const volta = async (a, b, env) => {
+        const foi = {}; items.sX = a; N.e.env = Object.fromEntries(Object.values(items).map(i => [i.id, i.u])); N.e.env.sX = env; N.e.visto = 0; N.user = {uid: 'u'};
+        N.m = Promise.resolve({collection: () => ({}), query: () => ({}), where: () => ({}), Timestamp: {fromMillis: x => x}, serverTimestamp: () => 0, doc: (_, id) => id, getDoc: async () => ({exists: () => false, data: () => null}), setDoc: async () => {},
+          getDocs: async () => ({docs: b ? [{id: 'sX', data: () => ({j: JSON.stringify(b), u: b.u, s: {toMillis: () => 5}})}] : []}), writeBatch: () => ({set: (id, v) => { foi[id] = JSON.parse(v.j); }, commit: async () => {}})});
+        await sincroniza(); N.user = null; return [items.sX.ex.map(e => e.sets.map(q => q.ok ? q.kg : 0)), !!foi.sX, items.sX.fim];
+      };
+      const c = x => JSON.parse(JSON.stringify(x));
+      return {conflito: await volta(c(aqui), c(la), 1000), soLa: await volta(c(aqui), c(la), 2000), soAqui: await volta({...c(aqui), u: 4000}, c(la), 3000), encerrado: (await volta(c(aqui), {...c(la), fim: 9e11}, 1000))[2]};
+    });
+    igual(r, {conflito: [[[80, 85, 0], [30, 35]], true, 0], soLa: [[[0, 85, 0], [0, 35]], false, 0], soAqui: [[[80, 0, 0], [30]], true, 0], encerrado: 9e11});
+  },
+  'ajudas do jogo em Missões e maiores cargas em Evolução': async p => {
+    await p.evaluate(() => A.mis('n')); igual(await p.locator('#app .yls summary h2').allTextContents(), ['Como ganhar XP', 'Ranks']);
+    await p.evaluate(() => A.tab('perfil')); igual(await p.locator('#app summary h2').allTextContents(), ['Ver todas as conquistas', 'Seus totais']);
+    await p.evaluate(() => A.tab('hist')); await p.locator('summary', {hasText: 'Maiores cargas'}).click(); certo((await p.locator('details[open]').textContent()).includes('80 kg'), 'sem a maior carga');
+  },
   'treino esquecido entra no dia certo, sem contar duas vezes': async p => {
     const r = await p.evaluate(() => {
       const d = new Date(dia0(Date.now())); d.setDate(d.getDate() - 2); const a = jogo().n;

@@ -22,6 +22,12 @@ async function buscaPri(){const u=N.user;L.modo='entrar';login('Buscando seus tr
 /* quem começou sem esperar a nuvem não apaga o que já havia nela: os ajustes se somam, e só o que foi mudado aqui vence */
 function somaPri(a,b){if(b.id=='cfg'){const o={...b};for(const k in a)if(k!='u'&&a[k]!=={al:'curto',auto:true}[k])o[k]=a[k];return o}
   if(b.id=='pausaJ'){const t=x=>Array.isArray(x.p)?x.p:[];return{...b,x:0,p:[...t(b).filter(q=>q[1]),...t(a),...(t(a).some(q=>!q[1])?[]:t(b).filter(q=>!q[1]))].sort((x,y)=>x[0]-y[0])}}return null}
+/* o mesmo treino aberto em dois aparelhos: vale o mais recente, e nenhuma série feita no outro se perde */
+function juntaS(a,b){if(!a||!b||a.k!='s'||b.k!='s'||a.x||b.x||a.fim&&b.fim)return null;const [n,v]=(a.u||0)>(b.u||0)?[a,b]:[b,a],o=clone(n),vi={},feita=e=>e.sets.some(q=>q.ok);
+  for(const e of v.ex){const k=nk(e.n),i=vi[k]=(vi[k]??-1)+1,m=o.ex.filter(x=>nk(x.n)==k)[i];
+    if(!m){if(feita(e))o.ex.push(clone(e));continue}
+    e.sets.forEach((q,j)=>{if(!q.ok)return;if(!m.sets[j])m.sets.push(clone(q));else if(!m.sets[j].ok)m.sets[j]=clone(q)})}
+  o.fim=a.fim||b.fim||0;if(o.fim)delete o.re;return o}
 function entrou(F,u){N.user=null;if(!u){if(N.e.dentro){N.e.dentro=0;salvaN();grLimpa();if(ringing)A.calar();if(T.run)A.zera();calaVoz();L.modo='entrar';render(1)}return}
   const segue=async()=>{N.user=u;if(N.e.uid!=u.uid)soltaRk(u.uid);Object.assign(RK,{l:null,t:{}});N.e.uid=u.uid;N.e.email=u.email||'';salvaN();if(!fora()){if(ui.tab=='perfil'&&!ocupado())render();return sincroniza()}
     /* primeira vez neste aparelho: espera os treinos chegarem para não abrir vazio */
@@ -67,8 +73,10 @@ function enviaLogo(ms=900,id=''){if(!N.user)return;const s=items[id],junta=s?.k=
 function sincroniza(){if(!N.user)return;if(N.vez){N.dnv=1;return N.vez}clearTimeout(N.tm);N.tm=0;nuSt('indo');const u=N.user;
   return N.vez=(async()=>{const F=await carregaFB(),col=itensDe(F),eu=()=>N.user==u;
     const q=await F.getDocs(F.query(col,F.where('s','>',F.Timestamp.fromMillis(Math.max(0,N.e.visto-6e4)))));if(!eu())return;let mud=false;
-    for(const d of q.docs){const v=d.data();N.e.visto=Math.max(N.e.visto,v.s.toMillis());N.e.env[d.id]=Math.max(N.e.env[d.id]||0,v.u);
+    for(const d of q.docs){const v=d.data(),env=N.e.env[d.id]||0;N.e.visto=Math.max(N.e.visto,v.s.toMillis());N.e.env[d.id]=Math.max(N.e.env[d.id]||0,v.u);
       const meu=!N.e.puxou&&items[d.id];if(meu&&!meu.x&&/^(cfg|pausaJ)$/.test(d.id)){try{const o=somaPri(meu,confere(JSON.parse(v.j)));o.u=Math.max(Date.now(),v.u+1,(meu.u||0)+1);items[d.id]=o;mud=true;continue}catch{}}
+      /* os dois lados mudaram desde a última volta */
+      if(items[d.id]?.k=='s'&&items[d.id].u>env&&v.u>env&&items[d.id].u!=v.u)try{const o=juntaS(items[d.id],confere(JSON.parse(v.j)));if(o){o.u=Math.max(Date.now(),v.u+1,items[d.id].u+1);items[d.id]=o;mud=true;continue}}catch{}
       if((items[d.id]?.u||0)<v.u){try{const it=confere(JSON.parse(v.j));if(it.id===d.id){items[d.id]=it;mud=true}}catch{}}}
     if(mud){GC=null;jset('mt.items',items);if(!ocupado())render()}N.e.puxou=1;salvaN();if(L.modo=='falhou'&&fora())N.abre?.();
     const l=faltam().map(clone);for(let i=0;i<l.length;i+=100){const b=F.writeBatch(F.db),p=l.slice(i,i+100);for(const it of p)b.set(F.doc(col,it.id),{j:JSON.stringify(it),u:it.u||1,s:F.serverTimestamp()});await b.commit();if(!eu())return;for(const it of p)N.e.env[it.id]=it.u||1;salvaN()}

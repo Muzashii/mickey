@@ -56,7 +56,7 @@ let items=carrega(),col=null,push={},busy={};
 const UI0={hv:'',tab:'treino',v:'',seg:'t',som:'timer',exn:'',draft:null,sid:''};
 let ui=Object.assign({},UI0,arrumaUi(jget('mt.ui')));
 let T=relogio(jget('mt.T'),{dur:60,end:0,left:60,run:false,rest:''},['dur','end','left']),C=relogio(jget('mt.C'),{run:false,t0:0,acc:0},['t0','acc']);
-const saveUI=()=>jset('mt.ui',ui),saveT=()=>{jset('mt.T',T);jset('mt.C',C)};
+const saveUI=()=>{ui.dia=dia0(Date.now());jset('mt.ui',ui)},saveT=()=>{jset('mt.T',T);jset('mt.C',C)};
 const cfg=()=>Object.assign({id:'cfg',k:'c',al:'curto',auto:true},items.cfg);
 /* modo Deadpool: muda cores, logo, textos e voz; dados e regras são os mesmos */
 const dp=()=>!!cfg().dp,z=(a,b)=>dp()?b:a,nome=()=>z('Mickey','Deadpool'),quem=()=>z('Sukuna','Deadpool');

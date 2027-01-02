@@ -1,5 +1,5 @@
 /* ---------- ações ---------- */
-function comecar(id){const t=items[id];if(!t?.ex.length)return toast('Esse treino ainda não tem exercícios.');
+function comecar(id){const t=items[id];$('toast').hidden=true;if(!t?.ex.length)return toast('Esse treino ainda não tem exercícios.');
   const s={id:uid('s'),k:'s',tid:t.id,nome:t.nome,cor:t.cor,ini:Date.now(),fim:0,i:0,ex:t.ex.map(e=>({n:e.n,r:e.r,d:+e.d,o:e.o||'',w:e.w||0,...(e.tec!=null&&{tec:e.tec}),sets:montaSets(e.n,e.r,e.s,e.w||0)})).map(alivia)};put(s);ui.v='sessao';ui.sid=s.id;render(1);const kp=dp()&&Math.random()<.5&&kPlano(s.ex[0]);falar(fala(kp||kDia(t),dp()?Math.random():hojeS()))}
 /* se parou de marcar há mais de 30 min, o treino termina na última série */
 const fimDe=s=>{const u=Math.max(0,...s.ex.flatMap(e=>e.sets.filter(q=>q.ok).map(q=>q.t||0)));return u&&Date.now()-u>18e5?Math.max(u,s.ini+6e4):Date.now()};

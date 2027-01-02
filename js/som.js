@@ -44,7 +44,7 @@ function calar(){ringing=false;tiraAviso();calaVoz();$('ring').hidden=true;modal
 function proxSerie(curto){const q=items[ui.sid],e=T.rest&&q&&!q.fim&&q.ex[T.prox>=0?T.prox:T.de],j=e?e.sets.findIndex(x=>!x.ok):-1;if(!T.rest)return 'Cronômetro';return j<0?'Descanso':`<strong>${T.prox>=0&&!curto?esc(e.n):`Série ${j+1} de ${e.sets.length}`}</strong><small>${serie(e.sets[j])}</small>`}
 let rlAnt='';
 const completo=s=>!s.fim&&!s.x&&s.ex.length>0&&s.ex.every(e=>e.sets.length&&e.sets.every(q=>q.ok));
-function tick(){if(lock&&!acesa())tela();if(FL)pintaFl();const f=T.run?(T.end-Date.now())/1000:T.left;if(T.run&&f<-300){zerar();render();return toast('O tempo acabou há '+Math.round(-f/60)+' min')}if(T.run&&f<=0){tocar();if(ui.tab=='tempo'){T.left=T.dur;render()}}
+function tick(){if(lock&&!acesa())tela();if(FL)pintaFl();const f=T.run?(T.end-Date.now())/1000:T.left;if(T.run&&f<-300){zerar();render();/* de outro dia, o aviso não serve para nada */if(f>-3600)toast('O tempo acabou há '+Math.round(-f/60)+' min');return}if(T.run&&f<=0){tocar();if(ui.tab=='tempo'){T.left=T.dur;render()}}
   const q=ui.tab=='treino'&&ui.v=='sessao'&&items[ui.sid],ac=!!q&&completo(q),b=ac||T.run&&ui.tab!='tempo';$('rest').hidden=!b;
   if(b){const o=!ac&&q&&T.prox>=0&&q.i===T.de&&q.ex[T.prox],n=ac&&q.ex.flatMap(e=>e.sets).length,px=ac?`<strong>Treino completo</strong><small>${n} de ${n} séries</small>`:proxSerie(o),cx=$('rest').firstChild;
     if(!ac)relg($('rt'),mmss(f));if(px!=rlAnt)$('rl').innerHTML=rlAnt=px;cx.style.setProperty('--r',Math.min(100,f/T.dur*100)+'%');cx.classList.toggle('fimd',!ac&&f<=10);cx.classList.toggle('pronto',ac);$('rfim').hidden=!ac;
