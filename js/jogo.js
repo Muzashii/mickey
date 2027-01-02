@@ -198,7 +198,7 @@ const comoXP=()=>{const v=nova(Date.now()),a=[[v?`Série feita, até ${JG.dia} X
 /* sequência e chefe, no cartão das missões */
 const seqHTML=()=>{const J=jogo(),c=J.chefe,s=n=>n+(n==1?' semana':' semanas'),l=[];if(J.fila)l.push(`Sequência de ${s(J.fila)}`);if(pausado())l.push('Sequência pausada');
   if(J.prot)l.push(s(J.prot)+(J.prot==1?' protegida':' protegidas'));if(J.fila)l.push(J.cura==1?'1 Curativo guardado, para salvar uma semana de folga':J.cura?J.cura+' Curativos guardados, um para cada semana de folga':'Nenhum Curativo guardado, cumpra o plano para ganhar outro');
-  return (c.ativo?`<div class="mis ${c.ok?'ok':''}"><div class="row"><span><b>${c.ok?'✓ ':''}Chefe do mês: ${c.nome}</b><br><span class="mut">${c.ok?'Vencido com '+c.meta+' treinos':'Faça '+c.meta+' treinos no mês, '+c.feito+' de '+c.meta}</span></span>
+  return (c.ativo?`<div class="mis ${c.ok?'ok':''}"><div class="row"><span><b>${c.ok?'✓ ':''}Chefe do mês: ${c.nome}</b><br><span class="mut">${c.ok?'Vencido com '+c.meta+' treinos':c.meta-c.feito>nDias(dia0(Date.now()),iniMes(c.m+1))?'Não dá mais tempo neste mês. O próximo chefe chega no dia 1º, e os treinos de agora valem XP normal.':'Faça '+c.meta+' treinos no mês, '+c.feito+' de '+c.meta}</span></span>
     <span class="${c.ok?'mut':'xp'}">${c.ok?'recebido':'+'+c.xp+' XP'}</span></div>${barra(c.feito,c.meta)}</div>`:'')+(J.chefes.length?`<p class="mut">Medalhas de chefe: ${J.chefes.length}</p>`:'')+(l.length?`<p class="mut" style="margin-top:8px">${l.join('. ')}.</p>`:'')};
 /* títulos: [nome, descrição, campo de jogo(), meta, id, texto curto da medalha]; o nome muda com o modo, o id não */
 const TIT=[['dia1','n',1,'1','Primeiro dia no dojô','Primeiro dia de contrato','Termine 1 treino'],

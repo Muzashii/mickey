@@ -51,7 +51,7 @@ V.grupo=()=>{const gid=tgId(),G=gid&&tgG(gid);if(!gid)return tgVazio();if(ui.gid
   return tgCab(gid)+`<div class="seg gsg" role="group" aria-label="Ver"><button data-a="grVer" data-v="p" aria-pressed="${!c}">Placar</button><button data-a="grVer" data-v="c" aria-pressed="${c}">Conversa${n?`<i aria-hidden="true">${n>99?'99+':n}</i><span class="sr">, ${plur(n,
   'novidade','novidades')}</span>`:''}</button></div>
   <div id="gav2">${tgAviso()}</div>`+(c?`<div class="gfe" id="gfe"></div>${tgCampo(gid)}`:`<div id="gpl">${tgPlacar(gid)}</div>`)};
-function tgVazio(){return `<h1 style="padding:22px 0 14px">Grupo</h1>${GR.erro?tgAviso():''}<section class="sis stack"><div><h1 style="font-size:28px">${z('Treine com seus amigos','Monte seu esquadrão')}</h1>
+function tgVazio(){return `<h1 style="padding:22px 0 14px">Grupo</h1>${GR.erro?tgAviso():''}<section class="sis stack"><div><h2 style="font-size:28px">${z('Treine com seus amigos','Monte seu esquadrão')}</h2>
   <p style="margin-top:8px">${z('Cada treino com foto vale um dia no placar. Ganha quem for mais vezes.','Foto do treino vale um dia no placar. Quem aparece mais, ganha. Quem falta, vira piada.')}</p></div>
   <button class="big pri" data-a="grCriar">Criar grupo</button><button class="big" data-a="grConv">Entrar com convite</button></section>`}
 const tgCab=gid=>{const g=tgL().find(g=>g.id==gid)||{},n=tgT(tgG(gid)?.n||g.n||'Grupo');
@@ -67,11 +67,12 @@ function tgPlacar(gid){const p=TGP[ui.gp]?ui.gp:'m',L=grPlacar(gid,p)||[],so=L.l
   q.uid)||q)}<i class="ps">${tgPos(+q.pos)}</i><span class="n">${q.eu?'Você':nm(q)}</span>
     <span class="b"><b>${+q.dias||0}</b> ${q.dias==1?'dia':'dias'}</span></button></li>`).join('')}</ol>`:'';
   const li=q=>{const m=tgM(gid,q.uid),sq=grSeq(gid,q.uid)|0;return `<li class="${q.eu?'eu':''}"><button ${pess(q)}><span class="p">${q.dias>0?tgPos(+q.pos):'<span class="sr">Sem posição</span>–'}</span>${tgAv(m||q)}<span class="n">${nm(q)}${q.eu?' (você)':''}<small>${sq>1?sq+' semanas seguidas':'Nível '+(+m?.l||1)}</small></span><span class="d">${+q.dias||0} <small>${q.dias==1?'dia':'dias'}</small></span></button></li>`};
+  const sem=so?[]:grPlacar(gid,'s')||[],tres=sem.filter(q=>q.dias>=3).length,metaG=sem.length?`<p class="gmt"><b>${tres} de ${sem.length}</b> já ${tres==1?'treinou':'treinaram'} 3 dias nesta semana</p>`:'';
   let fr='';if(!tem.length)fr=z('Ninguém pontuou '+TGP[p][1]+'. O primeiro treino com foto abre o placar.','Placar zerado '+TGP[p][1]+'. Alguém levanta desse sofá e tira uma foto.');
   else if(eu&&!so){const em=tem.filter(q=>q.pos==eu.pos).length>1,ac=tem.filter(q=>q.dias>eu.dias).at(-1);fr=!ac&&eu.dias?em?'Você divide a liderança':z('Você está na frente',
   'Você está na frente. Não olha para trás.'):ac?`Faltam ${d(ac.dias-eu.dias)} para alcançar ${tgN(tgM(gid,ac.uid)||ac)}`.replace('Faltam 1 ','Falta 1 '):''}
   return ab+(so?`<section class="card alto stack" style="margin-top:16px"><div><h2>Falta gente neste grupo</h2><p class="mut">Mande o convite. O placar começa quando seus amigos entrarem.</p></div><button class="big pri" data-a="grConvite">Convidar amigos</button></section>`:'')
-   +pod+(fr?`<p class="gfr">${tgT(fr)}</p>`:'')+(rs.length?`<ol class="gls" ${top.length?`start="${top.length+1}"`:''}>${rs.map(li).join('')}</ol>`:'')
+   +pod+(fr?`<p class="gfr">${tgT(fr)}</p>`:'')+metaG+(rs.length?`<ol class="gls" ${top.length?`start="${top.length+1}"`:''}>${rs.map(li).join('')}</ol>`:'')
    +(so?'':`<div style="margin-top:16px">${lembraPost(so?'':'pri')}</div>`)+'<p class="mut" style="margin-top:14px">Conta um dia para cada dia com foto de treino ou cardio no grupo.</p>'}
 /* ---------- conversa ---------- */
 const PONTOS='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v.1M12 12v.1M12 18.500v.1" stroke-width="3.500"/></svg>';
@@ -317,7 +318,7 @@ grSaiG(){const gid=ui.gid,G=tgG(gid),dn=G.dono==tgEu(),so=Object.keys(G.m||{}).l
 grApel(){const gid=ui.gid;tgDlg(`<h2>Seu apelido no grupo</h2><label>Apelido<input id="gap" maxlength="24" autocomplete="off" value="${esc(tgN(tgM(gid,
   tgEu())))}" aria-describedby="ger"></label><p class="erro" id="ger" role="alert"></p><button class="big pri" data-g="ok" data-w="Salvando…">Salvar</button><button data-o="x">Cancelar</button>`,
   {ok:async()=>{const v=$('gap').value;if(!apelidoOk(v))throw tgFalha('Escolha outro apelido, com pelo menos uma letra.','gap');await tgOpc(gid,{ap:limpaAp(v)});fechaDlg();render();toast('Apelido mudado')}},'gap')},
-async grOpc(k){const gid=ui.gid,v=$('gop'+k[1]).checked,o={[k]:v};try{await tgOpc(gid,o);toast('Salvo')}catch(e){render();toast(tgErro(e))}},
+async grOpc(k){const gid=ui.gid,v=$('gop'+k[1]).checked,o={[k]:v};try{await tgOpc(gid,o);toast(k=='pc'&&!v?'Salvo para os próximos. Os treinos já postados continuam com as cargas; apague os que não quiser mostrar.':'Salvo')}catch(e){render();toast(tgErro(e))}},
 /* a foto de perfil agora também pode aparecer nos grupos */
 foto(){if(!foto()||!tgL().length)return fotoG();pergunta('Sua foto','Ela aparece nos seus grupos, se você deixou essa opção ligada.',[['Escolher outra',()=>$('fotoi').click()],['Tirar a foto',()=>{put({id:'foto',k:'f',x:1});render();
   toast('Foto retirada')}],['Cancelar']])}});

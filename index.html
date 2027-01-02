@@ -29,10 +29,14 @@
 <script defer src="js/extras.js"></script>
 <script defer src="js/grupos.js"></script>
 <script defer src="js/spotify.js"></script>
+<script defer src="js/movimento.js"></script>
+<script defer src="js/corpo.js"></script>
+<script defer src="js/agenda.js"></script>
 <script defer src="js/inicio.js"></script>
 </head><body>
-<main id="app" tabindex="-1"><div class="abre"><img src="icone-halter-192.png" alt="" width="96" height="96"><p>Abrindo o Mickey…</p><p class="abred">Está demorando mais que o normal. <a href="./">Tentar de novo</a></p></div></main>
-<noscript><p class="abren">O Mickey precisa de JavaScript para funcionar. Ligue nas configurações do navegador e abra de novo.</p></noscript>
+<div id="luz" aria-hidden="true"></div>
+<main id="app" tabindex="-1"><div class="chega"><img src="icone-halter-192.png" alt="" width="96" height="96"><p>Abrindo o Mickey…</p><p class="demora">Está demorando mais que o normal. <a href="./">Tentar de novo</a></p></div></main>
+<noscript><p class="semjs">O Mickey precisa de JavaScript para funcionar. Ligue nas configurações do navegador e abra de novo.</p></noscript>
 <div id="rest" hidden><div><b id="rt"></b><span id="rl"></span><button data-a="mais" data-v="15">+15 s</button><button data-a="pular">Pular</button><button id="rprox" data-a="irProx" hidden></button><button id="rfim" data-a="fim" hidden>Concluir treino</button></div></div>
 <nav aria-label="Seções">
 <button data-a="tab" data-v="treino"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M9 6v12M15 6v12M9 12h6"/></svg>Treino</button>

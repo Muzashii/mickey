@@ -21,7 +21,7 @@ function confere(it,rigor){
   const C={t:{nome:txt(200),cor,ord:num0(-9e15,9e15,0),dias:lista(num0(0,6,0)),ex:lista(exT)},
     s:{tid:ref,nome:txt(200),cor,ini:dia,fim:tempo,i:num0(0,999,0),ex:lista(exS)},
     r:{tipo:txt(40),seg:num0(0,1e7,0),km:num0(0,1e5),esf:txt(20),ini:dia},
-    e:{n:txt(300),nota:txt(2000)},c:{nick:txt(60),al:txt(20)},
+    e:{n:txt(300),nota:txt(2000)},p:{kg:num0(20,400),ini:dia},c:{nick:txt(60),al:txt(20)},
     g:{g:v=>/^\w{20}$/.test(v)?v:quebra(),n:v=>txt(40)(v)?.replace(/[<>"]/g,''),ap:v=>txt(24)(v)?.replace(/[<>"]/g,''),pc:sim,pf:sim,lf:v=>v==null||/^\d{4}-\d\d-\d\d$/.test(v)?v:ruim('')},
     f:{d:v=>v==null||/^data:image\/jpeg;base64,[\w+/=]+$/.test(v)?v:ruim('')}};
   if(!eObj(it)||!IDOK.test(it.id)||!/^[a-z]{1,8}$/.test(it.k))quebra();

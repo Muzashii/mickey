@@ -21,7 +21,7 @@ async function musBusca(i){let d={};try{const q=await prazo(fetch('https://open.
 const musAlvo=()=>ativa()||ui.cl||tgDaPara()[0];
 /* o Android abre o app com ?text=… quando alguém compartilha do Spotify (share_target no manifest) */
 function musChega(){const q=new URLSearchParams(location.search);if(!['title','text','url'].some(k=>q.has(k)))return;const t=['url','text','title'].map(k=>q.get(k)).join(' '),i=musLink(t),a=musAlvo();try{history.replaceState(history.state,'',location.pathname)}catch{}
-  setTimeout(async()=>{if(!i)return toast('Só dá para guardar uma música do Spotify.');if(!a)return toast('Comece um treino para guardar a música nele.');const m=await musBusca(i);musGuarda(a.ini,m);if(ui.po&&tgItem(ui.po.s)?.ini==a.ini){ui.po.mu=m;saveUI()}render();toast('Música guardada no treino')})}
+  setTimeout(async()=>{if(!i&&fichaChega(q.get('text')||q.get('title')||''))return;if(!i)return toast('O app recebe uma música do Spotify ou o texto de uma ficha.');if(!a)return toast('Comece um treino para guardar a música nele.');const m=await musBusca(i);musGuarda(a.ini,m);if(ui.po&&tgItem(ui.po.s)?.ini==a.ini){ui.po.mu=m;saveUI()}render();toast('Música guardada no treino')})}
 /* ---------- Spotify: conta ---------- */
 const SP={m:null,tm:0,vez:null,tk:null,cor:{},nao:0,em:0,cal:0},spTem=()=>!!SPOTIFY&&!window.claude&&(s=>!!s?.rt&&s.c==SPOTIFY)(jget('mt.sp'));
 const spB64=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),spFalha=(c,ms)=>Object.assign(Error('spotify '+c),{c,ms});

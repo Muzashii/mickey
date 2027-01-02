@@ -1,0 +1,15 @@
+/* ---------- lembretes na agenda do celular ---------- um arquivo .ics com os dias das fichas; quem avisa é a agenda, mesmo com o app fechado */
+const BYD=['SU','MO','TU','WE','TH','FR','SA'],icsT=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\s+/g,' ').slice(0,50);
+function textoIcs(hora,aviso){const p=n=>String(n).padStart(2,'0'),[h,m]=hora.split(':').map(Number),f=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`,ag=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const ev=treinos().filter(t=>t.dias?.length).flatMap(t=>{const d=new Date();d.setHours(h,m,0,0);while(!t.dias.includes(d.getDay())||+d<Date.now())d.setDate(d.getDate()+1);
+    return ['BEGIN:VEVENT','UID:'+t.id+'@mickey','DTSTAMP:'+ag,'DTSTART:'+f(d),'DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+t.dias.map(w=>BYD[w]).join(','),'SUMMARY:Treino: '+icsT(t.nome),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hora do treino','TRIGGER:-PT'+aviso+'M','END:VALARM','END:VEVENT']});
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mickey//Treino//PT','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR',''].join('\r\n')}
+/* ---------- instalar na tela inicial ---------- */
+let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(ui.pv=='cfg'&&!ocupado())render()});addEventListener('appinstalled',()=>{INST=null;if(ui.pv=='cfg'&&!ocupado())render()});
+const instLin=()=>INST?yLin('instala','Instalar o app','Abre em tela cheia, pelo ícone na tela inicial'):navigator.standalone===false?yFix('Instalar no iPhone','<small>No Safari, toque em Compartilhar e em Adicionar à Tela de Início.</small>'):'';
+Object.assign(A,{
+async instala(){const e=INST;if(!e)return;INST=null;e.prompt();await e.userChoice.catch(()=>{});render()},
+agenda(){const l=treinos().filter(t=>t.dias?.length);if(!l.length)return toast('Escolha primeiro os dias da semana em pelo menos um treino.');
+  $('dlg').innerHTML=`<div class="stack"><h2>Lembretes na agenda</h2><p>${l.map(t=>esc(t.nome)+': '+diasDe(t)).join('. ')}.</p><div class="two"><label>Horário do treino<input id="aghr" type="time" value="${/^\d\d:\d\d$/.test(cfg().ag)?cfg().ag:'18:00'}"></label><label>Avisar antes<select id="agav">${[[10,'10 min'],[30,'30 min'],[60,'1 hora']].map(([v,t])=>`<option value="${v}" ${v==30?'selected':''}>${t}</option>`).join('')}</select></label></div><p class="mut">O app cria um arquivo. Abra ele na agenda do celular e confirme. Se mudar os dias da ficha, crie de novo e apague os eventos antigos.</p><button class="big pri" data-o="ok">Criar arquivo</button><button data-o="x">Cancelar</button></div>`;
+  const h=$('aghr'),v=$('agav');abreDlg(o=>{if(o!='ok')return;if(!/^\d\d:\d\d$/.test(h.value))return toast('Escolha um horário.');const c=cfg();if(c.ag!=h.value){c.ag=h.value;put(c)}
+    const a=document.createElement('a'),u=URL.createObjectURL(new Blob([textoIcs(h.value,+v.value)],{type:'text/calendar'}));a.href=u;a.download='treinos-mickey.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast('Arquivo criado. Abra treinos-mickey.ics nos downloads.')})}});

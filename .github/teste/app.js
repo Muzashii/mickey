@@ -36,7 +36,7 @@ async function treino(b, url, dp) {
   const toca = l => l.first().click();
   try {
     await p.goto(url);
-    await p.waitForFunction(() => !document.querySelector('.abre') && document.querySelector('#app').textContent.trim().length > 50);
+    await p.waitForFunction(() => !document.querySelector('.chega') && document.querySelector('#app').textContent.trim().length > 50);
     confere('abre com conteúdo', (await p.textContent('#app')).includes('Treino do robô'));
 
     /* tocar em começar pode abrir o treino direto ou uma prévia com outro botão de começar */

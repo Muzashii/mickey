@@ -13,5 +13,9 @@ const textos = partes.map(f => fs.readFileSync(path.join(raiz, f), 'utf8').repla
 /* uma função com chaves em volta, para o que ninguém usa também aparecer */
 mostra(ve('(()=>{\n' + textos.join('') + '})()', globals.browser), n => { let k = 0; n--; while (n > textos[k].split('\n').length - 1) n -= textos[k++].split('\n').length - 1; return partes[k] + ':' + n; });
 mostra(ve(fs.readFileSync(raiz + '/sw.js', 'utf8'), globals.serviceworker), n => 'sw.js:' + n);
+/* id procurado com $('…') que nenhuma tela cria: parte do index.html que sumiu */
+const tudo = html + textos.join('');
+for (const id of new Set([...tudo.matchAll(/\$\('([\w-]+)'\)/g)].map(m => m[1])))
+  if (!new RegExp(`id=["']?${id}\\b`).test(tudo) && tudo.split(`'${id}'`).length == tudo.split(`$('${id}')`).length) { total++; console.log(`$('${id}') não existe em nenhuma tela`); }
 console.log(total ? total + ' problema(s)' : `  ok código revisado, ${partes.length} partes`);
 process.exit(total ? 1 : 0);

@@ -7,7 +7,7 @@ const exCola=(e,f,j)=>{const q=`data-i="cola" data-f="${f}" data-j="${j}"`,id=f+
   <div class="tri"><label>Séries<input id="cs${id}" ${q} data-c="s" inputmode="numeric" value="${esc(e.s)}"></label><label>Reps<input id="cr${id}" ${q} data-c="r" maxlength="60" value="${esc(e.r)}"></label><label>Descanso<select id="cd${id}" ${q} data-c="d">${opD(e.d)}</select></label></div>
   <label>Observação<input id="co${id}" ${q} data-c="o" maxlength="140" autocomplete="off" value="${esc(e.o||'')}"></label><button data-a="colaTira" data-f="${f}" data-j="${j}" aria-label="Tirar ${esc(e.n)}">Tirar este exercício</button></div></details>`};
 V.cola=()=>{const c=ui.cola;if(!c){ui.v='';return V.home()}
-  const topo=(t,a,l)=>`<div class="row" style="padding:12px 0"><button class="ic" data-a="${a}" aria-label="${l}">${ico('volta')}</button><h2 class="g">${t}</h2></div>`;
+  const topo=(t,a,l)=>`<div class="row" style="padding:12px 0"><button class="ic" data-a="${a}" aria-label="${l}">${ico('volta')}</button><h1 class="g t1">${t}</h1></div>`;
   if(!c.fs)return topo('Colar ficha em texto','colaSai','Voltar sem salvar')+`<div class="stack"><p>Cole a ficha como ela está, do WhatsApp, das notas ou de uma planilha. Um exercício por linha.</p>
     <label for="colat">Texto da ficha</label><textarea id="colat" data-i="colat" rows="10" maxlength="20000" placeholder="${esc(EXCOLA)}">${esc(c.txt)}</textarea>
     <button class="big pri" data-a="colaVe">Conferir</button><p class="mut">Nada é salvo agora. Primeiro você confere o que o app entendeu.</p></div>`;
