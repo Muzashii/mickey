@@ -2,6 +2,15 @@
   "name": "teste-mickey",
   "private": true,
   "description": "Abre o app montado e faz um treino curto antes de publicar",
-  "scripts": {"test": "node app.js"},
-  "dependencies": {"playwright": "1.63.0"}
+  "scripts": {
+    "test": "node app.js"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1"
+  }
 }
