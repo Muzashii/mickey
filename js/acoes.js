@@ -104,7 +104,7 @@ dia(v){const d=ui.draft,a=new Set(d.dias||[]);v=+v;a.has(v)?a.delete(v):a.add(v)
 cor(v){ui.draft.cor=v;render()},addE(){const u=ui.draft.ex.at(-1);ui.draft.ex.push({n:'',s:u?.s||3,r:u?.r||'10',d:u?.d??60});render();$('en'+(ui.draft.ex.length-1)).focus()},
 tira(_,j){const d=ui.draft,e=d.ex.splice(j,1)[0];render();if(e.n)toast(e.n+' saiu da ficha',()=>{if(ui.draft==d){d.ex.splice(j,0,e);render()}})},sobe(_,j){const x=ui.draft.ex;[x[j-1],x[j]]=[x[j],x[j-1]];render()},
 ir(v){const s=S();v=+v;if(v<0||v>=s.ex.length)return;s.i=v;put(s);render(1)},
-kg(v,j,b){const c=b.dataset.c;setKg(j,Math.round(Math.max(0,(E().sets[j][c]||0)+ +v)*100)/100,0,c)},
+kg(v,j,b){const c=b.dataset.c;setKg(j,Math.round(Math.min(99999,Math.max(0,(E().sets[j][c]||0)+ +v))*100)/100,0,c)},
 ok(_,j,el){const s=S(),e=E(),q=e.sets[j],dv=!q.ok&&duvida(e,q);
   if(dv)return perguntaDv(dv,()=>{e['conf'+dv.c]=dv.v;A.ok(_,j,document.querySelector(`#app [data-a=ok][data-j="${j}"]`))},()=>$(dv.c=='reps'?'rp'+j:dv.c+'_'+j)?.focus());
   const da=!q.ok&&dorAlta(e,q,j);if(da){const p=pl(e);return pergunta('Você marcou '+(da=='dor'?'dor':'lesão')+'. Quer mesmo subir?','Da última vez foram '+kgs(e,p.top)+'. Hoje está em '+kgs(e,p.cs.map(c=>q[c]||0))+'.',
@@ -270,7 +270,7 @@ document.addEventListener('input',e=>{const t=e.target,i=t.dataset.i,j=+t.datase
   else if(i=='dp'){const c=cfg();c.dp=t.checked;calaVoz();if(!t.checked)zoa('desligaDP');put(c);render();audio().catch(()=>{});carregaVoz().then(()=>zoa('ligaDP'));toast(t.checked?'Modo Deadpool ligado. Esforço máximo!':'Modo Deadpool desligado')}
   
   else if(i=='nome'){ui.draft.nome=t.value;saveUI()}else if('nsrdo'.includes(i)){const x=ui.draft.ex[j];const pn=i=='n'&&t.dataset.c&&par(x.n);if(pn)pn[+t.dataset.c]=t.value.replace(/ \+ /g,' ');x[i]=pn?pn.join(' + '):t.value;if(i!='n')x.mx=1;else if(x.falta){delete x.falta;t.removeAttribute('aria-invalid');$('ef'+j)?.remove()}saveUI()}
-  else if(i=='pm'||i=='ps'){const m=parseInt($('pm').value)||0,s=parseInt($('ps').value)||0;T.dur=T.left=Math.min(35999,m*60+s);T.rest='';saveT()}
+  else if(i=='pm'||i=='ps'){const m=parseInt($('pm').value)||0,s=parseInt($('ps').value)||0;T.dur=T.left=Math.max(0,Math.min(35999,m*60+s));T.rest='';saveT()}
   else if(i=='flut'){const c=cfg();c.flut=t.checked;put(c);if(!t.checked)fechaFl();else{flUrl().catch(()=>{});if(T.run)flutua();if(window.Notification?.permission=='default')Notification.requestPermission().then(render).catch(()=>{})}render()}
   else if(i=='al'||i=='auto'||i=='tcheia'){const c=cfg();c[i]=i=='al'?t.value:t.checked;put(c);if(i=='al'){const o=previa;pararPrevia();if(o&&c.al!='nada')A.ouvir();else render();if(T.run)agendar()}}});
 /* foto do perfil: recorte quadrado de 256 px, para caber na conta */

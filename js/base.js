@@ -14,7 +14,7 @@ const jget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6),clone=o=>JSON.parse(JSON.stringify(o));
 /* guarda o resultado: a conta do jogo pede o mesmo nome milhares de vezes */
 const NKS=new Map(),nk=s=>{s=String(s);let v=NKS.get(s);if(v==null){v=s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');if(NKS.size>4e3)NKS.clear();NKS.set(s,v)}return v};
-const num=s=>{const n=parseFloat(String(s).replace(',','.'));return isFinite(n)&&n>=0?n:null};
+const num=s=>{const n=parseFloat(String(s).replace(',','.'));/* acima disso a cópia dos treinos seria recusada na volta */return isFinite(n)&&n>=0?Math.min(n,99999):null};
 const br=n=>n==null?'':n.toLocaleString('pt-BR',{maximumFractionDigits:2,useGrouping:false});
 const mmss=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600);return (h?h+':':'')+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 /* o ano só aparece quando faz falta: em janeiro, "31 de dez" já diz tudo */

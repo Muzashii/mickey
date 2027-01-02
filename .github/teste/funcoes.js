@@ -31,6 +31,13 @@ const FB = {
     writeBatch=()=>({set(){},delete(){},update(){},commit:async()=>{}}),Timestamp={fromMillis:x=>x,now:()=>0};`,
 };
 const testes = {
+  'número absurdo ou negativo não estraga a cópia dos treinos': async p => {
+    const r = await p.evaluate(() => {
+      comecar('tP'); setKg(0, num('999999'), 1); A.kg('5', 0, {dataset: {c: 'kg'}}); const s = ativa(); let passa = 1; try { confere(JSON.parse(JSON.stringify(s)), 1); } catch { passa = 0; }
+      ui.cd = {tipo: 'Corrida', min: '-3', seg: '', km: '5', data: iso(Date.now()), esf: ''}; const g = segForm(); ui.cd = null; return [s.ex[0].sets[0].kg, passa, g];
+    });
+    igual(r, [99999, 1, 0]);
+  },
   'em outro dia o app abre no treino; no mesmo dia, onde parou': async (p, url) => {
     const abre = async d => { await p.evaluate(d => { A.tab('hist'); const u = JSON.parse(localStorage['mt.ui']); u.dia -= d * 864e5; localStorage['mt.ui'] = JSON.stringify(u); }, d); await p.goto(url); await p.waitForFunction(() => !document.querySelector('.chega')); return p.evaluate(() => ui.tab); };
     igual([await abre(0), await abre(1)], ['hist', 'treino']);

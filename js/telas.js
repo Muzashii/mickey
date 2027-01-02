@@ -192,7 +192,7 @@ exer(){const n=parte(ui.exn),D=evDados(n),h=histP(n);if(!h.length){ui.hv='';retu
 const TIPOS=['Corrida','Esteira','Caminhada','Bike','Elíptico','Escada','Corda','Natação','Outro'],VEL=['Bike'];
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ritmo=c=>VEL.includes(c.tipo)?br(Math.round(c.km/(c.seg/3600)*10)/10)+' km/h':(s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' min/km')(Math.round(c.seg/c.km));
-const segForm=()=>(parseInt(ui.cd.min)||0)*60+(parseInt(ui.cd.seg)||0);
+const segForm=()=>Math.min(599999,Math.max(0,parseInt(ui.cd.min)||0)*60+Math.max(0,parseInt(ui.cd.seg)||0));
 const ritmoForm=()=>{const g=segForm(),k=num(ui.cd.km);return g&&k?(VEL.includes(ui.cd.tipo)?'Velocidade: ':'Ritmo: ')+ritmo({tipo:ui.cd.tipo,seg:g,km:k}):''};
 const tempoCl=()=>ui.cl.acc+(ui.cl.run?Date.now()-ui.cl.t0:0);
 const tipos=t=>`<div class="tip" role="group" aria-label="Tipo de cardio">${TIPOS.map(x=>`<button data-a="tipo" data-v="${x}" aria-pressed="${x==t}">${x}</button>`).join('')}</div>`;
