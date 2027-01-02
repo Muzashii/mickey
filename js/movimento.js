@@ -4,7 +4,7 @@ const MOVS=[['perna atrás',/femoral|flexora|leg curl|flex(ao|or) (de |das? |dos
   ['glúteo',/glute|pelvic|hip ?thrust|coice|kick ?back|ponte/],['abrir a perna',/abdu/],['fechar a perna',/adut|aduc/],['estender a perna',/extensora/],['passada',/afundo|passada|avanco|bulgar|lunge|step/],['agachar',/agach|squat|\bleg\b|hack|sissy/],
   ['ombro atrás',/(crucifixo|voador|peck|fly|cross\w*).*(invers|invert|posterior)|face ?pull/],['ombro de lado',/lateral/],['ombro à frente',/frontal(?!.*puxad)(?<!puxada frontal)/],['encolher',/encolh|shrug|remada alta/],['empurrar acima da cabeça',/desenvolv|militar|arnold|shoulder|overhead/],
   ['tríceps',/triceps|testa\b|frances|mergulho|skull/],['rosca',/rosca|biceps|martelo|scott/],['abrir o peito',/crucifixo|voador|peck|\bfly|cross/],['empurrar',/supino|flexao|push.?up|paralela|bench|chest/],
-  ['remada',/remada|serrote|cavalinho|\brow\b/],['puxar de cima',/puxad|pull.?down|pull.?up|chin.?up|barra fixa|gravitr?on|pulley/],['prancha',/prancha|plank/],['abdominal',/abdom|crunch|elevac\w+ (de |das? )?(pernas?|joelhos?)|infra|supra/]];
+  ['pullover',/pull ?-?over/],['remada',/remada|serrote|cavalinho|\brow\b/],['puxar de cima',/puxad|pull.?down|pull.?up|chin.?up|barra fixa|gravitr?on|pulley/],['prancha',/prancha|plank/],['abdominal',/abdom|crunch|elevac\w+ (de |das? )?(pernas?|joelhos?)|infra|supra/]];
 const movDe=n=>MOVS.find(m=>m[1].test(nk(n)))?.[0]||'';
 const EQUIP=[['halteres',/halter|\bdumb/],['smith',/smith/],['polia',/polia|corda|cross|pulley|puxad|pull.?down|face ?pull|\bcabo/],['máquina',/maquina|cadeira (ext|flex|abd|adu)|mesa |\bleg |hack|peck|voador|gravitr?on|articulad/]];
 const equip=n=>{const k=nk(n);return EQUIP.find(q=>q[1].test(k))?.[0]||(SEMPESO.test(k)?'peso do corpo':barraAuto(n)>0?'barra':'')};

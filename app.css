@@ -541,3 +541,5 @@ nav{top:0;right:auto;width:104px;height:auto;grid-auto-flow:row;grid-auto-column
 }
 /* o topo do Perfil sobe por cima do cabeçalho: a engrenagem precisa continuar tocável */
 .ypt{position:relative;z-index:1;pointer-events:none}.ypt button{pointer-events:auto}
+/* letra do celular em 200%: nada fica por cima de nada */
+@media(max-width:299px){.exl button{flex-wrap:wrap}#dlg .two:has(input,select){grid-template-columns:minmax(0,1fr)}.ini .sis>.disc{width:36px;height:36px}#rest>div{display:flex;flex-wrap:wrap}#rest #rl,#rest #rt{flex:1 0 100%;white-space:nowrap}#rest #rt{font-size:44px}#rest button{flex:1}.tr .sug span{flex:1 0 100%}.tr .sug button{flex:1}}

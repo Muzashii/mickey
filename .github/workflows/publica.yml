@@ -42,6 +42,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: .github/teste
       - run: node .github/teste/app.js _site
+      - run: node .github/teste/funcoes.js _site
   publica:
     needs: testa
     if: github.event_name != 'pull_request'
